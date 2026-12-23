@@ -1,0 +1,602 @@
+{
+ "meta": {
+  "dataset_version": "1.2.0",
+  "retrieved": "2026-12-23",
+  "regulation_set": "M-D",
+  "event_type": "online_only",
+  "official": false,
+  "grouping": "mega_separate",
+  "source_ids": [
+   "pikalytics_md",
+   "munchstats_md"
+  ],
+  "do_not_merge_sources": true,
+  "coverage": "Partial: only rows visible on each page. A missing row or null means UNAVAILABLE, not zero.",
+  "sources": {
+   "pikalytics_md": {
+    "page_updated": "2026-12-18",
+    "tournament_teams": 6844,
+    "caveat": "The page FAQ says win rates come from rated Pokemon Showdown battles while teams come from tournament lists; treat the win-rate basis as unclear."
+   },
+   "munchstats_md": {
+    "retrieved_copy": "2026-12-22",
+    "events": 53,
+    "teams": 4161,
+    "top16_teams": 833,
+    "min_event_players": 25,
+    "window_days": 30,
+    "data_from": "Limitless TCG",
+    "win_rate_definition": "Tournament records, a tie counts half"
+   }
+  }
+ },
+ "records": [
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "rillaboom",
+   "usage_pct": 59.7,
+   "win_rate_pct": 50.637,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "sneasler",
+   "usage_pct": 39.74,
+   "win_rate_pct": 51.817,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "heatran",
+   "usage_pct": 30.17,
+   "win_rate_pct": 49.091,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "primarina",
+   "usage_pct": 24.39,
+   "win_rate_pct": 49.616,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "whimsicott",
+   "usage_pct": 23.0,
+   "win_rate_pct": 49.513,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "basculegion-male",
+   "usage_pct": 21.6,
+   "win_rate_pct": 52.971,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "raichu-mega-y",
+   "usage_pct": 21.43,
+   "win_rate_pct": 51.951,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "regidrago",
+   "usage_pct": 21.41,
+   "win_rate_pct": 49.917,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "incineroar",
+   "usage_pct": 18.54,
+   "win_rate_pct": 51.236,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "regieleki",
+   "usage_pct": 17.26,
+   "win_rate_pct": 47.092,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "froslass-mega",
+   "usage_pct": 17.11,
+   "win_rate_pct": 51.117,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "farigiraf",
+   "usage_pct": 14.77,
+   "win_rate_pct": 50.129,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "charizard-mega-y",
+   "usage_pct": 14.28,
+   "win_rate_pct": 52.5,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "kingambit",
+   "usage_pct": 13.82,
+   "win_rate_pct": 53.64,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "gholdengo",
+   "usage_pct": 12.27,
+   "win_rate_pct": 49.962,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "floette-mega",
+   "usage_pct": 11.51,
+   "win_rate_pct": null,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "garchomp",
+   "usage_pct": 10.75,
+   "win_rate_pct": 50.11,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "salamence-mega",
+   "usage_pct": 10.4,
+   "win_rate_pct": 52.472,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "staraptor-mega",
+   "usage_pct": 10.39,
+   "win_rate_pct": 50.975,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "heatran-mega",
+   "usage_pct": 8.07,
+   "win_rate_pct": 44.712,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "ninetales-alola",
+   "usage_pct": 7.19,
+   "win_rate_pct": 48.042,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "archaludon",
+   "usage_pct": 6.78,
+   "win_rate_pct": 50.301,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "pelipper",
+   "usage_pct": 6.6,
+   "win_rate_pct": 49.578,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "garchomp-mega-z",
+   "usage_pct": 6.12,
+   "win_rate_pct": 49.334,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "pikalytics_md",
+   "source_url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "pokemon_id": "sinistcha-unremarkable",
+   "usage_pct": 5.52,
+   "win_rate_pct": 49.713,
+   "win_rate_games": null,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "typhlosion-hisui",
+   "usage_pct": 0.6,
+   "win_rate_pct": 57.4,
+   "win_rate_games": 129,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "metagross-mega",
+   "usage_pct": 5.1,
+   "win_rate_pct": 56.2,
+   "win_rate_games": 1134,
+   "top16_usage_pct": 7.3
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "arcanine-hisui",
+   "usage_pct": 1.7,
+   "win_rate_pct": 56.1,
+   "win_rate_games": 376,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "dragonite",
+   "usage_pct": 1.2,
+   "win_rate_pct": 53.9,
+   "win_rate_games": 308,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "floette-mega",
+   "usage_pct": 12.5,
+   "win_rate_pct": 53.3,
+   "win_rate_games": 2752,
+   "top16_usage_pct": 16.2
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "annihilape",
+   "usage_pct": 1.9,
+   "win_rate_pct": 53.0,
+   "win_rate_games": 418,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "talonflame",
+   "usage_pct": 1.9,
+   "win_rate_pct": 52.6,
+   "win_rate_games": 392,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "regirock",
+   "usage_pct": 0.7,
+   "win_rate_pct": 52.6,
+   "win_rate_games": 173,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "basculegion-male",
+   "usage_pct": 21.7,
+   "win_rate_pct": 52.0,
+   "win_rate_games": 4641,
+   "top16_usage_pct": 25.3
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "salamence-mega",
+   "usage_pct": 10.6,
+   "win_rate_pct": 51.6,
+   "win_rate_games": 2275,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "archaludon",
+   "usage_pct": 6.6,
+   "win_rate_pct": 51.5,
+   "win_rate_games": 1425,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "raichu-mega-y",
+   "usage_pct": 22.2,
+   "win_rate_pct": 51.3,
+   "win_rate_games": 4795,
+   "top16_usage_pct": 25.8
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "kingambit",
+   "usage_pct": 14.8,
+   "win_rate_pct": 51.3,
+   "win_rate_games": 3261,
+   "top16_usage_pct": 16.6
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "gengar-mega",
+   "usage_pct": 4.1,
+   "win_rate_pct": 51.2,
+   "win_rate_games": 858,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "swampert-mega",
+   "usage_pct": 1.7,
+   "win_rate_pct": 51.2,
+   "win_rate_games": 387,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "heatran-mega",
+   "usage_pct": 7.0,
+   "win_rate_pct": 43.9,
+   "win_rate_games": 1362,
+   "top16_usage_pct": 5.5
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "tatsugiri-stretchy-mega",
+   "usage_pct": 6.0,
+   "win_rate_pct": 45.4,
+   "win_rate_games": 1198,
+   "top16_usage_pct": 5.2
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "regieleki",
+   "usage_pct": 16.2,
+   "win_rate_pct": 46.0,
+   "win_rate_games": 3211,
+   "top16_usage_pct": 14.2
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "dondozo",
+   "usage_pct": 5.4,
+   "win_rate_pct": 46.5,
+   "win_rate_games": 1072,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "farigiraf",
+   "usage_pct": 15.0,
+   "win_rate_pct": 46.8,
+   "win_rate_games": 3126,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "gholdengo",
+   "usage_pct": 12.4,
+   "win_rate_pct": 47.0,
+   "win_rate_games": 2549,
+   "top16_usage_pct": 11.3
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "froslass-mega",
+   "usage_pct": 16.5,
+   "win_rate_pct": 47.0,
+   "win_rate_games": 3281,
+   "top16_usage_pct": 13.3
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "primarina",
+   "usage_pct": 24.1,
+   "win_rate_pct": 47.7,
+   "win_rate_games": 4994,
+   "top16_usage_pct": 23.4
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "garchomp-mega-z",
+   "usage_pct": 6.7,
+   "win_rate_pct": 47.8,
+   "win_rate_games": 1268,
+   "top16_usage_pct": 5.5
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "heatran",
+   "usage_pct": 29.1,
+   "win_rate_pct": 48.1,
+   "win_rate_games": 6088,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "garchomp",
+   "usage_pct": 10.2,
+   "win_rate_pct": 48.3,
+   "win_rate_games": 2208,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "whimsicott",
+   "usage_pct": 23.6,
+   "win_rate_pct": 48.3,
+   "win_rate_games": 4858,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "ninetales-alola",
+   "usage_pct": 6.8,
+   "win_rate_pct": 48.4,
+   "win_rate_games": 1388,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "rillaboom",
+   "usage_pct": 59.1,
+   "win_rate_pct": 48.5,
+   "win_rate_games": 12346,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "indeedee-female",
+   "usage_pct": 9.9,
+   "win_rate_pct": 48.8,
+   "win_rate_games": 2178,
+   "top16_usage_pct": null
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "incineroar",
+   "usage_pct": 20.2,
+   "win_rate_pct": null,
+   "win_rate_games": null,
+   "top16_usage_pct": 22.9
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "regidrago",
+   "usage_pct": 21.4,
+   "win_rate_pct": null,
+   "win_rate_games": null,
+   "top16_usage_pct": 23.6
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "charizard-mega-y",
+   "usage_pct": 15.2,
+   "win_rate_pct": null,
+   "win_rate_games": null,
+   "top16_usage_pct": 17.3
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "sneasler",
+   "usage_pct": 41.1,
+   "win_rate_pct": null,
+   "win_rate_games": null,
+   "top16_usage_pct": 42.7
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "sinistcha-unremarkable",
+   "usage_pct": 5.6,
+   "win_rate_pct": null,
+   "win_rate_games": null,
+   "top16_usage_pct": 6.6
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "terrakion",
+   "usage_pct": 2.9,
+   "win_rate_pct": null,
+   "win_rate_games": null,
+   "top16_usage_pct": 1.7
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "armarouge",
+   "usage_pct": 2.2,
+   "win_rate_pct": null,
+   "win_rate_games": null,
+   "top16_usage_pct": 1.2
+  },
+  {
+   "source_id": "munchstats_md",
+   "source_url": "https://www.munchstats.com/insights/",
+   "pokemon_id": "latias",
+   "usage_pct": 2.2,
+   "win_rate_pct": null,
+   "win_rate_games": null,
+   "top16_usage_pct": 1.4
+  }
+ ]
+}

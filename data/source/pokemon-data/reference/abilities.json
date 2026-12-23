@@ -1,0 +1,3012 @@
+{
+ "meta": {
+  "dataset_version": "1.0.0",
+  "retrieved": "2026-12-23",
+  "source_ids": [
+   "pokeapi"
+  ],
+  "source_commit": "acf7a9d3a061c6865648e8dc6ce970ae664962fc"
+ },
+ "records": [
+  {
+   "id": "stench",
+   "pokeapi_id": 1,
+   "name": "Stench",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Has a 10% chance of making target Pokémon flinch with each hit."
+  },
+  {
+   "id": "drizzle",
+   "pokeapi_id": 2,
+   "name": "Drizzle",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Summons rain that lasts indefinitely upon entering battle."
+  },
+  {
+   "id": "speed-boost",
+   "pokeapi_id": 3,
+   "name": "Speed Boost",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Raises Speed one stage after each turn."
+  },
+  {
+   "id": "battle-armor",
+   "pokeapi_id": 4,
+   "name": "Battle Armor",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Protects against critical hits."
+  },
+  {
+   "id": "sturdy",
+   "pokeapi_id": 5,
+   "name": "Sturdy",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents being KOed from full HP, leaving 1 HP instead.  Protects against the one-hit KO moves regardless of HP."
+  },
+  {
+   "id": "damp",
+   "pokeapi_id": 6,
+   "name": "Damp",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents Self-Destruct, Explosion, and Aftermath from working while the Pokémon is in battle."
+  },
+  {
+   "id": "limber",
+   "pokeapi_id": 7,
+   "name": "Limber",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents paralysis."
+  },
+  {
+   "id": "sand-veil",
+   "pokeapi_id": 8,
+   "name": "Sand Veil",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Increases evasion to 1.25× during a sandstorm.  Protects against sandstorm damage."
+  },
+  {
+   "id": "static",
+   "pokeapi_id": 9,
+   "name": "Static",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Has a 30% chance of paralyzing attacking Pokémon on contact."
+  },
+  {
+   "id": "volt-absorb",
+   "pokeapi_id": 10,
+   "name": "Volt Absorb",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Absorbs Electric moves, healing for 1/4 max HP."
+  },
+  {
+   "id": "water-absorb",
+   "pokeapi_id": 11,
+   "name": "Water Absorb",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Absorbs Water moves, healing for 1/4 max HP."
+  },
+  {
+   "id": "oblivious",
+   "pokeapi_id": 12,
+   "name": "Oblivious",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents infatuation and protects against Captivate."
+  },
+  {
+   "id": "cloud-nine",
+   "pokeapi_id": 13,
+   "name": "Cloud Nine",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Negates all effects of weather, but does not prevent the weather itself."
+  },
+  {
+   "id": "compound-eyes",
+   "pokeapi_id": 14,
+   "name": "Compound Eyes",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Increases moves' accuracy to 1.3×."
+  },
+  {
+   "id": "insomnia",
+   "pokeapi_id": 15,
+   "name": "Insomnia",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents sleep."
+  },
+  {
+   "id": "color-change",
+   "pokeapi_id": 16,
+   "name": "Color Change",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Changes type to match when hit by a damaging move."
+  },
+  {
+   "id": "immunity",
+   "pokeapi_id": 17,
+   "name": "Immunity",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents poison."
+  },
+  {
+   "id": "flash-fire",
+   "pokeapi_id": 18,
+   "name": "Flash Fire",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Protects against Fire moves.  Once one has been blocked, the Pokémon's own Fire moves inflict 1.5× damage until it leaves battle."
+  },
+  {
+   "id": "shield-dust",
+   "pokeapi_id": 19,
+   "name": "Shield Dust",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Protects against incoming moves' extra effects."
+  },
+  {
+   "id": "own-tempo",
+   "pokeapi_id": 20,
+   "name": "Own Tempo",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents confusion."
+  },
+  {
+   "id": "suction-cups",
+   "pokeapi_id": 21,
+   "name": "Suction Cups",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents being forced out of battle by other Pokémon's moves."
+  },
+  {
+   "id": "intimidate",
+   "pokeapi_id": 22,
+   "name": "Intimidate",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Lowers opponents' Attack one stage upon entering battle."
+  },
+  {
+   "id": "shadow-tag",
+   "pokeapi_id": 23,
+   "name": "Shadow Tag",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents opponents from fleeing or switching out."
+  },
+  {
+   "id": "rough-skin",
+   "pokeapi_id": 24,
+   "name": "Rough Skin",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Damages attacking Pokémon for 1/8 their max HP on contact."
+  },
+  {
+   "id": "wonder-guard",
+   "pokeapi_id": 25,
+   "name": "Wonder Guard",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Protects against damaging moves that are not super effective."
+  },
+  {
+   "id": "levitate",
+   "pokeapi_id": 26,
+   "name": "Levitate",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Evades Ground moves."
+  },
+  {
+   "id": "effect-spore",
+   "pokeapi_id": 27,
+   "name": "Effect Spore",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Has a 30% chance of inflcting either paralysis, poison, or sleep on attacking Pokémon on contact."
+  },
+  {
+   "id": "synchronize",
+   "pokeapi_id": 28,
+   "name": "Synchronize",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Copies burns, paralysis, and poison received onto the Pokémon that inflicted them."
+  },
+  {
+   "id": "clear-body",
+   "pokeapi_id": 29,
+   "name": "Clear Body",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents stats from being lowered by other Pokémon."
+  },
+  {
+   "id": "natural-cure",
+   "pokeapi_id": 30,
+   "name": "Natural Cure",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Cures any major status ailment upon switching out."
+  },
+  {
+   "id": "lightning-rod",
+   "pokeapi_id": 31,
+   "name": "Lightning Rod",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Redirects single-target Electric moves to this Pokémon where possible.  Absorbs Electric moves, raising Special Attack one stage."
+  },
+  {
+   "id": "serene-grace",
+   "pokeapi_id": 32,
+   "name": "Serene Grace",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Doubles the chance of moves' extra effects occurring."
+  },
+  {
+   "id": "swift-swim",
+   "pokeapi_id": 33,
+   "name": "Swift Swim",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Doubles Speed during rain."
+  },
+  {
+   "id": "chlorophyll",
+   "pokeapi_id": 34,
+   "name": "Chlorophyll",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Doubles Speed during strong sunlight."
+  },
+  {
+   "id": "illuminate",
+   "pokeapi_id": 35,
+   "name": "Illuminate",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Doubles the wild encounter rate."
+  },
+  {
+   "id": "trace",
+   "pokeapi_id": 36,
+   "name": "Trace",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Copies an opponent's ability upon entering battle."
+  },
+  {
+   "id": "huge-power",
+   "pokeapi_id": 37,
+   "name": "Huge Power",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Doubles Attack in battle."
+  },
+  {
+   "id": "poison-point",
+   "pokeapi_id": 38,
+   "name": "Poison Point",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Has a 30% chance of poisoning attacking Pokémon on contact."
+  },
+  {
+   "id": "inner-focus",
+   "pokeapi_id": 39,
+   "name": "Inner Focus",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents flinching."
+  },
+  {
+   "id": "magma-armor",
+   "pokeapi_id": 40,
+   "name": "Magma Armor",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents freezing."
+  },
+  {
+   "id": "water-veil",
+   "pokeapi_id": 41,
+   "name": "Water Veil",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents burns."
+  },
+  {
+   "id": "magnet-pull",
+   "pokeapi_id": 42,
+   "name": "Magnet Pull",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents Steel opponents from fleeing or switching out."
+  },
+  {
+   "id": "soundproof",
+   "pokeapi_id": 43,
+   "name": "Soundproof",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Protects against sound-based moves."
+  },
+  {
+   "id": "rain-dish",
+   "pokeapi_id": 44,
+   "name": "Rain Dish",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Heals for 1/16 max HP after each turn during rain."
+  },
+  {
+   "id": "sand-stream",
+   "pokeapi_id": 45,
+   "name": "Sand Stream",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Summons a sandstorm that lasts indefinitely upon entering battle."
+  },
+  {
+   "id": "pressure",
+   "pokeapi_id": 46,
+   "name": "Pressure",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Increases the PP cost of moves targetting the Pokémon by one."
+  },
+  {
+   "id": "thick-fat",
+   "pokeapi_id": 47,
+   "name": "Thick Fat",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Halves damage from Fire and Ice moves."
+  },
+  {
+   "id": "early-bird",
+   "pokeapi_id": 48,
+   "name": "Early Bird",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Makes sleep pass twice as quickly."
+  },
+  {
+   "id": "flame-body",
+   "pokeapi_id": 49,
+   "name": "Flame Body",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Has a 30% chance of burning attacking Pokémon on contact."
+  },
+  {
+   "id": "run-away",
+   "pokeapi_id": 50,
+   "name": "Run Away",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Ensures success fleeing from wild battles."
+  },
+  {
+   "id": "keen-eye",
+   "pokeapi_id": 51,
+   "name": "Keen Eye",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents accuracy from being lowered."
+  },
+  {
+   "id": "hyper-cutter",
+   "pokeapi_id": 52,
+   "name": "Hyper Cutter",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents Attack from being lowered by other Pokémon."
+  },
+  {
+   "id": "pickup",
+   "pokeapi_id": 53,
+   "name": "Pickup",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Picks up other Pokémon's used and Flung held items.  May also pick up an item after battle."
+  },
+  {
+   "id": "truant",
+   "pokeapi_id": 54,
+   "name": "Truant",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Skips every second turn."
+  },
+  {
+   "id": "hustle",
+   "pokeapi_id": 55,
+   "name": "Hustle",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Strengthens physical moves to inflict 1.5× damage, but decreases their accuracy to 0.8×."
+  },
+  {
+   "id": "cute-charm",
+   "pokeapi_id": 56,
+   "name": "Cute Charm",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Has a 30% chance of infatuating attacking Pokémon on contact."
+  },
+  {
+   "id": "plus",
+   "pokeapi_id": 57,
+   "name": "Plus",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Increases Special Attack to 1.5× when a friendly Pokémon has Plus or Minus."
+  },
+  {
+   "id": "minus",
+   "pokeapi_id": 58,
+   "name": "Minus",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Increases Special Attack to 1.5× when a friendly Pokémon has Plus or Minus."
+  },
+  {
+   "id": "forecast",
+   "pokeapi_id": 59,
+   "name": "Forecast",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Changes Castform's type and form to match the weather."
+  },
+  {
+   "id": "sticky-hold",
+   "pokeapi_id": 60,
+   "name": "Sticky Hold",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents a held item from being removed by other Pokémon."
+  },
+  {
+   "id": "shed-skin",
+   "pokeapi_id": 61,
+   "name": "Shed Skin",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Has a 33% chance of curing any major status ailment after each turn."
+  },
+  {
+   "id": "guts",
+   "pokeapi_id": 62,
+   "name": "Guts",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Increases Attack to 1.5× with a major status ailment."
+  },
+  {
+   "id": "marvel-scale",
+   "pokeapi_id": 63,
+   "name": "Marvel Scale",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Increases Defense to 1.5× with a major status ailment."
+  },
+  {
+   "id": "liquid-ooze",
+   "pokeapi_id": 64,
+   "name": "Liquid Ooze",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Damages opponents using leeching moves for as much as they would heal."
+  },
+  {
+   "id": "overgrow",
+   "pokeapi_id": 65,
+   "name": "Overgrow",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Strengthens Grass moves to inflict 1.5× damage at 1/3 max HP or less."
+  },
+  {
+   "id": "blaze",
+   "pokeapi_id": 66,
+   "name": "Blaze",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Strengthens Fire moves to inflict 1.5× damage at 1/3 max HP or less."
+  },
+  {
+   "id": "torrent",
+   "pokeapi_id": 67,
+   "name": "Torrent",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Strengthens Water moves to inflict 1.5× damage at 1/3 max HP or less."
+  },
+  {
+   "id": "swarm",
+   "pokeapi_id": 68,
+   "name": "Swarm",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Strengthens Bug moves to inflict 1.5× damage at 1/3 max HP or less."
+  },
+  {
+   "id": "rock-head",
+   "pokeapi_id": 69,
+   "name": "Rock Head",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Protects against recoil damage."
+  },
+  {
+   "id": "drought",
+   "pokeapi_id": 70,
+   "name": "Drought",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Summons strong sunlight that lasts indefinitely upon entering battle."
+  },
+  {
+   "id": "arena-trap",
+   "pokeapi_id": 71,
+   "name": "Arena Trap",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents opponents from fleeing or switching out.  Eluded by Flying-types and Pokémon in the air."
+  },
+  {
+   "id": "vital-spirit",
+   "pokeapi_id": 72,
+   "name": "Vital Spirit",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents sleep."
+  },
+  {
+   "id": "white-smoke",
+   "pokeapi_id": 73,
+   "name": "White Smoke",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Prevents stats from being lowered by other Pokémon."
+  },
+  {
+   "id": "pure-power",
+   "pokeapi_id": 74,
+   "name": "Pure Power",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Doubles Attack in battle."
+  },
+  {
+   "id": "shell-armor",
+   "pokeapi_id": 75,
+   "name": "Shell Armor",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Protects against critical hits."
+  },
+  {
+   "id": "air-lock",
+   "pokeapi_id": 76,
+   "name": "Air Lock",
+   "generation": 3,
+   "is_main_series": true,
+   "short_effect": "Negates all effects of weather, but does not prevent the weather itself."
+  },
+  {
+   "id": "tangled-feet",
+   "pokeapi_id": 77,
+   "name": "Tangled Feet",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Doubles evasion when confused."
+  },
+  {
+   "id": "motor-drive",
+   "pokeapi_id": 78,
+   "name": "Motor Drive",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Absorbs Electric moves, raising Speed one stage."
+  },
+  {
+   "id": "rivalry",
+   "pokeapi_id": 79,
+   "name": "Rivalry",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Increases damage inflicted to 1.25× against Pokémon of the same gender, but decreases damage to 0.75× against the opposite gender."
+  },
+  {
+   "id": "steadfast",
+   "pokeapi_id": 80,
+   "name": "Steadfast",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Raises Speed one stage upon flinching."
+  },
+  {
+   "id": "snow-cloak",
+   "pokeapi_id": 81,
+   "name": "Snow Cloak",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Increases evasion to 1.25× during hail.  Protects against hail damage."
+  },
+  {
+   "id": "gluttony",
+   "pokeapi_id": 82,
+   "name": "Gluttony",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Makes the Pokémon eat any held Berry triggered by low HP below 1/2 its max HP."
+  },
+  {
+   "id": "anger-point",
+   "pokeapi_id": 83,
+   "name": "Anger Point",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Raises Attack to the maximum of six stages upon receiving a critical hit."
+  },
+  {
+   "id": "unburden",
+   "pokeapi_id": 84,
+   "name": "Unburden",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Doubles Speed upon using or losing a held item."
+  },
+  {
+   "id": "heatproof",
+   "pokeapi_id": 85,
+   "name": "Heatproof",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Halves damage from Fire moves and burns."
+  },
+  {
+   "id": "simple",
+   "pokeapi_id": 86,
+   "name": "Simple",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Doubles the Pokémon's stat modifiers.  These doubled modifiers are still capped at -6 or 6 stages."
+  },
+  {
+   "id": "dry-skin",
+   "pokeapi_id": 87,
+   "name": "Dry Skin",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Causes 1/8 max HP in damage each turn during strong sunlight, but heals for 1/8 max HP during rain.  Increases damage from Fire moves to 1.25×, but absorbs Water moves, healing for 1/4 max HP."
+  },
+  {
+   "id": "download",
+   "pokeapi_id": 88,
+   "name": "Download",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Raises the attack stat corresponding to the opponents' weaker defense one stage upon entering battle."
+  },
+  {
+   "id": "iron-fist",
+   "pokeapi_id": 89,
+   "name": "Iron Fist",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Strengthens punch-based moves to 1.2× their power."
+  },
+  {
+   "id": "poison-heal",
+   "pokeapi_id": 90,
+   "name": "Poison Heal",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Heals for 1/8 max HP after each turn when poisoned in place of damage."
+  },
+  {
+   "id": "adaptability",
+   "pokeapi_id": 91,
+   "name": "Adaptability",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Increases the same-type attack bonus from 1.5× to 2×."
+  },
+  {
+   "id": "skill-link",
+   "pokeapi_id": 92,
+   "name": "Skill Link",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Extends two-to-five-hit moves and Triple Kick to their full length every time."
+  },
+  {
+   "id": "hydration",
+   "pokeapi_id": 93,
+   "name": "Hydration",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Cures any major status ailment after each turn during rain."
+  },
+  {
+   "id": "solar-power",
+   "pokeapi_id": 94,
+   "name": "Solar Power",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Increases Special Attack to 1.5× but costs 1/8 max HP after each turn during strong sunlight."
+  },
+  {
+   "id": "quick-feet",
+   "pokeapi_id": 95,
+   "name": "Quick Feet",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Increases Speed to 1.5× with a major status ailment."
+  },
+  {
+   "id": "normalize",
+   "pokeapi_id": 96,
+   "name": "Normalize",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Makes the Pokémon's moves all act Normal-type."
+  },
+  {
+   "id": "sniper",
+   "pokeapi_id": 97,
+   "name": "Sniper",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Strengthens critical hits to inflict 3× damage rather than 2×."
+  },
+  {
+   "id": "magic-guard",
+   "pokeapi_id": 98,
+   "name": "Magic Guard",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Protects against damage not directly caused by a move."
+  },
+  {
+   "id": "no-guard",
+   "pokeapi_id": 99,
+   "name": "No Guard",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Ensures all moves used by and against the Pokémon hit."
+  },
+  {
+   "id": "stall",
+   "pokeapi_id": 100,
+   "name": "Stall",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Makes the Pokémon move last within its move's priority bracket."
+  },
+  {
+   "id": "technician",
+   "pokeapi_id": 101,
+   "name": "Technician",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Strengthens moves of 60 base power or less to 1.5× their power."
+  },
+  {
+   "id": "leaf-guard",
+   "pokeapi_id": 102,
+   "name": "Leaf Guard",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Protects against major status ailments during strong sunlight."
+  },
+  {
+   "id": "klutz",
+   "pokeapi_id": 103,
+   "name": "Klutz",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Prevents the Pokémon from using its held item in battle."
+  },
+  {
+   "id": "mold-breaker",
+   "pokeapi_id": 104,
+   "name": "Mold Breaker",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Bypasses targets' abilities if they could hinder or prevent a move."
+  },
+  {
+   "id": "super-luck",
+   "pokeapi_id": 105,
+   "name": "Super Luck",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Raises moves' critical hit rates one stage."
+  },
+  {
+   "id": "aftermath",
+   "pokeapi_id": 106,
+   "name": "Aftermath",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Damages the attacker for 1/4 its max HP when knocked out by a contact move."
+  },
+  {
+   "id": "anticipation",
+   "pokeapi_id": 107,
+   "name": "Anticipation",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Notifies all trainers upon entering battle if an opponent has a super-effective move, Self-Destruct, Explosion, or a one-hit KO move."
+  },
+  {
+   "id": "forewarn",
+   "pokeapi_id": 108,
+   "name": "Forewarn",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Reveals the opponents' strongest move upon entering battle."
+  },
+  {
+   "id": "unaware",
+   "pokeapi_id": 109,
+   "name": "Unaware",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Ignores other Pokémon's stat modifiers for damage and accuracy calculation."
+  },
+  {
+   "id": "tinted-lens",
+   "pokeapi_id": 110,
+   "name": "Tinted Lens",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Doubles damage inflicted with not-very-effective moves."
+  },
+  {
+   "id": "filter",
+   "pokeapi_id": 111,
+   "name": "Filter",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Decreases damage taken from super-effective moves by 1/4."
+  },
+  {
+   "id": "slow-start",
+   "pokeapi_id": 112,
+   "name": "Slow Start",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Halves Attack and Speed for five turns upon entering battle."
+  },
+  {
+   "id": "scrappy",
+   "pokeapi_id": 113,
+   "name": "Scrappy",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Lets the Pokémon's Normal and Fighting moves hit Ghost Pokémon."
+  },
+  {
+   "id": "storm-drain",
+   "pokeapi_id": 114,
+   "name": "Storm Drain",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Redirects single-target Water moves to this Pokémon where possible.  Absorbs Water moves, raising Special Attack one stage."
+  },
+  {
+   "id": "ice-body",
+   "pokeapi_id": 115,
+   "name": "Ice Body",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Heals for 1/16 max HP after each turn during hail.  Protects against hail damage."
+  },
+  {
+   "id": "solid-rock",
+   "pokeapi_id": 116,
+   "name": "Solid Rock",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Decreases damage taken from super-effective moves by 1/4."
+  },
+  {
+   "id": "snow-warning",
+   "pokeapi_id": 117,
+   "name": "Snow Warning",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Summons hail that lasts indefinitely upon entering battle."
+  },
+  {
+   "id": "honey-gather",
+   "pokeapi_id": 118,
+   "name": "Honey Gather",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "The Pokémon may pick up Honey after battle."
+  },
+  {
+   "id": "frisk",
+   "pokeapi_id": 119,
+   "name": "Frisk",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Reveals an opponent's held item upon entering battle."
+  },
+  {
+   "id": "reckless",
+   "pokeapi_id": 120,
+   "name": "Reckless",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Strengthens recoil moves to 1.2× their power."
+  },
+  {
+   "id": "multitype",
+   "pokeapi_id": 121,
+   "name": "Multitype",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Changes Arceus's type and form to match its held Plate."
+  },
+  {
+   "id": "flower-gift",
+   "pokeapi_id": 122,
+   "name": "Flower Gift",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Increases friendly Pokémon's Attack and Special Defense to 1.5× during strong sunlight."
+  },
+  {
+   "id": "bad-dreams",
+   "pokeapi_id": 123,
+   "name": "Bad Dreams",
+   "generation": 4,
+   "is_main_series": true,
+   "short_effect": "Damages sleeping opponents for 1/8 their max HP after each turn."
+  },
+  {
+   "id": "pickpocket",
+   "pokeapi_id": 124,
+   "name": "Pickpocket",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Steals attacking Pokémon's held items on contact."
+  },
+  {
+   "id": "sheer-force",
+   "pokeapi_id": 125,
+   "name": "Sheer Force",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Strengthens moves with extra effects to 1.3× their power, but prevents their extra effects."
+  },
+  {
+   "id": "contrary",
+   "pokeapi_id": 126,
+   "name": "Contrary",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Inverts stat changes."
+  },
+  {
+   "id": "unnerve",
+   "pokeapi_id": 127,
+   "name": "Unnerve",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Prevents opposing Pokémon from eating held Berries."
+  },
+  {
+   "id": "defiant",
+   "pokeapi_id": 128,
+   "name": "Defiant",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Raises Attack two stages upon having any stat lowered."
+  },
+  {
+   "id": "defeatist",
+   "pokeapi_id": 129,
+   "name": "Defeatist",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Halves Attack and Special Attack at 50% max HP or less."
+  },
+  {
+   "id": "cursed-body",
+   "pokeapi_id": 130,
+   "name": "Cursed Body",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Has a 30% chance of Disabling any move that hits the Pokémon."
+  },
+  {
+   "id": "healer",
+   "pokeapi_id": 131,
+   "name": "Healer",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Has a 30% chance of curing each adjacent ally of any major status ailment after each turn."
+  },
+  {
+   "id": "friend-guard",
+   "pokeapi_id": 132,
+   "name": "Friend Guard",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Decreases all direct damage taken by friendly Pokémon to 0.75×."
+  },
+  {
+   "id": "weak-armor",
+   "pokeapi_id": 133,
+   "name": "Weak Armor",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Raises Speed and lowers Defense by one stage each upon being hit by a physical move."
+  },
+  {
+   "id": "heavy-metal",
+   "pokeapi_id": 134,
+   "name": "Heavy Metal",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Doubles the Pokémon's weight."
+  },
+  {
+   "id": "light-metal",
+   "pokeapi_id": 135,
+   "name": "Light Metal",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Halves the Pokémon's weight."
+  },
+  {
+   "id": "multiscale",
+   "pokeapi_id": 136,
+   "name": "Multiscale",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Halves damage taken from full HP."
+  },
+  {
+   "id": "toxic-boost",
+   "pokeapi_id": 137,
+   "name": "Toxic Boost",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Increases Attack to 1.5× when poisoned."
+  },
+  {
+   "id": "flare-boost",
+   "pokeapi_id": 138,
+   "name": "Flare Boost",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Increases Special Attack to 1.5× when burned."
+  },
+  {
+   "id": "harvest",
+   "pokeapi_id": 139,
+   "name": "Harvest",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Has a 50% chance of restoring a used Berry after each turn if the Pokémon has held no items in the meantime."
+  },
+  {
+   "id": "telepathy",
+   "pokeapi_id": 140,
+   "name": "Telepathy",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Protects against friendly Pokémon's damaging moves."
+  },
+  {
+   "id": "moody",
+   "pokeapi_id": 141,
+   "name": "Moody",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Raises a random stat two stages and lowers another one stage after each turn."
+  },
+  {
+   "id": "overcoat",
+   "pokeapi_id": 142,
+   "name": "Overcoat",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Protects against damage from weather."
+  },
+  {
+   "id": "poison-touch",
+   "pokeapi_id": 143,
+   "name": "Poison Touch",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Has a 30% chance of poisoning target Pokémon upon contact."
+  },
+  {
+   "id": "regenerator",
+   "pokeapi_id": 144,
+   "name": "Regenerator",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Heals for 1/3 max HP upon switching out."
+  },
+  {
+   "id": "big-pecks",
+   "pokeapi_id": 145,
+   "name": "Big Pecks",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Protects against Defense drops."
+  },
+  {
+   "id": "sand-rush",
+   "pokeapi_id": 146,
+   "name": "Sand Rush",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Doubles Speed during a sandstorm.  Protects against sandstorm damage."
+  },
+  {
+   "id": "wonder-skin",
+   "pokeapi_id": 147,
+   "name": "Wonder Skin",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Lowers incoming non-damaging moves' base accuracy to exactly 50%."
+  },
+  {
+   "id": "analytic",
+   "pokeapi_id": 148,
+   "name": "Analytic",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Strengthens moves to 1.3× their power when moving last."
+  },
+  {
+   "id": "illusion",
+   "pokeapi_id": 149,
+   "name": "Illusion",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Takes the appearance of the last conscious party Pokémon upon being sent out until hit by a damaging move."
+  },
+  {
+   "id": "imposter",
+   "pokeapi_id": 150,
+   "name": "Imposter",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Transforms upon entering battle."
+  },
+  {
+   "id": "infiltrator",
+   "pokeapi_id": 151,
+   "name": "Infiltrator",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Bypasses Light Screen, Reflect, and Safeguard."
+  },
+  {
+   "id": "mummy",
+   "pokeapi_id": 152,
+   "name": "Mummy",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Changes attacking Pokémon's abilities to Mummy on contact."
+  },
+  {
+   "id": "moxie",
+   "pokeapi_id": 153,
+   "name": "Moxie",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Raises Attack one stage upon KOing a Pokémon."
+  },
+  {
+   "id": "justified",
+   "pokeapi_id": 154,
+   "name": "Justified",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Raises Attack one stage upon taking damage from a Dark move."
+  },
+  {
+   "id": "rattled",
+   "pokeapi_id": 155,
+   "name": "Rattled",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Raises Speed one stage upon being hit by a Dark, Ghost, or Bug move."
+  },
+  {
+   "id": "magic-bounce",
+   "pokeapi_id": 156,
+   "name": "Magic Bounce",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Reflects most non-damaging moves back at their user."
+  },
+  {
+   "id": "sap-sipper",
+   "pokeapi_id": 157,
+   "name": "Sap Sipper",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Absorbs Grass moves, raising Attack one stage."
+  },
+  {
+   "id": "prankster",
+   "pokeapi_id": 158,
+   "name": "Prankster",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Raises non-damaging moves' priority by one stage."
+  },
+  {
+   "id": "sand-force",
+   "pokeapi_id": 159,
+   "name": "Sand Force",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Strengthens Rock, Ground, and Steel moves to 1.3× their power during a sandstorm.  Protects against sandstorm damage."
+  },
+  {
+   "id": "iron-barbs",
+   "pokeapi_id": 160,
+   "name": "Iron Barbs",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Damages attacking Pokémon for 1/8 their max HP on contact."
+  },
+  {
+   "id": "zen-mode",
+   "pokeapi_id": 161,
+   "name": "Zen Mode",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Changes Darmanitan's form after each turn depending on its HP: Zen Mode below 50% max HP, and Standard Mode otherwise."
+  },
+  {
+   "id": "victory-star",
+   "pokeapi_id": 162,
+   "name": "Victory Star",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Increases moves' accuracy to 1.1× for friendly Pokémon."
+  },
+  {
+   "id": "turboblaze",
+   "pokeapi_id": 163,
+   "name": "Turboblaze",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Bypasses targets' abilities if they could hinder or prevent moves."
+  },
+  {
+   "id": "teravolt",
+   "pokeapi_id": 164,
+   "name": "Teravolt",
+   "generation": 5,
+   "is_main_series": true,
+   "short_effect": "Bypasses targets' abilities if they could hinder or prevent moves."
+  },
+  {
+   "id": "aroma-veil",
+   "pokeapi_id": 165,
+   "name": "Aroma Veil",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Protects allies against moves that affect their mental state."
+  },
+  {
+   "id": "flower-veil",
+   "pokeapi_id": 166,
+   "name": "Flower Veil",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Protects friendly Grass Pokémon from having their stats lowered by other Pokémon."
+  },
+  {
+   "id": "cheek-pouch",
+   "pokeapi_id": 167,
+   "name": "Cheek Pouch",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Restores HP upon eating a Berry, in addition to the Berry's effect."
+  },
+  {
+   "id": "protean",
+   "pokeapi_id": 168,
+   "name": "Protean",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Changes the bearer's type to match each move it uses."
+  },
+  {
+   "id": "fur-coat",
+   "pokeapi_id": 169,
+   "name": "Fur Coat",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Halves damage from physical attacks."
+  },
+  {
+   "id": "magician",
+   "pokeapi_id": 170,
+   "name": "Magician",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Steals the target's held item when the bearer uses a damaging move."
+  },
+  {
+   "id": "bulletproof",
+   "pokeapi_id": 171,
+   "name": "Bulletproof",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Protects against bullet, ball, and bomb-based moves."
+  },
+  {
+   "id": "competitive",
+   "pokeapi_id": 172,
+   "name": "Competitive",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Raises Special Attack by two stages upon having any stat lowered."
+  },
+  {
+   "id": "strong-jaw",
+   "pokeapi_id": 173,
+   "name": "Strong Jaw",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Strengthens biting moves to 1.5× their power."
+  },
+  {
+   "id": "refrigerate",
+   "pokeapi_id": 174,
+   "name": "Refrigerate",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Turns the bearer's Normal moves into Ice moves and strengthens them to 1.3× their power."
+  },
+  {
+   "id": "sweet-veil",
+   "pokeapi_id": 175,
+   "name": "Sweet Veil",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Prevents friendly Pokémon from sleeping."
+  },
+  {
+   "id": "stance-change",
+   "pokeapi_id": 176,
+   "name": "Stance Change",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Changes Aegislash to Blade Forme before using a damaging move, or Shield Forme before using King’s Shield."
+  },
+  {
+   "id": "gale-wings",
+   "pokeapi_id": 177,
+   "name": "Gale Wings",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Raises Flying moves' priority by one stage."
+  },
+  {
+   "id": "mega-launcher",
+   "pokeapi_id": 178,
+   "name": "Mega Launcher",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Strengthens aura and pulse moves to 1.5× their power."
+  },
+  {
+   "id": "grass-pelt",
+   "pokeapi_id": 179,
+   "name": "Grass Pelt",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Boosts Defense while Grassy Terrain is in effect."
+  },
+  {
+   "id": "symbiosis",
+   "pokeapi_id": 180,
+   "name": "Symbiosis",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Passes the bearer's held item to an ally when the ally uses up its item."
+  },
+  {
+   "id": "tough-claws",
+   "pokeapi_id": 181,
+   "name": "Tough Claws",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Strengthens moves that make contact to 1.33× their power."
+  },
+  {
+   "id": "pixilate",
+   "pokeapi_id": 182,
+   "name": "Pixilate",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Turns the bearer's Normal moves into Fairy moves and strengthens them to 1.3× their power."
+  },
+  {
+   "id": "gooey",
+   "pokeapi_id": 183,
+   "name": "Gooey",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Lowers attacking Pokémon's Speed by one stage on contact."
+  },
+  {
+   "id": "aerilate",
+   "pokeapi_id": 184,
+   "name": "Aerilate",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Turns the bearer's Normal moves into Flying moves and strengthens them to 1.3× their power."
+  },
+  {
+   "id": "parental-bond",
+   "pokeapi_id": 185,
+   "name": "Parental Bond",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Lets the bearer hit twice with damaging moves.  The second hit has half power."
+  },
+  {
+   "id": "dark-aura",
+   "pokeapi_id": 186,
+   "name": "Dark Aura",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Strengthens Dark moves to 1.33× their power for all friendly and opposing Pokémon."
+  },
+  {
+   "id": "fairy-aura",
+   "pokeapi_id": 187,
+   "name": "Fairy Aura",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Strengthens Fairy moves to 1.33× their power for all friendly and opposing Pokémon."
+  },
+  {
+   "id": "aura-break",
+   "pokeapi_id": 188,
+   "name": "Aura Break",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Makes Dark Aura and Fairy Aura weaken moves of their respective types."
+  },
+  {
+   "id": "primordial-sea",
+   "pokeapi_id": 189,
+   "name": "Primordial Sea",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Creates heavy rain, which has all the properties of Rain Dance, cannot be replaced, and causes damaging Fire moves to fail."
+  },
+  {
+   "id": "desolate-land",
+   "pokeapi_id": 190,
+   "name": "Desolate Land",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Creates extremely harsh sunlight, which has all the properties of Sunny Day, cannot be replaced, and causes damaging Water moves to fail."
+  },
+  {
+   "id": "delta-stream",
+   "pokeapi_id": 191,
+   "name": "Delta Stream",
+   "generation": 6,
+   "is_main_series": true,
+   "short_effect": "Creates a mysterious air current, which cannot be replaced and causes moves to never be super effective against Flying Pokémon."
+  },
+  {
+   "id": "stamina",
+   "pokeapi_id": 192,
+   "name": "Stamina",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Raises this Pokémon's Defense by one stage when it takes damage from a move."
+  },
+  {
+   "id": "wimp-out",
+   "pokeapi_id": 193,
+   "name": "Wimp Out",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "This Pokémon automatically switches out when its HP drops below half."
+  },
+  {
+   "id": "emergency-exit",
+   "pokeapi_id": 194,
+   "name": "Emergency Exit",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "This Pokémon automatically switches out when its HP drops below half."
+  },
+  {
+   "id": "water-compaction",
+   "pokeapi_id": 195,
+   "name": "Water Compaction",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Raises this Pokémon's Defense by two stages when it's hit by a Water move."
+  },
+  {
+   "id": "merciless",
+   "pokeapi_id": 196,
+   "name": "Merciless",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "This Pokémon's moves critical hit against poisoned targets."
+  },
+  {
+   "id": "shields-down",
+   "pokeapi_id": 197,
+   "name": "Shields Down",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Transforms this Minior between Core Form and Meteor Form.  Prevents major status ailments and drowsiness while in Meteor Form."
+  },
+  {
+   "id": "stakeout",
+   "pokeapi_id": 198,
+   "name": "Stakeout",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "This Pokémon's moves have double power against Pokémon that switched in this turn."
+  },
+  {
+   "id": "water-bubble",
+   "pokeapi_id": 199,
+   "name": "Water Bubble",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Halves damage from Fire moves, doubles damage of Water moves, and prevents burns."
+  },
+  {
+   "id": "steelworker",
+   "pokeapi_id": 200,
+   "name": "Steelworker",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "This Pokémon's Steel moves have 1.5× power."
+  },
+  {
+   "id": "berserk",
+   "pokeapi_id": 201,
+   "name": "Berserk",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Raises this Pokémon's Special Attack by one stage every time its HP drops below half."
+  },
+  {
+   "id": "slush-rush",
+   "pokeapi_id": 202,
+   "name": "Slush Rush",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "During Hail, this Pokémon has double Speed."
+  },
+  {
+   "id": "long-reach",
+   "pokeapi_id": 203,
+   "name": "Long Reach",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "This Pokémon's moves do not make contact."
+  },
+  {
+   "id": "liquid-voice",
+   "pokeapi_id": 204,
+   "name": "Liquid Voice",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Sound-based moves become Water-type."
+  },
+  {
+   "id": "triage",
+   "pokeapi_id": 205,
+   "name": "Triage",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "This Pokémon's healing moves have their priority increased by 3."
+  },
+  {
+   "id": "galvanize",
+   "pokeapi_id": 206,
+   "name": "Galvanize",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "This Pokémon's Normal moves are Electric and have their power increased to 1.2×."
+  },
+  {
+   "id": "surge-surfer",
+   "pokeapi_id": 207,
+   "name": "Surge Surfer",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Doubles this Pokémon's Speed on Electric Terrain."
+  },
+  {
+   "id": "schooling",
+   "pokeapi_id": 208,
+   "name": "Schooling",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Wishiwashi becomes Schooling Form when its HP is 25% or higher."
+  },
+  {
+   "id": "disguise",
+   "pokeapi_id": 209,
+   "name": "Disguise",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Prevents the first instance of battle damage."
+  },
+  {
+   "id": "battle-bond",
+   "pokeapi_id": 210,
+   "name": "Battle Bond",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Transforms this Pokémon into Ash-Greninja after fainting an opponent.  Water Shuriken's power is 20 and always hits three times."
+  },
+  {
+   "id": "power-construct",
+   "pokeapi_id": 211,
+   "name": "Power Construct",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Transforms 10% or 50% Zygarde into Complete Forme when its HP is below 50%."
+  },
+  {
+   "id": "corrosion",
+   "pokeapi_id": 212,
+   "name": "Corrosion",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "This Pokémon can inflict poison on Poison and Steel Pokémon."
+  },
+  {
+   "id": "comatose",
+   "pokeapi_id": 213,
+   "name": "Comatose",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "This Pokémon always  acts as though it were Asleep."
+  },
+  {
+   "id": "queenly-majesty",
+   "pokeapi_id": 214,
+   "name": "Queenly Majesty",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Opposing Pokémon cannot use priority attacks."
+  },
+  {
+   "id": "innards-out",
+   "pokeapi_id": 215,
+   "name": "Innards Out",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "When this Pokémon faints from an opponent's move, that opponent takes damage equal to the HP this Pokémon had remaining."
+  },
+  {
+   "id": "dancer",
+   "pokeapi_id": 216,
+   "name": "Dancer",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Whenever another Pokémon uses a dance move, this Pokémon will use the same move immediately afterwards."
+  },
+  {
+   "id": "battery",
+   "pokeapi_id": 217,
+   "name": "Battery",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Ally Pokémon's moves have their power increased to 1.3×."
+  },
+  {
+   "id": "fluffy",
+   "pokeapi_id": 218,
+   "name": "Fluffy",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Damage from contact moves is halved.  Damage from Fire moves is doubled."
+  },
+  {
+   "id": "dazzling",
+   "pokeapi_id": 219,
+   "name": "Dazzling",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Opposing Pokémon cannot use priority attacks."
+  },
+  {
+   "id": "soul-heart",
+   "pokeapi_id": 220,
+   "name": "Soul-Heart",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "This Pokémon's Special Attack rises by one stage every time any Pokémon faints."
+  },
+  {
+   "id": "tangling-hair",
+   "pokeapi_id": 221,
+   "name": "Tangling Hair",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "When this Pokémon takes regular damage from a contact move, the attacking Pokémon's Speed lowers by one stage."
+  },
+  {
+   "id": "receiver",
+   "pokeapi_id": 222,
+   "name": "Receiver",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "When an ally faints, this Pokémon gains its Ability."
+  },
+  {
+   "id": "power-of-alchemy",
+   "pokeapi_id": 223,
+   "name": "Power of Alchemy",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "When an ally faints, this Pokémon gains its Ability."
+  },
+  {
+   "id": "beast-boost",
+   "pokeapi_id": 224,
+   "name": "Beast Boost",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Raises this Pokémon's highest stat by one stage when it faints another Pokémon."
+  },
+  {
+   "id": "rks-system",
+   "pokeapi_id": 225,
+   "name": "RKS System",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Changes this Pokémon's type to match its held Memory."
+  },
+  {
+   "id": "electric-surge",
+   "pokeapi_id": 226,
+   "name": "Electric Surge",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "When this Pokémon enters battle, it changes the terrain to Electric Terrain."
+  },
+  {
+   "id": "psychic-surge",
+   "pokeapi_id": 227,
+   "name": "Psychic Surge",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "When this Pokémon enters battle, it changes the terrain to Psychic Terrain."
+  },
+  {
+   "id": "misty-surge",
+   "pokeapi_id": 228,
+   "name": "Misty Surge",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "When this Pokémon enters battle, it changes the terrain to Misty Terrain."
+  },
+  {
+   "id": "grassy-surge",
+   "pokeapi_id": 229,
+   "name": "Grassy Surge",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "When this Pokémon enters battle, it changes the terrain to Grassy Terrain."
+  },
+  {
+   "id": "full-metal-body",
+   "pokeapi_id": 230,
+   "name": "Full Metal Body",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Other Pokémon cannot lower this Pokémon's stats."
+  },
+  {
+   "id": "shadow-shield",
+   "pokeapi_id": 231,
+   "name": "Shadow Shield",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "When this Pokémon has full HP, regular damage from moves is halved."
+  },
+  {
+   "id": "prism-armor",
+   "pokeapi_id": 232,
+   "name": "Prism Armor",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Reduces super-effective damage to 0.75×."
+  },
+  {
+   "id": "neuroforce",
+   "pokeapi_id": 233,
+   "name": "Neuroforce",
+   "generation": 7,
+   "is_main_series": true,
+   "short_effect": "Increases super-effective damage dealt to 1.25×."
+  },
+  {
+   "id": "intrepid-sword",
+   "pokeapi_id": 234,
+   "name": "Intrepid Sword",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Boosts Attack in battle."
+  },
+  {
+   "id": "dauntless-shield",
+   "pokeapi_id": 235,
+   "name": "Dauntless Shield",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Boosts Defense in battle."
+  },
+  {
+   "id": "libero",
+   "pokeapi_id": 236,
+   "name": "Libero",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Libero changes the Pokémon's type to that of its previously used attack."
+  },
+  {
+   "id": "ball-fetch",
+   "pokeapi_id": 237,
+   "name": "Ball Fetch",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "If the Pokémon is not holding an item, it will fetch the Poké Ball from the first failed throw of the battle."
+  },
+  {
+   "id": "cotton-down",
+   "pokeapi_id": 238,
+   "name": "Cotton Down",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "When Ignores moves and abilities that draw in moves."
+  },
+  {
+   "id": "propeller-tail",
+   "pokeapi_id": 239,
+   "name": "Propeller Tail",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Ignores moves and abilities that draw in moves."
+  },
+  {
+   "id": "mirror-armor",
+   "pokeapi_id": 240,
+   "name": "Mirror Armor",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Reflects any stat-lowering effects."
+  },
+  {
+   "id": "gulp-missile",
+   "pokeapi_id": 241,
+   "name": "Gulp Missile",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "If a Cramorant with Gulp Missile uses Surf or Dive, it catches prey and changes its form depending on its remaining HP."
+  },
+  {
+   "id": "stalwart",
+   "pokeapi_id": 242,
+   "name": "Stalwart",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Ignores moves and abilities that draw in moves."
+  },
+  {
+   "id": "steam-engine",
+   "pokeapi_id": 243,
+   "name": "Steam Engine",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Boosts the Speed stat drastically when the Pokémon is hit by a Fire- or Water-type move."
+  },
+  {
+   "id": "punk-rock",
+   "pokeapi_id": 244,
+   "name": "Punk Rock",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Boosts sound-based moves and halves damage from the same moves."
+  },
+  {
+   "id": "sand-spit",
+   "pokeapi_id": 245,
+   "name": "Sand Spit",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Creates a sandstorm when hit by an attack."
+  },
+  {
+   "id": "ice-scales",
+   "pokeapi_id": 246,
+   "name": "Ice Scales",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Halves damage from Special moves."
+  },
+  {
+   "id": "ripen",
+   "pokeapi_id": 247,
+   "name": "Ripen",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Doubles the effect of berries."
+  },
+  {
+   "id": "ice-face",
+   "pokeapi_id": 248,
+   "name": "Ice Face",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "The Pokémon’s ice head can take a physical attack as a substitute, but the attack also changes the Pokémon’s appearance. The ice will be restored when it snows."
+  },
+  {
+   "id": "power-spot",
+   "pokeapi_id": 249,
+   "name": "Power Spot",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Just being next to the Pokémon powers up moves."
+  },
+  {
+   "id": "mimicry",
+   "pokeapi_id": 250,
+   "name": "Mimicry",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Changes type depending on the terrain."
+  },
+  {
+   "id": "screen-cleaner",
+   "pokeapi_id": 251,
+   "name": "Screen Cleaner",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Nullifies effects of Light Screen, Reflect, and Aurora Veil."
+  },
+  {
+   "id": "steely-spirit",
+   "pokeapi_id": 252,
+   "name": "Steely Spirit",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Powers up ally Pokémon's Steel-type moves."
+  },
+  {
+   "id": "perish-body",
+   "pokeapi_id": 253,
+   "name": "Perish Body",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "When hit by a move that makes direct contact, the Pokémon and the attacker will faint after three turns unless they switch out of battle."
+  },
+  {
+   "id": "wandering-spirit",
+   "pokeapi_id": 254,
+   "name": "Wandering Spirit",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Swaps abilities with opponents on contact."
+  },
+  {
+   "id": "gorilla-tactics",
+   "pokeapi_id": 255,
+   "name": "Gorilla Tactics",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Boosts the Pokémon's Attack stat but only allows the use of the first selected move."
+  },
+  {
+   "id": "neutralizing-gas",
+   "pokeapi_id": 256,
+   "name": "Neutralizing Gas",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Neutralizes abilities of all Pokémon in battle."
+  },
+  {
+   "id": "pastel-veil",
+   "pokeapi_id": 257,
+   "name": "Pastel Veil",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Prevents the Pokémon and its allies from being poisoned."
+  },
+  {
+   "id": "hunger-switch",
+   "pokeapi_id": 258,
+   "name": "Hunger Switch",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Causes Morpeko to change its form each turn, alternating between Full Belly Mode and Hangry Mode"
+  },
+  {
+   "id": "quick-draw",
+   "pokeapi_id": 259,
+   "name": "Quick Draw",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Enables the Pokémon to move first occasionally."
+  },
+  {
+   "id": "unseen-fist",
+   "pokeapi_id": 260,
+   "name": "Unseen Fist",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Contact moves can strike through Protect/Detect."
+  },
+  {
+   "id": "curious-medicine",
+   "pokeapi_id": 261,
+   "name": "Curious Medicine",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Resets all stat changes upon entering battlefield."
+  },
+  {
+   "id": "transistor",
+   "pokeapi_id": 262,
+   "name": "Transistor",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Powers up Electric-type moves."
+  },
+  {
+   "id": "dragons-maw",
+   "pokeapi_id": 263,
+   "name": "Dragon’s Maw",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Powers up Dragon-type moves."
+  },
+  {
+   "id": "chilling-neigh",
+   "pokeapi_id": 264,
+   "name": "Chilling Neigh",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Boosts Attack after knocking out a Pokémon."
+  },
+  {
+   "id": "grim-neigh",
+   "pokeapi_id": 265,
+   "name": "Grim Neigh",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Boosts Special Attack after knocking out a Pokémon."
+  },
+  {
+   "id": "as-one-glastrier",
+   "pokeapi_id": 266,
+   "name": "As One",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Combines the effects of Unnerve and Chilling Neigh."
+  },
+  {
+   "id": "as-one-spectrier",
+   "pokeapi_id": 267,
+   "name": "As One",
+   "generation": 8,
+   "is_main_series": true,
+   "short_effect": "Combines the effects of Unnerve and Grim Neigh."
+  },
+  {
+   "id": "lingering-aroma",
+   "pokeapi_id": 268,
+   "name": "Lingering Aroma",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Contact changes the attacker's Ability to Lingering Aroma."
+  },
+  {
+   "id": "seed-sower",
+   "pokeapi_id": 269,
+   "name": "Seed Sower",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Turns the ground into Grassy Terrain when the Pokémon is hit by an attack."
+  },
+  {
+   "id": "thermal-exchange",
+   "pokeapi_id": 270,
+   "name": "Thermal Exchange",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Raises Attack when hit by a Fire-type move. Cannot be burned."
+  },
+  {
+   "id": "anger-shell",
+   "pokeapi_id": 271,
+   "name": "Anger Shell",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "When the Pokémon's HP drops below half, Anger Shell lowers its Defense and Special Defense but its Attack, Special Attack and Speed are raised."
+  },
+  {
+   "id": "purifying-salt",
+   "pokeapi_id": 272,
+   "name": "Purifying Salt",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Protects from status conditions and halves damage from Ghost-type moves."
+  },
+  {
+   "id": "well-baked-body",
+   "pokeapi_id": 273,
+   "name": "Well-Baked Body",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Immune to Fire-type moves, and Defense is sharply boosted."
+  },
+  {
+   "id": "wind-rider",
+   "pokeapi_id": 274,
+   "name": "Wind Rider",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Gives immunity to wind moves, and causes the Pokémon's Attack to increase by one stage when hit by one."
+  },
+  {
+   "id": "guard-dog",
+   "pokeapi_id": 275,
+   "name": "Guard Dog",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Boosts Attack if intimidated, and prevents being forced to switch out."
+  },
+  {
+   "id": "rocky-payload",
+   "pokeapi_id": 276,
+   "name": "Rocky Payload",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Powers up Rock-type moves."
+  },
+  {
+   "id": "wind-power",
+   "pokeapi_id": 277,
+   "name": "Wind Power",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "When hit by a wind move, the power of the next Electric-type move it uses is doubled."
+  },
+  {
+   "id": "zero-to-hero",
+   "pokeapi_id": 278,
+   "name": "Zero to Hero",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Transforms into its Hero Form when switching out."
+  },
+  {
+   "id": "commander",
+   "pokeapi_id": 279,
+   "name": "Commander",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Goes inside the mouth of an ally Dondozo if one is on the field."
+  },
+  {
+   "id": "electromorphosis",
+   "pokeapi_id": 280,
+   "name": "Electromorphosis",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "When hit by an attack, the power of the next Electric-type move it uses is doubled."
+  },
+  {
+   "id": "protosynthesis",
+   "pokeapi_id": 281,
+   "name": "Protosynthesis",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Raises highest stat in harsh sunlight, or if holding Booster Energy."
+  },
+  {
+   "id": "quark-drive",
+   "pokeapi_id": 282,
+   "name": "Quark Drive",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Raises highest stat on Electric Terrain, or if holding Booster Energy."
+  },
+  {
+   "id": "good-as-gold",
+   "pokeapi_id": 283,
+   "name": "Good as Gold",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Gives immunity to status moves."
+  },
+  {
+   "id": "vessel-of-ruin",
+   "pokeapi_id": 284,
+   "name": "Vessel of Ruin",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Lowers Special Attack of all Pokémon except itself."
+  },
+  {
+   "id": "sword-of-ruin",
+   "pokeapi_id": 285,
+   "name": "Sword of Ruin",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Lowers Defense of all Pokémon except itself."
+  },
+  {
+   "id": "tablets-of-ruin",
+   "pokeapi_id": 286,
+   "name": "Tablets of Ruin",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Lowers Attack of all Pokémon except itself."
+  },
+  {
+   "id": "beads-of-ruin",
+   "pokeapi_id": 287,
+   "name": "Beads of Ruin",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Lowers Special Defense of all Pokémon except itself."
+  },
+  {
+   "id": "orichalcum-pulse",
+   "pokeapi_id": 288,
+   "name": "Orichalcum Pulse",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Turns the sunlight harsh when entering battle, and boosts Attack while active."
+  },
+  {
+   "id": "hadron-engine",
+   "pokeapi_id": 289,
+   "name": "Hadron Engine",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Creates an Electric Terrain when entering battle, and boosts Special Attack while active."
+  },
+  {
+   "id": "opportunist",
+   "pokeapi_id": 290,
+   "name": "Opportunist",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Copies stat boosts by the opponent."
+  },
+  {
+   "id": "cud-chew",
+   "pokeapi_id": 291,
+   "name": "Cud Chew",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Causes the Pokémon to reuse an already consumed Berry at the end of the next turn."
+  },
+  {
+   "id": "sharpness",
+   "pokeapi_id": 292,
+   "name": "Sharpness",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Powers up slicing moves."
+  },
+  {
+   "id": "supreme-overlord",
+   "pokeapi_id": 293,
+   "name": "Supreme Overlord",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Attack and Special Attack are boosted for each party Pokémon that has been defeated."
+  },
+  {
+   "id": "costar",
+   "pokeapi_id": 294,
+   "name": "Costar",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Copies ally's stat changes on entering battle."
+  },
+  {
+   "id": "toxic-debris",
+   "pokeapi_id": 295,
+   "name": "Toxic Debris",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Scatters poison spikes at the feet of the opposing team when the Pokémon takes damage from physical moves."
+  },
+  {
+   "id": "armor-tail",
+   "pokeapi_id": 296,
+   "name": "Armor Tail",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Prevents the opponent from using any moves that have priority, such as Quick Attack."
+  },
+  {
+   "id": "earth-eater",
+   "pokeapi_id": 297,
+   "name": "Earth Eater",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Restores HP when hit by a Ground-type move."
+  },
+  {
+   "id": "mycelium-might",
+   "pokeapi_id": 298,
+   "name": "Mycelium Might",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Status moves go last, but are not affected by the opponent's ability."
+  },
+  {
+   "id": "minds-eye",
+   "pokeapi_id": 299,
+   "name": "Mind’s Eye",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "The Pokémon ignores changes to opponents' evasiveness, its accuracy can't be lowered, and it can hit Ghost types with Normal- and Fighting-type moves."
+  },
+  {
+   "id": "supersweet-syrup",
+   "pokeapi_id": 300,
+   "name": "Supersweet Syrup",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Once per battle, when a Pokémon with Supersweet Syrup enters the battle, it lowers the evasion stat of all adjacent opponents by one stage. "
+  },
+  {
+   "id": "hospitality",
+   "pokeapi_id": 301,
+   "name": "Hospitality",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "When a Pokémon with Hospitality enters a battle, it restores HP for an ally by 25%."
+  },
+  {
+   "id": "toxic-chain",
+   "pokeapi_id": 302,
+   "name": "Toxic Chain",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "May cause bad poisoning when the Pokémon hits an opponent with a move."
+  },
+  {
+   "id": "embody-aspect",
+   "pokeapi_id": 303,
+   "name": "Embody Aspect",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Embody Aspect boosts a particular stat, depending on the form of a Terastallized Ogerpon"
+  },
+  {
+   "id": "tera-shift",
+   "pokeapi_id": 304,
+   "name": "Tera Shift",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "When Terapagos enters the battle, it turns into its Terastal Form until the end of the battle. "
+  },
+  {
+   "id": "tera-shell",
+   "pokeapi_id": 305,
+   "name": "Tera Shell",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "All damage-dealing moves that hit the Pokémon when its HP is full will not be very effective."
+  },
+  {
+   "id": "teraform-zero",
+   "pokeapi_id": 306,
+   "name": "Teraform Zero",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "As soon as Terapagos assumes its Stellar Form, it will immediately neutralize weather and terrain effects. "
+  },
+  {
+   "id": "poison-puppeteer",
+   "pokeapi_id": 307,
+   "name": "Poison Puppeteer",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Pokémon poisoned by Pecharunt's moves will also become confused."
+  },
+  {
+   "id": "piercing-drill",
+   "pokeapi_id": 308,
+   "name": "Piercing Drill",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "When the Pokémon uses contact moves, it can hit even targets that are protecting themselves."
+  },
+  {
+   "id": "dragonize",
+   "pokeapi_id": 309,
+   "name": "Dragonize",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "The Pokémon's Normal-type moves become Dragon-type moves and their power is boosted by 20%."
+  },
+  {
+   "id": "mega-sol",
+   "pokeapi_id": 310,
+   "name": "Mega Sol",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "The Pokémon can use its moves as if the weather were harsh sunlight."
+  },
+  {
+   "id": "spicy-spray",
+   "pokeapi_id": 311,
+   "name": "Spicy Spray",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "When the Pokémon takes damage from a move, it burns the attacker."
+  },
+  {
+   "id": "eelevate",
+   "pokeapi_id": 312,
+   "name": "Eelevate",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "The Pokémon floats off the ground, making it immune to Ground-type moves, as well as the Spikes, Toxic Spikes, and Sticky Web statuses. When the Pokémon knocks out a target with an attack, its highest stat is boosted by 1 stage."
+  },
+  {
+   "id": "fire-mane",
+   "pokeapi_id": 313,
+   "name": "Fire Mane",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "Boosts the power of the Pokémon's Fire-type moves by 50%."
+  },
+  {
+   "id": "aura-guard",
+   "pokeapi_id": 314,
+   "name": "Aura Guard",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "A Pokémon with Aura Guard takes half damage from moves that make contact."
+  },
+  {
+   "id": "special-order",
+   "pokeapi_id": 315,
+   "name": "Special Order",
+   "generation": 9,
+   "is_main_series": true,
+   "short_effect": "When the Pokémon enters a battle, its Sp. Atk stat is boosted by 1 stage."
+  },
+  {
+   "id": "mountaineer",
+   "pokeapi_id": 10001,
+   "name": "Mountaineer",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "wave-rider",
+   "pokeapi_id": 10002,
+   "name": "Wave Rider",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "skater",
+   "pokeapi_id": 10003,
+   "name": "Skater",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "thrust",
+   "pokeapi_id": 10004,
+   "name": "Thrust",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "perception",
+   "pokeapi_id": 10005,
+   "name": "Perception",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "parry",
+   "pokeapi_id": 10006,
+   "name": "Parry",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "instinct",
+   "pokeapi_id": 10007,
+   "name": "Instinct",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "dodge",
+   "pokeapi_id": 10008,
+   "name": "Dodge",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "jagged-edge",
+   "pokeapi_id": 10009,
+   "name": "Jagged Edge",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "frostbite",
+   "pokeapi_id": 10010,
+   "name": "Frostbite",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "tenacity",
+   "pokeapi_id": 10011,
+   "name": "Tenacity",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "pride",
+   "pokeapi_id": 10012,
+   "name": "Pride",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "deep-sleep",
+   "pokeapi_id": 10013,
+   "name": "Deep Sleep",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "power-nap",
+   "pokeapi_id": 10014,
+   "name": "Power Nap",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "spirit",
+   "pokeapi_id": 10015,
+   "name": "Spirit",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "warm-blanket",
+   "pokeapi_id": 10016,
+   "name": "Warm Blanket",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "gulp",
+   "pokeapi_id": 10017,
+   "name": "Gulp",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "herbivore",
+   "pokeapi_id": 10018,
+   "name": "Herbivore",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "sandpit",
+   "pokeapi_id": 10019,
+   "name": "Sandpit",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "hot-blooded",
+   "pokeapi_id": 10020,
+   "name": "Hot Blooded",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "medic",
+   "pokeapi_id": 10021,
+   "name": "Medic",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "life-force",
+   "pokeapi_id": 10022,
+   "name": "Life Force",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "lunchbox",
+   "pokeapi_id": 10023,
+   "name": "Lunchbox",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "nurse",
+   "pokeapi_id": 10024,
+   "name": "Nurse",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "melee",
+   "pokeapi_id": 10025,
+   "name": "Melee",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "sponge",
+   "pokeapi_id": 10026,
+   "name": "Sponge",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "bodyguard",
+   "pokeapi_id": 10027,
+   "name": "Bodyguard",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "hero",
+   "pokeapi_id": 10028,
+   "name": "Hero",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "last-bastion",
+   "pokeapi_id": 10029,
+   "name": "Last Bastion",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "stealth",
+   "pokeapi_id": 10030,
+   "name": "Stealth",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "vanguard",
+   "pokeapi_id": 10031,
+   "name": "Vanguard",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "nomad",
+   "pokeapi_id": 10032,
+   "name": "Nomad",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "sequence",
+   "pokeapi_id": 10033,
+   "name": "Sequence",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "grass-cloak",
+   "pokeapi_id": 10034,
+   "name": "Grass Cloak",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "celebrate",
+   "pokeapi_id": 10035,
+   "name": "Celebrate",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "lullaby",
+   "pokeapi_id": 10036,
+   "name": "Lullaby",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "calming",
+   "pokeapi_id": 10037,
+   "name": "Calming",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "daze",
+   "pokeapi_id": 10038,
+   "name": "Daze",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "frighten",
+   "pokeapi_id": 10039,
+   "name": "Frighten",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "interference",
+   "pokeapi_id": 10040,
+   "name": "Interference",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "mood-maker",
+   "pokeapi_id": 10041,
+   "name": "Mood Maker",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "confidence",
+   "pokeapi_id": 10042,
+   "name": "Confidence",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "fortune",
+   "pokeapi_id": 10043,
+   "name": "Fortune",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "bonanza",
+   "pokeapi_id": 10044,
+   "name": "Bonanza",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "explode",
+   "pokeapi_id": 10045,
+   "name": "Explode",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "omnipotent",
+   "pokeapi_id": 10046,
+   "name": "Omnipotent",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "share",
+   "pokeapi_id": 10047,
+   "name": "Share",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "black-hole",
+   "pokeapi_id": 10048,
+   "name": "Black Hole",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "shadow-dash",
+   "pokeapi_id": 10049,
+   "name": "Shadow Dash",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "sprint",
+   "pokeapi_id": 10050,
+   "name": "Sprint",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "disgust",
+   "pokeapi_id": 10051,
+   "name": "Disgust",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "high-rise",
+   "pokeapi_id": 10052,
+   "name": "High-rise",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "climber",
+   "pokeapi_id": 10053,
+   "name": "Climber",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "flame-boost",
+   "pokeapi_id": 10054,
+   "name": "Flame Boost",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "aqua-boost",
+   "pokeapi_id": 10055,
+   "name": "Aqua Boost",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "run-up",
+   "pokeapi_id": 10056,
+   "name": "Run Up",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "conqueror",
+   "pokeapi_id": 10057,
+   "name": "Conqueror",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "shackle",
+   "pokeapi_id": 10058,
+   "name": "Shackle",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "decoy",
+   "pokeapi_id": 10059,
+   "name": "Decoy",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  },
+  {
+   "id": "shield",
+   "pokeapi_id": 10060,
+   "name": "Shield",
+   "generation": 5,
+   "is_main_series": false,
+   "short_effect": null
+  }
+ ]
+}

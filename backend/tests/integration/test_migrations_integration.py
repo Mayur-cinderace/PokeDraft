@@ -30,10 +30,7 @@ async def test_alembic_baseline_migration_isolated(test_db_session: AsyncSession
     assert result.returncode == 0, f"Alembic failed: {result.stderr}"
 
     tables_res = await test_db_session.execute(
-        text(
-            "SELECT tablename FROM pg_tables "
-            "WHERE schemaname = 'public' ORDER BY tablename"
-        )
+        text("SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename")
     )
     tables = {row[0] for row in tables_res.fetchall()}
     assert tables == {"alembic_version"}

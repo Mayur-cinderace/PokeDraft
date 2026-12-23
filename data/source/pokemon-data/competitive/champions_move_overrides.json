@@ -1,0 +1,1411 @@
+{
+ "meta": {
+  "dataset_version": "1.0.0",
+  "retrieved": "2026-12-23",
+  "source_ids": [
+   "pokemon_showdown"
+  ],
+  "source_commit": "2aa3be359b73407a577d37f152e954ff502d53d6",
+  "note": "Simulator implementation; not an official Pokémon publication."
+ },
+ "records": [
+  {
+   "showdown_move_id": "absorb",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "acid",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "aeroblast",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "anchorshot",
+   "overrides": {
+    "basePower": 90
+   }
+  },
+  {
+   "showdown_move_id": "appleacid",
+   "overrides": {
+    "basePower": 90
+   }
+  },
+  {
+   "showdown_move_id": "armthrust",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "astonish",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "astralbarrage",
+   "overrides": {
+    "basePower": 110,
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "attackorder",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "aurorabeam",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "banefulbunker",
+   "overrides": {
+    "pp": 5
+   }
+  },
+  {
+   "showdown_move_id": "beakblast",
+   "overrides": {
+    "basePower": 120,
+    "pp": 5
+   }
+  },
+  {
+   "showdown_move_id": "behemothbash",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "behemothblade",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "blazingtorque",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "bleakwindstorm",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "bloodmoon",
+   "overrides": {
+    "basePower": 130,
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "blueflare",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "boltbeak",
+   "overrides": {
+    "basePower": 80
+   }
+  },
+  {
+   "showdown_move_id": "boltstrike",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "bonerush",
+   "overrides": {
+    "basePower": 30
+   }
+  },
+  {
+   "showdown_move_id": "branchpoke",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "brine",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "bubblebeam",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "burningbulwark",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "burnup",
+   "overrides": {
+    "isNonstandard": null
+   }
+  },
+  {
+   "showdown_move_id": "celebrate",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "chloroblast",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "clangoroussoul",
+   "overrides": {
+    "accuracy": true
+   }
+  },
+  {
+   "showdown_move_id": "collisioncourse",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "combattorque",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "confide",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "confusion",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "corrosivegas",
+   "overrides": {
+    "isNonstandard": null
+   }
+  },
+  {
+   "showdown_move_id": "crabhammer",
+   "overrides": {
+    "accuracy": 95
+   }
+  },
+  {
+   "showdown_move_id": "cut",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "darkvoid",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "defendorder",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "defensecurl",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "diamondstorm",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "disarmingvoice",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "doomdesire",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "doublekick",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "dragonascent",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "dragonbreath",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "dragonhammer",
+   "overrides": {
+    "basePower": 100,
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "dreameater",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "dynamaxcannon",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "echoedvoice",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "electrify",
+   "overrides": {
+    "isNonstandard": null
+   }
+  },
+  {
+   "showdown_move_id": "electrodrift",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "ember",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "esperwing",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "fairywind",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "falsesurrender",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "falseswipe",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "fierywrath",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "filletaway",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "firelash",
+   "overrides": {
+    "basePower": 90
+   }
+  },
+  {
+   "showdown_move_id": "firepledge",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "firstimpression",
+   "overrides": {
+    "basePower": 100
+   }
+  },
+  {
+   "showdown_move_id": "fishiousrend",
+   "overrides": {
+    "basePower": 80
+   }
+  },
+  {
+   "showdown_move_id": "flamewheel",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "fleurcannon",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "floralhealing",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "forcepalm",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "freezeshock",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "freezingglare",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "frostbreath",
+   "overrides": {
+    "accuracy": 100
+   }
+  },
+  {
+   "showdown_move_id": "furyattack",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "furycutter",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "furyswipes",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "fusionbolt",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "fusionflare",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "geargrind",
+   "overrides": {
+    "accuracy": 90,
+    "basePower": 60
+   }
+  },
+  {
+   "showdown_move_id": "glaciallance",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "glaciate",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "grasspledge",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "gravapple",
+   "overrides": {
+    "basePower": 90
+   }
+  },
+  {
+   "showdown_move_id": "growl",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "growth",
+   "overrides": {
+    "type": "Grass"
+   }
+  },
+  {
+   "showdown_move_id": "gust",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "happyhour",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "harden",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "headbutt",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "heartswap",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "holdback",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "holdhands",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "honeclaws",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "hornattack",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "hydrosteam",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "hyperdrill",
+   "overrides": {
+    "basePower": 120,
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "hyperspacefury",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "hyperspacehole",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "iceburn",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "incinerate",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "infernalparade",
+   "overrides": {
+    "basePower": 65
+   }
+  },
+  {
+   "showdown_move_id": "ivycudgel",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "judgment",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "junglehealing",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "kingsshield",
+   "overrides": {
+    "isNonstandard": null,
+    "pp": 5
+   }
+  },
+  {
+   "showdown_move_id": "leafage",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "leer",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "lick",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "lightofruin",
+   "overrides": {
+    "isNonstandard": null
+   }
+  },
+  {
+   "showdown_move_id": "lunarblessing",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "lunardance",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "magicalleaf",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "magicaltorque",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "makeitrain",
+   "overrides": {
+    "accuracy": 95
+   }
+  },
+  {
+   "showdown_move_id": "malignantchain",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "megadrain",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "megapunch",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "metalclaw",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "metalsound",
+   "overrides": {
+    "accuracy": 100
+   }
+  },
+  {
+   "showdown_move_id": "meteorassault",
+   "overrides": {
+    "isNonstandard": null,
+    "basePower": 170
+   }
+  },
+  {
+   "showdown_move_id": "metronome",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "mightycleave",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "mimic",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "mist",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "moongeistbeam",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "mountaingale",
+   "overrides": {
+    "basePower": 120
+   }
+  },
+  {
+   "showdown_move_id": "mysticalpower",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "nightdaze",
+   "overrides": {
+    "basePower": 90
+   }
+  },
+  {
+   "showdown_move_id": "nightslash",
+   "overrides": {
+    "pp": 20
+   }
+  },
+  {
+   "showdown_move_id": "nihillight",
+   "overrides": {
+    "pp": 5
+   }
+  },
+  {
+   "showdown_move_id": "noxioustorque",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "obstruct",
+   "overrides": {
+    "pp": 5
+   }
+  },
+  {
+   "showdown_move_id": "octolock",
+   "overrides": {
+    "isNonstandard": null
+   }
+  },
+  {
+   "showdown_move_id": "originpulse",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "payday",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "peck",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "photongeyser",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "playnice",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "poisongas",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "poisonsting",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "poisontail",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "powdersnow",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "powershift",
+   "overrides": {
+    "isNonstandard": null
+   }
+  },
+  {
+   "showdown_move_id": "precipiceblades",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "present",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "prismaticlaser",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "protect",
+   "overrides": {
+    "pp": 5
+   }
+  },
+  {
+   "showdown_move_id": "psybeam",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "psyblade",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "psychoboost",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "psyshieldbash",
+   "overrides": {
+    "basePower": 90
+   }
+  },
+  {
+   "showdown_move_id": "psystrike",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "purify",
+   "overrides": {
+    "pp": 5
+   }
+  },
+  {
+   "showdown_move_id": "razorleaf",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "relicsong",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "retaliate",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "revelationdance",
+   "overrides": {
+    "basePower": 100,
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "roaroftime",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "rocksmash",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "rockslide",
+   "overrides": {
+    "accuracy": 95
+   }
+  },
+  {
+   "showdown_move_id": "rockthrow",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "rollout",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "ruination",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "sacredfire",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "sandattack",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "sandsearstorm",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "sandstorm",
+   "overrides": {
+    "pp": 5
+   }
+  },
+  {
+   "showdown_move_id": "scratch",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "screech",
+   "overrides": {
+    "accuracy": 100
+   }
+  },
+  {
+   "showdown_move_id": "secretsword",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "seedflare",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "shadowforce",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "shelltrap",
+   "overrides": {
+    "pp": 10
+   }
+  },
+  {
+   "showdown_move_id": "shockwave",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "shoreup",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "silktrap",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "sketch",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "slam",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "slash",
+   "overrides": {
+    "basePower": 80
+   }
+  },
+  {
+   "showdown_move_id": "sludge",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "smog",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "smokescreen",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "snaptrap",
+   "overrides": {
+    "isNonstandard": null,
+    "type": "Steel"
+   }
+  },
+  {
+   "showdown_move_id": "snipeshot",
+   "overrides": {
+    "basePower": 85
+   }
+  },
+  {
+   "showdown_move_id": "snowscape",
+   "overrides": {
+    "pp": 5
+   }
+  },
+  {
+   "showdown_move_id": "spacialrend",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "spark",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "spikyshield",
+   "overrides": {
+    "pp": 5
+   }
+  },
+  {
+   "showdown_move_id": "spinout",
+   "overrides": {
+    "isNonstandard": "Past",
+    "pp": 10
+   }
+  },
+  {
+   "showdown_move_id": "spiritshackle",
+   "overrides": {
+    "basePower": 90
+   }
+  },
+  {
+   "showdown_move_id": "splash",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "springtidestorm",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "steameruption",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "steelwing",
+   "overrides": {
+    "accuracy": 100
+   }
+  },
+  {
+   "showdown_move_id": "stomp",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "stormthrow",
+   "overrides": {
+    "isNonstandard": null
+   }
+  },
+  {
+   "showdown_move_id": "strangesteam",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "strength",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "strengthsap",
+   "overrides": {
+    "pp": 5
+   }
+  },
+  {
+   "showdown_move_id": "sunsteelstrike",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "supersonic",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "surgingstrikes",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "swift",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "syrupbomb",
+   "overrides": {
+    "accuracy": 90
+   }
+  },
+  {
+   "showdown_move_id": "tachyoncutter",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "tackle",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "tailglow",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "tailwhip",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "takedown",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "takeheart",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "tarshot",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "teleport",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "terablast",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "terastarstorm",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "thunderclap",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "thunderouskick",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "thundershock",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "trickortreat",
+   "overrides": {
+    "isNonstandard": null
+   }
+  },
+  {
+   "showdown_move_id": "tripledive",
+   "overrides": {
+    "basePower": 35,
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "triplekick",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "tropkick",
+   "overrides": {
+    "basePower": 85
+   }
+  },
+  {
+   "showdown_move_id": "twister",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "vcreate",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "victorydance",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "vinewhip",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "visegrip",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "watergun",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "waterpledge",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "wickedblow",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "wickedtorque",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "wildboltstorm",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "wingattack",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "wish",
+   "overrides": {
+    "pp": 5
+   }
+  },
+  {
+   "showdown_move_id": "withdraw",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  },
+  {
+   "showdown_move_id": "workup",
+   "overrides": {
+    "isNonstandard": "Past"
+   }
+  }
+ ]
+}

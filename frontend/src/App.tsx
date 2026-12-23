@@ -1,5 +1,6 @@
 import { Volume2, VolumeX } from "lucide-react";
 import { useState } from "react";
+import { PokemonCatalog } from "./components/pokemon/PokemonCatalog";
 import { Button } from "./design-system/components/Button";
 import { Card } from "./design-system/components/Card";
 import { StateBanner } from "./design-system/components/StateBanner";
@@ -11,6 +12,7 @@ import { useBackendHealth } from "./hooks/useBackendHealth";
 export default function App() {
   const { status } = useBackendHealth();
   const [muted, setMuted] = useState(true);
+  const [activeTab, setActiveTab] = useState<"catalog" | "design-system">("catalog");
 
   const healthLabel =
     status === "loading"
@@ -36,6 +38,18 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-3">
+            <Button
+              variant={activeTab === "catalog" ? "primary" : "ghost"}
+              onClick={() => setActiveTab("catalog")}
+            >
+              Pokémon Catalog
+            </Button>
+            <Button
+              variant={activeTab === "design-system" ? "primary" : "ghost"}
+              onClick={() => setActiveTab("design-system")}
+            >
+              Design System
+            </Button>
             <StatusPill kind={status} label={healthLabel} />
             <Button
               variant="ghost"
@@ -58,7 +72,11 @@ export default function App() {
           />
         )}
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        {activeTab === "catalog" ? (
+          <PokemonCatalog />
+        ) : (
+          <>
+            <div className="grid gap-6 lg:grid-cols-2">
           <Card>
             <h2 className="text-base font-semibold">18 Pokémon Type Tokens</h2>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
@@ -134,7 +152,9 @@ export default function App() {
               description="Reconnecting automatically..."
             />
           </div>
-        </Card>
+            </Card>
+          </>
+        )}
       </main>
     </div>
   );

@@ -1,0 +1,549 @@
+{
+ "meta": {
+  "dataset_version": "1.3.0",
+  "retrieved": "2026-12-23",
+  "source_ids": [
+   "pokemon_champions_items"
+  ],
+  "source_url": "https://web-view.app.pokemonchampions.jp/battle/pages/events/rs179440087330payxlf/en/item.html",
+  "regulation_set": "M-D",
+  "official": true,
+  "coverage": "Full page as fetched (stored copy of 2026-12-22)."
+ },
+ "records": [
+  {
+   "name": "Cheri Berry"
+  },
+  {
+   "name": "Chesto Berry"
+  },
+  {
+   "name": "Pecha Berry"
+  },
+  {
+   "name": "Rawst Berry"
+  },
+  {
+   "name": "Aspear Berry"
+  },
+  {
+   "name": "Leppa Berry"
+  },
+  {
+   "name": "Oran Berry"
+  },
+  {
+   "name": "Persim Berry"
+  },
+  {
+   "name": "Lum Berry"
+  },
+  {
+   "name": "Sitrus Berry"
+  },
+  {
+   "name": "Occa Berry"
+  },
+  {
+   "name": "Passho Berry"
+  },
+  {
+   "name": "Wacan Berry"
+  },
+  {
+   "name": "Rindo Berry"
+  },
+  {
+   "name": "Yache Berry"
+  },
+  {
+   "name": "Chople Berry"
+  },
+  {
+   "name": "Kebia Berry"
+  },
+  {
+   "name": "Shuca Berry"
+  },
+  {
+   "name": "Coba Berry"
+  },
+  {
+   "name": "Payapa Berry"
+  },
+  {
+   "name": "Tanga Berry"
+  },
+  {
+   "name": "Charti Berry"
+  },
+  {
+   "name": "Kasib Berry"
+  },
+  {
+   "name": "Haban Berry"
+  },
+  {
+   "name": "Colbur Berry"
+  },
+  {
+   "name": "Babiri Berry"
+  },
+  {
+   "name": "Chilan Berry"
+  },
+  {
+   "name": "Bright Powder"
+  },
+  {
+   "name": "White Herb"
+  },
+  {
+   "name": "Quick Claw"
+  },
+  {
+   "name": "Mental Herb"
+  },
+  {
+   "name": "Choice Band"
+  },
+  {
+   "name": "King’s Rock"
+  },
+  {
+   "name": "Silver Powder"
+  },
+  {
+   "name": "Focus Band"
+  },
+  {
+   "name": "Scope Lens"
+  },
+  {
+   "name": "Metal Coat"
+  },
+  {
+   "name": "Leftovers"
+  },
+  {
+   "name": "Light Ball"
+  },
+  {
+   "name": "Soft Sand"
+  },
+  {
+   "name": "Hard Stone"
+  },
+  {
+   "name": "Miracle Seed"
+  },
+  {
+   "name": "Black Glasses"
+  },
+  {
+   "name": "Black Belt"
+  },
+  {
+   "name": "Magnet"
+  },
+  {
+   "name": "Mystic Water"
+  },
+  {
+   "name": "Sharp Beak"
+  },
+  {
+   "name": "Poison Barb"
+  },
+  {
+   "name": "Never-Melt Ice"
+  },
+  {
+   "name": "Spell Tag"
+  },
+  {
+   "name": "Twisted Spoon"
+  },
+  {
+   "name": "Charcoal"
+  },
+  {
+   "name": "Dragon Fang"
+  },
+  {
+   "name": "Silk Scarf"
+  },
+  {
+   "name": "Shell Bell"
+  },
+  {
+   "name": "Leek"
+  },
+  {
+   "name": "Wide Lens"
+  },
+  {
+   "name": "Muscle Band"
+  },
+  {
+   "name": "Wise Glasses"
+  },
+  {
+   "name": "Expert Belt"
+  },
+  {
+   "name": "Light Clay"
+  },
+  {
+   "name": "Life Orb"
+  },
+  {
+   "name": "Toxic Orb"
+  },
+  {
+   "name": "Flame Orb"
+  },
+  {
+   "name": "Focus Sash"
+  },
+  {
+   "name": "Zoom Lens"
+  },
+  {
+   "name": "Metronome"
+  },
+  {
+   "name": "Iron Ball"
+  },
+  {
+   "name": "Icy Rock"
+  },
+  {
+   "name": "Smooth Rock"
+  },
+  {
+   "name": "Heat Rock"
+  },
+  {
+   "name": "Damp Rock"
+  },
+  {
+   "name": "Choice Scarf"
+  },
+  {
+   "name": "Shed Shell"
+  },
+  {
+   "name": "Big Root"
+  },
+  {
+   "name": "Choice Specs"
+  },
+  {
+   "name": "Rocky Helmet"
+  },
+  {
+   "name": "Air Balloon"
+  },
+  {
+   "name": "Red Card"
+  },
+  {
+   "name": "Binding Band"
+  },
+  {
+   "name": "Eject Button"
+  },
+  {
+   "name": "Normal Gem"
+  },
+  {
+   "name": "Weakness Policy"
+  },
+  {
+   "name": "Assault Vest"
+  },
+  {
+   "name": "Gengarite"
+  },
+  {
+   "name": "Gardevoirite"
+  },
+  {
+   "name": "Ampharosite"
+  },
+  {
+   "name": "Venusaurite"
+  },
+  {
+   "name": "Charizardite X"
+  },
+  {
+   "name": "Blastoisinite"
+  },
+  {
+   "name": "Blazikenite"
+  },
+  {
+   "name": "Medichamite"
+  },
+  {
+   "name": "Houndoominite"
+  },
+  {
+   "name": "Aggronite"
+  },
+  {
+   "name": "Banettite"
+  },
+  {
+   "name": "Tyranitarite"
+  },
+  {
+   "name": "Scizorite"
+  },
+  {
+   "name": "Pinsirite"
+  },
+  {
+   "name": "Aerodactylite"
+  },
+  {
+   "name": "Lucarionite"
+  },
+  {
+   "name": "Abomasite"
+  },
+  {
+   "name": "Kangaskhanite"
+  },
+  {
+   "name": "Gyaradosite"
+  },
+  {
+   "name": "Absolite"
+  },
+  {
+   "name": "Charizardite Y"
+  },
+  {
+   "name": "Alakazite"
+  },
+  {
+   "name": "Heracronite"
+  },
+  {
+   "name": "Mawilite"
+  },
+  {
+   "name": "Manectite"
+  },
+  {
+   "name": "Garchompite"
+  },
+  {
+   "name": "Latiasite"
+  },
+  {
+   "name": "Latiosite"
+  },
+  {
+   "name": "Roseli Berry"
+  },
+  {
+   "name": "Swampertite"
+  },
+  {
+   "name": "Sceptilite"
+  },
+  {
+   "name": "Sablenite"
+  },
+  {
+   "name": "Altarianite"
+  },
+  {
+   "name": "Galladite"
+  },
+  {
+   "name": "Audinite"
+  },
+  {
+   "name": "Metagrossite"
+  },
+  {
+   "name": "Sharpedonite"
+  },
+  {
+   "name": "Slowbronite"
+  },
+  {
+   "name": "Steelixite"
+  },
+  {
+   "name": "Pidgeotite"
+  },
+  {
+   "name": "Glalitite"
+  },
+  {
+   "name": "Cameruptite"
+  },
+  {
+   "name": "Lopunnite"
+  },
+  {
+   "name": "Salamencite"
+  },
+  {
+   "name": "Beedrillite"
+  },
+  {
+   "name": "Adrenaline Orb"
+  },
+  {
+   "name": "Terrain Extender"
+  },
+  {
+   "name": "Electric Seed"
+  },
+  {
+   "name": "Psychic Seed"
+  },
+  {
+   "name": "Misty Seed"
+  },
+  {
+   "name": "Grassy Seed"
+  },
+  {
+   "name": "Mirror Herb"
+  },
+  {
+   "name": "Fairy Feather"
+  },
+  {
+   "name": "Clefablite"
+  },
+  {
+   "name": "Victreebelite"
+  },
+  {
+   "name": "Starminite"
+  },
+  {
+   "name": "Dragoninite"
+  },
+  {
+   "name": "Meganiumite"
+  },
+  {
+   "name": "Feraligite"
+  },
+  {
+   "name": "Skarmorite"
+  },
+  {
+   "name": "Froslassite"
+  },
+  {
+   "name": "Heatranite"
+  },
+  {
+   "name": "Emboarite"
+  },
+  {
+   "name": "Excadrite"
+  },
+  {
+   "name": "Scolipite"
+  },
+  {
+   "name": "Scraftinite"
+  },
+  {
+   "name": "Eelektrossite"
+  },
+  {
+   "name": "Chandelurite"
+  },
+  {
+   "name": "Chesnaughtite"
+  },
+  {
+   "name": "Delphoxite"
+  },
+  {
+   "name": "Greninjite"
+  },
+  {
+   "name": "Pyroarite"
+  },
+  {
+   "name": "Floettite"
+  },
+  {
+   "name": "Malamarite"
+  },
+  {
+   "name": "Barbaracite"
+  },
+  {
+   "name": "Dragalgite"
+  },
+  {
+   "name": "Hawluchanite"
+  },
+  {
+   "name": "Drampanite"
+  },
+  {
+   "name": "Falinksite"
+  },
+  {
+   "name": "Raichunite X"
+  },
+  {
+   "name": "Raichunite Y"
+  },
+  {
+   "name": "Chimechite"
+  },
+  {
+   "name": "Absolite Z"
+  },
+  {
+   "name": "Staraptite"
+  },
+  {
+   "name": "Garchompite Z"
+  },
+  {
+   "name": "Lucarionite Z"
+  },
+  {
+   "name": "Golurkite"
+  },
+  {
+   "name": "Meowsticite"
+  },
+  {
+   "name": "Crabominite"
+  },
+  {
+   "name": "Golisopite"
+  },
+  {
+   "name": "Scovillainite"
+  },
+  {
+   "name": "Baxcalibrite"
+  },
+  {
+   "name": "Tatsugirinite"
+  },
+  {
+   "name": "Glimmoranite"
+  }
+ ]
+}

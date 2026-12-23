@@ -1,0 +1,2583 @@
+{
+ "meta": {
+  "dataset_version": "1.0.0",
+  "retrieved": "2026-12-23",
+  "source_ids": [
+   "pokeapi",
+   "pokemon_showdown"
+  ],
+  "note": "required_item/required_move come from Showdown; null means not available."
+ },
+ "records": [
+  {
+   "pokemon_id": "venusaur-mega",
+   "base_pokemon_id": "venusaur",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Venusaurite",
+   "required_move": null,
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "abilities": [
+    {
+     "id": "thick-fat",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 80,
+    "attack": 100,
+    "defense": 123,
+    "special-attack": 122,
+    "special-defense": 120,
+    "speed": 80
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "charizard-mega-x",
+   "base_pokemon_id": "charizard",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Charizardite X",
+   "required_move": null,
+   "types": [
+    "fire",
+    "dragon"
+   ],
+   "abilities": [
+    {
+     "id": "tough-claws",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 78,
+    "attack": 130,
+    "defense": 111,
+    "special-attack": 130,
+    "special-defense": 85,
+    "speed": 100
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "charizard-mega-y",
+   "base_pokemon_id": "charizard",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Charizardite Y",
+   "required_move": null,
+   "types": [
+    "fire",
+    "flying"
+   ],
+   "abilities": [
+    {
+     "id": "drought",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 78,
+    "attack": 104,
+    "defense": 78,
+    "special-attack": 159,
+    "special-defense": 115,
+    "speed": 100
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "blastoise-mega",
+   "base_pokemon_id": "blastoise",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Blastoisinite",
+   "required_move": null,
+   "types": [
+    "water"
+   ],
+   "abilities": [
+    {
+     "id": "mega-launcher",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 79,
+    "attack": 103,
+    "defense": 120,
+    "special-attack": 135,
+    "special-defense": 115,
+    "speed": 78
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "beedrill-mega",
+   "base_pokemon_id": "beedrill",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Beedrillite",
+   "required_move": null,
+   "types": [
+    "bug",
+    "poison"
+   ],
+   "abilities": [
+    {
+     "id": "adaptability",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 65,
+    "attack": 150,
+    "defense": 40,
+    "special-attack": 15,
+    "special-defense": 80,
+    "speed": 145
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "pidgeot-mega",
+   "base_pokemon_id": "pidgeot",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Pidgeotite",
+   "required_move": null,
+   "types": [
+    "normal",
+    "flying"
+   ],
+   "abilities": [
+    {
+     "id": "no-guard",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 83,
+    "attack": 80,
+    "defense": 80,
+    "special-attack": 135,
+    "special-defense": 80,
+    "speed": 121
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "raichu-mega-x",
+   "base_pokemon_id": "raichu",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Raichunite X",
+   "required_move": null,
+   "types": [
+    "electric"
+   ],
+   "abilities": [
+    {
+     "id": "electric-surge",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 60,
+    "attack": 135,
+    "defense": 95,
+    "special-attack": 90,
+    "special-defense": 95,
+    "speed": 110
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "raichu-mega-y",
+   "base_pokemon_id": "raichu",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Raichunite Y",
+   "required_move": null,
+   "types": [
+    "electric"
+   ],
+   "abilities": [
+    {
+     "id": "no-guard",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 60,
+    "attack": 100,
+    "defense": 55,
+    "special-attack": 160,
+    "special-defense": 80,
+    "speed": 130
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "clefable-mega",
+   "base_pokemon_id": "clefable",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Clefablite",
+   "required_move": null,
+   "types": [
+    "fairy",
+    "flying"
+   ],
+   "abilities": [
+    {
+     "id": "magic-bounce",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 95,
+    "attack": 80,
+    "defense": 93,
+    "special-attack": 135,
+    "special-defense": 110,
+    "speed": 70
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "alakazam-mega",
+   "base_pokemon_id": "alakazam",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Alakazite",
+   "required_move": null,
+   "types": [
+    "psychic"
+   ],
+   "abilities": [
+    {
+     "id": "trace",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 55,
+    "attack": 50,
+    "defense": 65,
+    "special-attack": 175,
+    "special-defense": 105,
+    "speed": 150
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "victreebel-mega",
+   "base_pokemon_id": "victreebel",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Victreebelite",
+   "required_move": null,
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "abilities": [
+    {
+     "id": "innards-out",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 80,
+    "attack": 125,
+    "defense": 85,
+    "special-attack": 135,
+    "special-defense": 95,
+    "speed": 70
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "slowbro-mega",
+   "base_pokemon_id": "slowbro",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Slowbronite",
+   "required_move": null,
+   "types": [
+    "water",
+    "psychic"
+   ],
+   "abilities": [
+    {
+     "id": "shell-armor",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 95,
+    "attack": 75,
+    "defense": 180,
+    "special-attack": 130,
+    "special-defense": 80,
+    "speed": 30
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "gengar-mega",
+   "base_pokemon_id": "gengar",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Gengarite",
+   "required_move": null,
+   "types": [
+    "ghost",
+    "poison"
+   ],
+   "abilities": [
+    {
+     "id": "shadow-tag",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 60,
+    "attack": 65,
+    "defense": 80,
+    "special-attack": 170,
+    "special-defense": 95,
+    "speed": 130
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "kangaskhan-mega",
+   "base_pokemon_id": "kangaskhan",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Kangaskhanite",
+   "required_move": null,
+   "types": [
+    "normal"
+   ],
+   "abilities": [
+    {
+     "id": "parental-bond",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 105,
+    "attack": 125,
+    "defense": 100,
+    "special-attack": 60,
+    "special-defense": 100,
+    "speed": 100
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "starmie-mega",
+   "base_pokemon_id": "starmie",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Starminite",
+   "required_move": null,
+   "types": [
+    "water",
+    "psychic"
+   ],
+   "abilities": [
+    {
+     "id": "huge-power",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 60,
+    "attack": 100,
+    "defense": 105,
+    "special-attack": 130,
+    "special-defense": 105,
+    "speed": 120
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "pinsir-mega",
+   "base_pokemon_id": "pinsir",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Pinsirite",
+   "required_move": null,
+   "types": [
+    "bug",
+    "flying"
+   ],
+   "abilities": [
+    {
+     "id": "aerilate",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 65,
+    "attack": 155,
+    "defense": 120,
+    "special-attack": 65,
+    "special-defense": 90,
+    "speed": 105
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "gyarados-mega",
+   "base_pokemon_id": "gyarados",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Gyaradosite",
+   "required_move": null,
+   "types": [
+    "water",
+    "dark"
+   ],
+   "abilities": [
+    {
+     "id": "mold-breaker",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 95,
+    "attack": 155,
+    "defense": 109,
+    "special-attack": 70,
+    "special-defense": 130,
+    "speed": 81
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "aerodactyl-mega",
+   "base_pokemon_id": "aerodactyl",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Aerodactylite",
+   "required_move": null,
+   "types": [
+    "rock",
+    "flying"
+   ],
+   "abilities": [
+    {
+     "id": "tough-claws",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 80,
+    "attack": 135,
+    "defense": 85,
+    "special-attack": 70,
+    "special-defense": 95,
+    "speed": 150
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "dragonite-mega",
+   "base_pokemon_id": "dragonite",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Dragoninite",
+   "required_move": null,
+   "types": [
+    "dragon",
+    "flying"
+   ],
+   "abilities": [
+    {
+     "id": "multiscale",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 91,
+    "attack": 124,
+    "defense": 115,
+    "special-attack": 145,
+    "special-defense": 125,
+    "speed": 100
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "mewtwo-mega-x",
+   "base_pokemon_id": "mewtwo",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Mewtwonite X",
+   "required_move": null,
+   "types": [
+    "psychic",
+    "fighting"
+   ],
+   "abilities": [
+    {
+     "id": "steadfast",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 106,
+    "attack": 190,
+    "defense": 100,
+    "special-attack": 154,
+    "special-defense": 100,
+    "speed": 130
+   },
+   "champions_eligible_md": false
+  },
+  {
+   "pokemon_id": "mewtwo-mega-y",
+   "base_pokemon_id": "mewtwo",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Mewtwonite Y",
+   "required_move": null,
+   "types": [
+    "psychic"
+   ],
+   "abilities": [
+    {
+     "id": "insomnia",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 106,
+    "attack": 150,
+    "defense": 70,
+    "special-attack": 194,
+    "special-defense": 120,
+    "speed": 140
+   },
+   "champions_eligible_md": false
+  },
+  {
+   "pokemon_id": "meganium-mega",
+   "base_pokemon_id": "meganium",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Meganiumite",
+   "required_move": null,
+   "types": [
+    "grass",
+    "fairy"
+   ],
+   "abilities": [
+    {
+     "id": "mega-sol",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 80,
+    "attack": 92,
+    "defense": 115,
+    "special-attack": 143,
+    "special-defense": 115,
+    "speed": 80
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "feraligatr-mega",
+   "base_pokemon_id": "feraligatr",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Feraligite",
+   "required_move": null,
+   "types": [
+    "water",
+    "dragon"
+   ],
+   "abilities": [
+    {
+     "id": "dragonize",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 85,
+    "attack": 160,
+    "defense": 125,
+    "special-attack": 89,
+    "special-defense": 93,
+    "speed": 78
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "ampharos-mega",
+   "base_pokemon_id": "ampharos",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Ampharosite",
+   "required_move": null,
+   "types": [
+    "electric",
+    "dragon"
+   ],
+   "abilities": [
+    {
+     "id": "mold-breaker",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 90,
+    "attack": 95,
+    "defense": 105,
+    "special-attack": 165,
+    "special-defense": 110,
+    "speed": 45
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "steelix-mega",
+   "base_pokemon_id": "steelix",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Steelixite",
+   "required_move": null,
+   "types": [
+    "steel",
+    "ground"
+   ],
+   "abilities": [
+    {
+     "id": "sand-force",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 75,
+    "attack": 125,
+    "defense": 230,
+    "special-attack": 55,
+    "special-defense": 95,
+    "speed": 30
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "scizor-mega",
+   "base_pokemon_id": "scizor",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Scizorite",
+   "required_move": null,
+   "types": [
+    "bug",
+    "steel"
+   ],
+   "abilities": [
+    {
+     "id": "technician",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 70,
+    "attack": 150,
+    "defense": 140,
+    "special-attack": 65,
+    "special-defense": 100,
+    "speed": 75
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "heracross-mega",
+   "base_pokemon_id": "heracross",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Heracronite",
+   "required_move": null,
+   "types": [
+    "bug",
+    "fighting"
+   ],
+   "abilities": [
+    {
+     "id": "skill-link",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 80,
+    "attack": 185,
+    "defense": 115,
+    "special-attack": 40,
+    "special-defense": 105,
+    "speed": 75
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "skarmory-mega",
+   "base_pokemon_id": "skarmory",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Skarmorite",
+   "required_move": null,
+   "types": [
+    "steel",
+    "flying"
+   ],
+   "abilities": [
+    {
+     "id": "stalwart",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 65,
+    "attack": 140,
+    "defense": 110,
+    "special-attack": 40,
+    "special-defense": 100,
+    "speed": 110
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "houndoom-mega",
+   "base_pokemon_id": "houndoom",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Houndoominite",
+   "required_move": null,
+   "types": [
+    "dark",
+    "fire"
+   ],
+   "abilities": [
+    {
+     "id": "solar-power",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 75,
+    "attack": 90,
+    "defense": 90,
+    "special-attack": 140,
+    "special-defense": 90,
+    "speed": 115
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "tyranitar-mega",
+   "base_pokemon_id": "tyranitar",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Tyranitarite",
+   "required_move": null,
+   "types": [
+    "rock",
+    "dark"
+   ],
+   "abilities": [
+    {
+     "id": "sand-stream",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 100,
+    "attack": 164,
+    "defense": 150,
+    "special-attack": 95,
+    "special-defense": 120,
+    "speed": 71
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "sceptile-mega",
+   "base_pokemon_id": "sceptile",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Sceptilite",
+   "required_move": null,
+   "types": [
+    "grass",
+    "dragon"
+   ],
+   "abilities": [
+    {
+     "id": "lightning-rod",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 70,
+    "attack": 110,
+    "defense": 75,
+    "special-attack": 145,
+    "special-defense": 85,
+    "speed": 145
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "blaziken-mega",
+   "base_pokemon_id": "blaziken",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Blazikenite",
+   "required_move": null,
+   "types": [
+    "fire",
+    "fighting"
+   ],
+   "abilities": [
+    {
+     "id": "speed-boost",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 80,
+    "attack": 160,
+    "defense": 80,
+    "special-attack": 130,
+    "special-defense": 80,
+    "speed": 100
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "swampert-mega",
+   "base_pokemon_id": "swampert",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Swampertite",
+   "required_move": null,
+   "types": [
+    "water",
+    "ground"
+   ],
+   "abilities": [
+    {
+     "id": "swift-swim",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 100,
+    "attack": 150,
+    "defense": 110,
+    "special-attack": 95,
+    "special-defense": 110,
+    "speed": 70
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "gardevoir-mega",
+   "base_pokemon_id": "gardevoir",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Gardevoirite",
+   "required_move": null,
+   "types": [
+    "psychic",
+    "fairy"
+   ],
+   "abilities": [
+    {
+     "id": "pixilate",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 68,
+    "attack": 85,
+    "defense": 65,
+    "special-attack": 165,
+    "special-defense": 135,
+    "speed": 100
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "sableye-mega",
+   "base_pokemon_id": "sableye",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Sablenite",
+   "required_move": null,
+   "types": [
+    "dark",
+    "ghost"
+   ],
+   "abilities": [
+    {
+     "id": "magic-bounce",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 50,
+    "attack": 85,
+    "defense": 125,
+    "special-attack": 85,
+    "special-defense": 115,
+    "speed": 20
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "mawile-mega",
+   "base_pokemon_id": "mawile",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Mawilite",
+   "required_move": null,
+   "types": [
+    "steel",
+    "fairy"
+   ],
+   "abilities": [
+    {
+     "id": "huge-power",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 50,
+    "attack": 105,
+    "defense": 125,
+    "special-attack": 55,
+    "special-defense": 95,
+    "speed": 50
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "aggron-mega",
+   "base_pokemon_id": "aggron",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Aggronite",
+   "required_move": null,
+   "types": [
+    "steel"
+   ],
+   "abilities": [
+    {
+     "id": "filter",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 70,
+    "attack": 140,
+    "defense": 230,
+    "special-attack": 60,
+    "special-defense": 80,
+    "speed": 50
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "medicham-mega",
+   "base_pokemon_id": "medicham",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Medichamite",
+   "required_move": null,
+   "types": [
+    "fighting",
+    "psychic"
+   ],
+   "abilities": [
+    {
+     "id": "pure-power",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 60,
+    "attack": 100,
+    "defense": 85,
+    "special-attack": 80,
+    "special-defense": 85,
+    "speed": 100
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "manectric-mega",
+   "base_pokemon_id": "manectric",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Manectite",
+   "required_move": null,
+   "types": [
+    "electric"
+   ],
+   "abilities": [
+    {
+     "id": "intimidate",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 70,
+    "attack": 75,
+    "defense": 80,
+    "special-attack": 135,
+    "special-defense": 80,
+    "speed": 135
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "sharpedo-mega",
+   "base_pokemon_id": "sharpedo",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Sharpedonite",
+   "required_move": null,
+   "types": [
+    "water",
+    "dark"
+   ],
+   "abilities": [
+    {
+     "id": "strong-jaw",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 70,
+    "attack": 140,
+    "defense": 70,
+    "special-attack": 110,
+    "special-defense": 65,
+    "speed": 105
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "camerupt-mega",
+   "base_pokemon_id": "camerupt",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Cameruptite",
+   "required_move": null,
+   "types": [
+    "fire",
+    "ground"
+   ],
+   "abilities": [
+    {
+     "id": "sheer-force",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 70,
+    "attack": 120,
+    "defense": 100,
+    "special-attack": 145,
+    "special-defense": 105,
+    "speed": 20
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "altaria-mega",
+   "base_pokemon_id": "altaria",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Altarianite",
+   "required_move": null,
+   "types": [
+    "dragon",
+    "fairy"
+   ],
+   "abilities": [
+    {
+     "id": "pixilate",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 75,
+    "attack": 110,
+    "defense": 110,
+    "special-attack": 110,
+    "special-defense": 105,
+    "speed": 80
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "banette-mega",
+   "base_pokemon_id": "banette",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Banettite",
+   "required_move": null,
+   "types": [
+    "ghost"
+   ],
+   "abilities": [
+    {
+     "id": "prankster",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 64,
+    "attack": 165,
+    "defense": 75,
+    "special-attack": 93,
+    "special-defense": 83,
+    "speed": 75
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "chimecho-mega",
+   "base_pokemon_id": "chimecho",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Chimechite",
+   "required_move": null,
+   "types": [
+    "psychic",
+    "steel"
+   ],
+   "abilities": [
+    {
+     "id": "levitate",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 75,
+    "attack": 50,
+    "defense": 110,
+    "special-attack": 135,
+    "special-defense": 120,
+    "speed": 65
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "absol-mega",
+   "base_pokemon_id": "absol",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Absolite",
+   "required_move": null,
+   "types": [
+    "dark"
+   ],
+   "abilities": [
+    {
+     "id": "magic-bounce",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 65,
+    "attack": 150,
+    "defense": 60,
+    "special-attack": 115,
+    "special-defense": 60,
+    "speed": 115
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "absol-mega-z",
+   "base_pokemon_id": "absol",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Absolite Z",
+   "required_move": null,
+   "types": [
+    "dark",
+    "ghost"
+   ],
+   "abilities": [
+    {
+     "id": "sharpness",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 65,
+    "attack": 154,
+    "defense": 60,
+    "special-attack": 75,
+    "special-defense": 60,
+    "speed": 151
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "glalie-mega",
+   "base_pokemon_id": "glalie",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Glalitite",
+   "required_move": null,
+   "types": [
+    "ice"
+   ],
+   "abilities": [
+    {
+     "id": "refrigerate",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 80,
+    "attack": 120,
+    "defense": 80,
+    "special-attack": 120,
+    "special-defense": 80,
+    "speed": 100
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "salamence-mega",
+   "base_pokemon_id": "salamence",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Salamencite",
+   "required_move": null,
+   "types": [
+    "dragon",
+    "flying"
+   ],
+   "abilities": [
+    {
+     "id": "aerilate",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 95,
+    "attack": 145,
+    "defense": 130,
+    "special-attack": 120,
+    "special-defense": 90,
+    "speed": 120
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "metagross-mega",
+   "base_pokemon_id": "metagross",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Metagrossite",
+   "required_move": null,
+   "types": [
+    "steel",
+    "psychic"
+   ],
+   "abilities": [
+    {
+     "id": "tough-claws",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 80,
+    "attack": 145,
+    "defense": 150,
+    "special-attack": 105,
+    "special-defense": 110,
+    "speed": 110
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "latias-mega",
+   "base_pokemon_id": "latias",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Latiasite",
+   "required_move": null,
+   "types": [
+    "dragon",
+    "psychic"
+   ],
+   "abilities": [
+    {
+     "id": "levitate",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 80,
+    "attack": 100,
+    "defense": 120,
+    "special-attack": 140,
+    "special-defense": 150,
+    "speed": 110
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "latios-mega",
+   "base_pokemon_id": "latios",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Latiosite",
+   "required_move": null,
+   "types": [
+    "dragon",
+    "psychic"
+   ],
+   "abilities": [
+    {
+     "id": "levitate",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 80,
+    "attack": 130,
+    "defense": 100,
+    "special-attack": 160,
+    "special-defense": 120,
+    "speed": 110
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "rayquaza-mega",
+   "base_pokemon_id": "rayquaza",
+   "base_link_source": "pokemon_showdown",
+   "required_item": null,
+   "required_move": "Dragon Ascent",
+   "types": [
+    "dragon",
+    "flying"
+   ],
+   "abilities": [
+    {
+     "id": "delta-stream",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 105,
+    "attack": 180,
+    "defense": 100,
+    "special-attack": 180,
+    "special-defense": 100,
+    "speed": 115
+   },
+   "champions_eligible_md": false
+  },
+  {
+   "pokemon_id": "staraptor-mega",
+   "base_pokemon_id": "staraptor",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Staraptite",
+   "required_move": null,
+   "types": [
+    "fighting",
+    "flying"
+   ],
+   "abilities": [
+    {
+     "id": "contrary",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 85,
+    "attack": 140,
+    "defense": 100,
+    "special-attack": 60,
+    "special-defense": 90,
+    "speed": 110
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "lopunny-mega",
+   "base_pokemon_id": "lopunny",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Lopunnite",
+   "required_move": null,
+   "types": [
+    "normal",
+    "fighting"
+   ],
+   "abilities": [
+    {
+     "id": "scrappy",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 65,
+    "attack": 136,
+    "defense": 94,
+    "special-attack": 54,
+    "special-defense": 96,
+    "speed": 135
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "garchomp-mega",
+   "base_pokemon_id": "garchomp",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Garchompite",
+   "required_move": null,
+   "types": [
+    "dragon",
+    "ground"
+   ],
+   "abilities": [
+    {
+     "id": "sand-force",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 108,
+    "attack": 170,
+    "defense": 115,
+    "special-attack": 120,
+    "special-defense": 95,
+    "speed": 92
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "garchomp-mega-z",
+   "base_pokemon_id": "garchomp",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Garchompite Z",
+   "required_move": null,
+   "types": [
+    "dragon"
+   ],
+   "abilities": [
+    {
+     "id": "levitate",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 108,
+    "attack": 130,
+    "defense": 85,
+    "special-attack": 141,
+    "special-defense": 85,
+    "speed": 151
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "lucario-mega",
+   "base_pokemon_id": "lucario",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Lucarionite",
+   "required_move": null,
+   "types": [
+    "fighting",
+    "steel"
+   ],
+   "abilities": [
+    {
+     "id": "adaptability",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 70,
+    "attack": 145,
+    "defense": 88,
+    "special-attack": 140,
+    "special-defense": 70,
+    "speed": 112
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "lucario-mega-z",
+   "base_pokemon_id": "lucario",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Lucarionite Z",
+   "required_move": null,
+   "types": [
+    "fighting",
+    "steel"
+   ],
+   "abilities": [
+    {
+     "id": "aura-guard",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 70,
+    "attack": 100,
+    "defense": 70,
+    "special-attack": 164,
+    "special-defense": 70,
+    "speed": 151
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "abomasnow-mega",
+   "base_pokemon_id": "abomasnow",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Abomasite",
+   "required_move": null,
+   "types": [
+    "grass",
+    "ice"
+   ],
+   "abilities": [
+    {
+     "id": "snow-warning",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 90,
+    "attack": 132,
+    "defense": 105,
+    "special-attack": 132,
+    "special-defense": 105,
+    "speed": 30
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "gallade-mega",
+   "base_pokemon_id": "gallade",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Galladite",
+   "required_move": null,
+   "types": [
+    "psychic",
+    "fighting"
+   ],
+   "abilities": [
+    {
+     "id": "inner-focus",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 68,
+    "attack": 165,
+    "defense": 95,
+    "special-attack": 65,
+    "special-defense": 115,
+    "speed": 110
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "froslass-mega",
+   "base_pokemon_id": "froslass",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Froslassite",
+   "required_move": null,
+   "types": [
+    "ice",
+    "ghost"
+   ],
+   "abilities": [
+    {
+     "id": "snow-warning",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 70,
+    "attack": 80,
+    "defense": 70,
+    "special-attack": 140,
+    "special-defense": 100,
+    "speed": 120
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "heatran-mega",
+   "base_pokemon_id": "heatran",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Heatranite",
+   "required_move": null,
+   "types": [
+    "fire",
+    "steel"
+   ],
+   "abilities": [
+    {
+     "id": "water-compaction",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 91,
+    "attack": 120,
+    "defense": 106,
+    "special-attack": 175,
+    "special-defense": 141,
+    "speed": 67
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "darkrai-mega",
+   "base_pokemon_id": "darkrai",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Darkranite",
+   "required_move": null,
+   "types": [
+    "dark"
+   ],
+   "abilities": [],
+   "base_stats": {
+    "hp": 70,
+    "attack": 120,
+    "defense": 130,
+    "special-attack": 165,
+    "special-defense": 130,
+    "speed": 85
+   },
+   "champions_eligible_md": false
+  },
+  {
+   "pokemon_id": "emboar-mega",
+   "base_pokemon_id": "emboar",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Emboarite",
+   "required_move": null,
+   "types": [
+    "fire",
+    "fighting"
+   ],
+   "abilities": [
+    {
+     "id": "mold-breaker",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 110,
+    "attack": 148,
+    "defense": 75,
+    "special-attack": 110,
+    "special-defense": 110,
+    "speed": 75
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "excadrill-mega",
+   "base_pokemon_id": "excadrill",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Excadrite",
+   "required_move": null,
+   "types": [
+    "ground",
+    "steel"
+   ],
+   "abilities": [
+    {
+     "id": "piercing-drill",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 110,
+    "attack": 165,
+    "defense": 100,
+    "special-attack": 65,
+    "special-defense": 65,
+    "speed": 103
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "audino-mega",
+   "base_pokemon_id": "audino",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Audinite",
+   "required_move": null,
+   "types": [
+    "normal",
+    "fairy"
+   ],
+   "abilities": [
+    {
+     "id": "healer",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 103,
+    "attack": 60,
+    "defense": 126,
+    "special-attack": 80,
+    "special-defense": 126,
+    "speed": 50
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "scolipede-mega",
+   "base_pokemon_id": "scolipede",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Scolipite",
+   "required_move": null,
+   "types": [
+    "bug",
+    "poison"
+   ],
+   "abilities": [
+    {
+     "id": "shell-armor",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 60,
+    "attack": 140,
+    "defense": 149,
+    "special-attack": 75,
+    "special-defense": 99,
+    "speed": 62
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "scrafty-mega",
+   "base_pokemon_id": "scrafty",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Scraftinite",
+   "required_move": null,
+   "types": [
+    "dark",
+    "fighting"
+   ],
+   "abilities": [
+    {
+     "id": "intimidate",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 65,
+    "attack": 130,
+    "defense": 135,
+    "special-attack": 55,
+    "special-defense": 135,
+    "speed": 68
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "eelektross-mega",
+   "base_pokemon_id": "eelektross",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Eelektrossite",
+   "required_move": null,
+   "types": [
+    "electric"
+   ],
+   "abilities": [
+    {
+     "id": "eelevate",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 85,
+    "attack": 145,
+    "defense": 80,
+    "special-attack": 135,
+    "special-defense": 90,
+    "speed": 80
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "chandelure-mega",
+   "base_pokemon_id": "chandelure",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Chandelurite",
+   "required_move": null,
+   "types": [
+    "ghost",
+    "fire"
+   ],
+   "abilities": [
+    {
+     "id": "infiltrator",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 60,
+    "attack": 75,
+    "defense": 110,
+    "special-attack": 175,
+    "special-defense": 110,
+    "speed": 90
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "golurk-mega",
+   "base_pokemon_id": "golurk",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Golurkite",
+   "required_move": null,
+   "types": [
+    "ground",
+    "ghost"
+   ],
+   "abilities": [
+    {
+     "id": "unseen-fist",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 89,
+    "attack": 159,
+    "defense": 105,
+    "special-attack": 70,
+    "special-defense": 105,
+    "speed": 55
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "chesnaught-mega",
+   "base_pokemon_id": "chesnaught",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Chesnaughtite",
+   "required_move": null,
+   "types": [
+    "grass",
+    "fighting"
+   ],
+   "abilities": [
+    {
+     "id": "bulletproof",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 88,
+    "attack": 137,
+    "defense": 172,
+    "special-attack": 74,
+    "special-defense": 115,
+    "speed": 44
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "delphox-mega",
+   "base_pokemon_id": "delphox",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Delphoxite",
+   "required_move": null,
+   "types": [
+    "fire",
+    "psychic"
+   ],
+   "abilities": [
+    {
+     "id": "levitate",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 75,
+    "attack": 69,
+    "defense": 72,
+    "special-attack": 159,
+    "special-defense": 125,
+    "speed": 134
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "greninja-mega",
+   "base_pokemon_id": "greninja",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Greninjite",
+   "required_move": null,
+   "types": [
+    "water",
+    "dark"
+   ],
+   "abilities": [
+    {
+     "id": "protean",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 72,
+    "attack": 125,
+    "defense": 77,
+    "special-attack": 133,
+    "special-defense": 81,
+    "speed": 142
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "pyroar-mega",
+   "base_pokemon_id": "pyroar-male",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Pyroarite",
+   "required_move": null,
+   "types": [
+    "fire",
+    "normal"
+   ],
+   "abilities": [
+    {
+     "id": "fire-mane",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 86,
+    "attack": 88,
+    "defense": 92,
+    "special-attack": 129,
+    "special-defense": 86,
+    "speed": 126
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "floette-mega",
+   "base_pokemon_id": "floette-eternal",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Floettite",
+   "required_move": null,
+   "types": [
+    "fairy"
+   ],
+   "abilities": [
+    {
+     "id": "fairy-aura",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 74,
+    "attack": 85,
+    "defense": 87,
+    "special-attack": 155,
+    "special-defense": 148,
+    "speed": 102
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "meowstic-male-mega",
+   "base_pokemon_id": "meowstic-male",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Meowsticite",
+   "required_move": null,
+   "types": [
+    "psychic"
+   ],
+   "abilities": [
+    {
+     "id": "trace",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 74,
+    "attack": 48,
+    "defense": 76,
+    "special-attack": 143,
+    "special-defense": 101,
+    "speed": 124
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "meowstic-female-mega",
+   "base_pokemon_id": "meowstic-male",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Meowsticite",
+   "required_move": null,
+   "types": [
+    "psychic"
+   ],
+   "abilities": [
+    {
+     "id": "trace",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 74,
+    "attack": 48,
+    "defense": 76,
+    "special-attack": 143,
+    "special-defense": 101,
+    "speed": 124
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "malamar-mega",
+   "base_pokemon_id": "malamar",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Malamarite",
+   "required_move": null,
+   "types": [
+    "dark",
+    "psychic"
+   ],
+   "abilities": [
+    {
+     "id": "contrary",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 86,
+    "attack": 102,
+    "defense": 88,
+    "special-attack": 98,
+    "special-defense": 120,
+    "speed": 88
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "barbaracle-mega",
+   "base_pokemon_id": "barbaracle",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Barbaracite",
+   "required_move": null,
+   "types": [
+    "rock",
+    "fighting"
+   ],
+   "abilities": [
+    {
+     "id": "tough-claws",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 72,
+    "attack": 140,
+    "defense": 130,
+    "special-attack": 64,
+    "special-defense": 106,
+    "speed": 88
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "dragalge-mega",
+   "base_pokemon_id": "dragalge",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Dragalgite",
+   "required_move": null,
+   "types": [
+    "poison",
+    "dragon"
+   ],
+   "abilities": [
+    {
+     "id": "regenerator",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 65,
+    "attack": 85,
+    "defense": 105,
+    "special-attack": 132,
+    "special-defense": 163,
+    "speed": 44
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "hawlucha-mega",
+   "base_pokemon_id": "hawlucha",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Hawluchanite",
+   "required_move": null,
+   "types": [
+    "fighting",
+    "flying"
+   ],
+   "abilities": [
+    {
+     "id": "no-guard",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 78,
+    "attack": 137,
+    "defense": 100,
+    "special-attack": 74,
+    "special-defense": 93,
+    "speed": 118
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "zygarde-mega",
+   "base_pokemon_id": "zygarde-50",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Zygardite",
+   "required_move": null,
+   "types": [
+    "dragon",
+    "ground"
+   ],
+   "abilities": [],
+   "base_stats": {
+    "hp": 216,
+    "attack": 70,
+    "defense": 91,
+    "special-attack": 216,
+    "special-defense": 85,
+    "speed": 100
+   },
+   "champions_eligible_md": false
+  },
+  {
+   "pokemon_id": "diancie-mega",
+   "base_pokemon_id": "diancie",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Diancite",
+   "required_move": null,
+   "types": [
+    "rock",
+    "fairy"
+   ],
+   "abilities": [
+    {
+     "id": "magic-bounce",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 50,
+    "attack": 160,
+    "defense": 110,
+    "special-attack": 160,
+    "special-defense": 110,
+    "speed": 110
+   },
+   "champions_eligible_md": false
+  },
+  {
+   "pokemon_id": "crabominable-mega",
+   "base_pokemon_id": "crabominable",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Crabominite",
+   "required_move": null,
+   "types": [
+    "fighting",
+    "ice"
+   ],
+   "abilities": [
+    {
+     "id": "iron-fist",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 97,
+    "attack": 157,
+    "defense": 122,
+    "special-attack": 62,
+    "special-defense": 107,
+    "speed": 33
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "golisopod-mega",
+   "base_pokemon_id": "golisopod",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Golisopite",
+   "required_move": null,
+   "types": [
+    "bug",
+    "steel"
+   ],
+   "abilities": [
+    {
+     "id": "tough-claws",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 75,
+    "attack": 150,
+    "defense": 175,
+    "special-attack": 70,
+    "special-defense": 120,
+    "speed": 40
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "drampa-mega",
+   "base_pokemon_id": "drampa",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Drampanite",
+   "required_move": null,
+   "types": [
+    "normal",
+    "dragon"
+   ],
+   "abilities": [
+    {
+     "id": "berserk",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 78,
+    "attack": 85,
+    "defense": 110,
+    "special-attack": 160,
+    "special-defense": 116,
+    "speed": 36
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "magearna-mega",
+   "base_pokemon_id": "magearna",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Magearnite",
+   "required_move": null,
+   "types": [
+    "steel",
+    "fairy"
+   ],
+   "abilities": [],
+   "base_stats": {
+    "hp": 80,
+    "attack": 125,
+    "defense": 115,
+    "special-attack": 170,
+    "special-defense": 115,
+    "speed": 95
+   },
+   "champions_eligible_md": false
+  },
+  {
+   "pokemon_id": "magearna-original-mega",
+   "base_pokemon_id": "magearna-original",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Magearnite",
+   "required_move": null,
+   "types": [
+    "steel",
+    "fairy"
+   ],
+   "abilities": [],
+   "base_stats": {
+    "hp": 80,
+    "attack": 125,
+    "defense": 115,
+    "special-attack": 170,
+    "special-defense": 115,
+    "speed": 95
+   },
+   "champions_eligible_md": false
+  },
+  {
+   "pokemon_id": "zeraora-mega",
+   "base_pokemon_id": "zeraora",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Zeraorite",
+   "required_move": null,
+   "types": [
+    "electric"
+   ],
+   "abilities": [],
+   "base_stats": {
+    "hp": 88,
+    "attack": 157,
+    "defense": 75,
+    "special-attack": 147,
+    "special-defense": 80,
+    "speed": 153
+   },
+   "champions_eligible_md": false
+  },
+  {
+   "pokemon_id": "falinks-mega",
+   "base_pokemon_id": "falinks",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Falinksite",
+   "required_move": null,
+   "types": [
+    "fighting"
+   ],
+   "abilities": [
+    {
+     "id": "defiant",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 65,
+    "attack": 135,
+    "defense": 135,
+    "special-attack": 70,
+    "special-defense": 65,
+    "speed": 100
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "scovillain-mega",
+   "base_pokemon_id": "scovillain",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Scovillainite",
+   "required_move": null,
+   "types": [
+    "grass",
+    "fire"
+   ],
+   "abilities": [
+    {
+     "id": "spicy-spray",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 65,
+    "attack": 138,
+    "defense": 85,
+    "special-attack": 138,
+    "special-defense": 85,
+    "speed": 75
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "glimmora-mega",
+   "base_pokemon_id": "glimmora",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Glimmoranite",
+   "required_move": null,
+   "types": [
+    "rock",
+    "poison"
+   ],
+   "abilities": [
+    {
+     "id": "adaptability",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 83,
+    "attack": 90,
+    "defense": 105,
+    "special-attack": 150,
+    "special-defense": 96,
+    "speed": 101
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "tatsugiri-curly-mega",
+   "base_pokemon_id": "tatsugiri-curly",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Tatsugirinite",
+   "required_move": null,
+   "types": [
+    "dragon",
+    "water"
+   ],
+   "abilities": [
+    {
+     "id": "special-order",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 68,
+    "attack": 65,
+    "defense": 90,
+    "special-attack": 135,
+    "special-defense": 125,
+    "speed": 92
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "tatsugiri-droopy-mega",
+   "base_pokemon_id": "tatsugiri-droopy",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Tatsugirinite",
+   "required_move": null,
+   "types": [
+    "dragon",
+    "water"
+   ],
+   "abilities": [
+    {
+     "id": "special-order",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 68,
+    "attack": 65,
+    "defense": 90,
+    "special-attack": 135,
+    "special-defense": 125,
+    "speed": 92
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "tatsugiri-stretchy-mega",
+   "base_pokemon_id": "tatsugiri-stretchy",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Tatsugirinite",
+   "required_move": null,
+   "types": [
+    "dragon",
+    "water"
+   ],
+   "abilities": [
+    {
+     "id": "special-order",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 68,
+    "attack": 65,
+    "defense": 90,
+    "special-attack": 135,
+    "special-defense": 125,
+    "speed": 92
+   },
+   "champions_eligible_md": true
+  },
+  {
+   "pokemon_id": "baxcalibur-mega",
+   "base_pokemon_id": "baxcalibur",
+   "base_link_source": "pokemon_showdown",
+   "required_item": "Baxcalibrite",
+   "required_move": null,
+   "types": [
+    "dragon",
+    "ice"
+   ],
+   "abilities": [
+    {
+     "id": "thermal-exchange",
+     "slot": 1,
+     "is_hidden": false
+    }
+   ],
+   "base_stats": {
+    "hp": 115,
+    "attack": 175,
+    "defense": 117,
+    "special-attack": 105,
+    "special-defense": 101,
+    "speed": 87
+   },
+   "champions_eligible_md": true
+  }
+ ]
+}

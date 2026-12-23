@@ -1,0 +1,151 @@
+{
+ "meta": {
+  "dataset_version": "1.0.0",
+  "retrieved": "2026-12-23",
+  "events": [
+   {
+    "id": "regional-las-vegas-2027",
+    "name": "2027 Las Vegas Regional Championships",
+    "dates": "2026-12-05/2026-12-06",
+    "regulation_set": "M-C",
+    "division": "masters",
+    "players": 984,
+    "teams": 980
+   }
+  ],
+  "applies_to_current_ruleset_md": false,
+  "source_ids": [
+   "pokemon_zone"
+  ],
+  "coverage": "Partial: one event, most-used rows only. Absence of a row means UNAVAILABLE, not zero.",
+  "definition": "Win % as published by Pokémon Zone; formula and match counts not captured."
+ },
+ "records": [
+  {
+   "event_id": "regional-las-vegas-2027",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/",
+   "grouping": "species_including_mega",
+   "pokemon_id": "rillaboom",
+   "win_rate_pct": 50.7,
+   "sample_teams": 448,
+   "match_count": null
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/",
+   "grouping": "species_including_mega",
+   "pokemon_id": "sneasler",
+   "win_rate_pct": 50.9,
+   "sample_teams": 405,
+   "match_count": null
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/",
+   "grouping": "species_including_mega",
+   "pokemon_id": "incineroar",
+   "win_rate_pct": 50.2,
+   "sample_teams": 343,
+   "match_count": null
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/",
+   "grouping": "species_including_mega",
+   "pokemon_id": "kingambit",
+   "win_rate_pct": 51.9,
+   "sample_teams": 298,
+   "match_count": null
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/",
+   "grouping": "species_including_mega",
+   "pokemon_id": "raichu",
+   "win_rate_pct": 50.6,
+   "sample_teams": 287,
+   "match_count": null
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/",
+   "grouping": "species_including_mega",
+   "pokemon_id": "garchomp",
+   "win_rate_pct": 49.7,
+   "sample_teams": 220,
+   "match_count": null
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/",
+   "grouping": "species_including_mega",
+   "pokemon_id": "basculegion-male",
+   "win_rate_pct": 52.8,
+   "sample_teams": 217,
+   "match_count": null
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/",
+   "grouping": "species_including_mega",
+   "pokemon_id": "salamence",
+   "win_rate_pct": 50.4,
+   "sample_teams": 191,
+   "match_count": null
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/",
+   "grouping": "species_including_mega",
+   "pokemon_id": "charizard",
+   "win_rate_pct": 49.0,
+   "sample_teams": 191,
+   "match_count": null
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/",
+   "grouping": "species_including_mega",
+   "pokemon_id": "farigiraf",
+   "win_rate_pct": 50.3,
+   "sample_teams": 165,
+   "match_count": null
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/",
+   "grouping": "species_including_mega",
+   "pokemon_id": "floette-red",
+   "win_rate_pct": 51.6,
+   "sample_teams": 164,
+   "match_count": null
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/",
+   "grouping": "species_including_mega",
+   "pokemon_id": "archaludon",
+   "win_rate_pct": 48.8,
+   "sample_teams": 144,
+   "match_count": null
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/",
+   "grouping": "species_including_mega",
+   "pokemon_id": "gholdengo",
+   "win_rate_pct": 48.0,
+   "sample_teams": 144,
+   "match_count": null
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/",
+   "grouping": "species_including_mega",
+   "pokemon_id": "milotic",
+   "win_rate_pct": 51.2,
+   "sample_teams": 140,
+   "match_count": null
+  }
+ ]
+}

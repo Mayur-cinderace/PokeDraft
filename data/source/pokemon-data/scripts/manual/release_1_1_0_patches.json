@@ -1,0 +1,86 @@
+{
+ "note": "Hand edits made to the 1.1.0 JSON outside build.py, captured so a rebuild reproduces them.",
+ "extra_sources": [
+  {
+   "id": "pokemon_home_regulation",
+   "name": "Pokémon HOME news: Regulation Set M-D",
+   "url": "https://champions-news.pokemon-home.com/en/page/878.html",
+   "used_for": "Battle Bond Greninja, new Megas",
+   "reliability": "official",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "pokemon_home_roster",
+   "name": "Pokémon HOME news: Regular Roster M-D",
+   "url": "https://champions-news.pokemon-home.com/en/page/883.html",
+   "used_for": "Newly featured Pokémon",
+   "reliability": "official",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "pokemon_champions_lists",
+   "name": "Pokémon Champions eligible Pokémon and items (search excerpts only)",
+   "url": "https://web-view.app.pokemonchampions.jp/battle/pages/events/rs179440087330payxlf/en/pokemon.html",
+   "used_for": "Partial eligibility check; items at item.html in the same folder",
+   "reliability": "official, partial retrieval",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "bulbapedia_md",
+   "name": "Bulbapedia: Regulation Set M-D",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Regulation_Set_M-D",
+   "used_for": "Full-list cross-check",
+   "reliability": "community wiki",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "serebii_available",
+   "name": "Serebii: Available Pokémon",
+   "url": "https://www.serebii.net/pokemonchampions/pokemon.shtml",
+   "used_for": "Kingambit cross-check",
+   "reliability": "third party",
+   "retrieved": "2026-12-23",
+   "commit": null
+  }
+ ],
+ "sources_override": {
+  "pokemon_com": {
+   "id": "pokemon_com",
+   "name": "Pokémon.com / Play! Pokémon",
+   "url": "https://www.pokemon.com/us/news/regulation-set-m-d-is-now-live-in-pokemon-champions",
+   "used_for": "Regulation M-D dates and named additions",
+   "reliability": "official",
+   "retrieved": "2026-12-23",
+   "commit": null
+  }
+ },
+ "file_versions": {
+  "reference/abilities.json": "1.0.0",
+  "reference/learnsets.json": "1.0.0",
+  "reference/mega_evolutions.json": "1.0.0",
+  "reference/moves.json": "1.0.0",
+  "reference/pokemon.json": "1.0.0",
+  "reference/types.json": "1.0.0",
+  "competitive/champions_learnsets.json": "1.1.0",
+  "competitive/champions_move_overrides.json": "1.0.0",
+  "competitive/championship_results.json": "1.0.0",
+  "competitive/eligibility.json": "1.1.0",
+  "competitive/tournament_usage.json": "1.0.0",
+  "competitive/win_rates.json": "1.0.0"
+ },
+ "eligibility_meta": {
+  "source_ids": [
+   "pokemon_showdown",
+   "pokemon_home_regulation",
+   "pokemon_home_roster",
+   "pokemon_champions_lists",
+   "bulbapedia_md",
+   "serebii_available"
+  ],
+  "note": "Built from Showdown; verification field gives per-entry evidence. Not an official publication; full official list not retrieved."
+ }
+}

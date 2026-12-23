@@ -1,0 +1,179 @@
+{
+ "meta": {
+  "dataset_version": "1.2.0",
+  "retrieved": "2026-12-23"
+ },
+ "records": [
+  {
+   "id": "pokeapi",
+   "name": "PokéAPI data repository",
+   "url": "https://github.com/PokeAPI/pokeapi",
+   "used_for": "Reference data",
+   "reliability": "community, high",
+   "retrieved": "2026-12-23",
+   "commit": "acf7a9d3a061c6865648e8dc6ce970ae664962fc"
+  },
+  {
+   "id": "pokeapi_sprites",
+   "name": "PokéAPI sprites repository",
+   "url": "https://github.com/PokeAPI/sprites",
+   "used_for": "Artwork URLs",
+   "reliability": "community mirror of artwork",
+   "retrieved": "2026-12-23",
+   "commit": "d7b009d97244ac1454f6ef44ed808ad5b9f8edab"
+  },
+  {
+   "id": "pokemon_showdown",
+   "name": "Pokémon Showdown",
+   "url": "https://github.com/smogon/pokemon-showdown",
+   "used_for": "Champions eligibility, learnsets, overrides, Mega items",
+   "reliability": "community simulator, not official",
+   "retrieved": "2026-12-23",
+   "commit": "2aa3be359b73407a577d37f152e954ff502d53d6"
+  },
+  {
+   "id": "pokemon_com",
+   "name": "Pokémon.com / Play! Pokémon",
+   "url": "https://www.pokemon.com/us/news/regulation-set-m-d-is-now-live-in-pokemon-champions",
+   "used_for": "Regulation M-D dates and named additions",
+   "reliability": "official",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "pokemon_com_worlds",
+   "name": "Play! Pokémon Worlds 2026 VGC Masters",
+   "url": "https://www.pokemon.com/us/play-pokemon/worlds/2026/vgc-masters",
+   "used_for": "Worlds top 3",
+   "reliability": "official",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "pocketmonsters",
+   "name": "PocketMonsters.Net",
+   "url": "https://www.pocketmonsters.net/news/9755",
+   "used_for": "Report of M-D announced Megas",
+   "reliability": "third party",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "pokemon_zone",
+   "name": "Pokémon Zone",
+   "url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/",
+   "used_for": "Las Vegas usage, win %, top 16",
+   "reliability": "third party aggregator",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "vgchistory",
+   "name": "VGC History",
+   "url": "https://vgchistory.com/tournaments/regional-las-vegas-2027",
+   "used_for": "Las Vegas usage with Megas separated",
+   "reliability": "third party aggregator",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "pokebase",
+   "name": "Pokebase",
+   "url": "https://pokebase.app/pokemon-champions/tournaments/6a94f91567e8feeaf2ac331a",
+   "used_for": "Worlds placements 4-8",
+   "reliability": "third party aggregator",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "victoryroad",
+   "name": "Victory Road",
+   "url": "https://victoryroad.pro/2027-las-vegas/",
+   "used_for": "Confirms Las Vegas used M-C",
+   "reliability": "third party",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "pokemon_home_regulation",
+   "name": "Pokémon HOME news: Regulation Set M-D",
+   "url": "https://champions-news.pokemon-home.com/en/page/878.html",
+   "used_for": "Battle Bond Greninja, new Megas",
+   "reliability": "official",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "pokemon_home_roster",
+   "name": "Pokémon HOME news: Regular Roster M-D",
+   "url": "https://champions-news.pokemon-home.com/en/page/883.html",
+   "used_for": "Newly featured Pokémon",
+   "reliability": "official",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "pokemon_champions_lists",
+   "name": "Pokémon Champions eligible Pokémon and items (search excerpts only)",
+   "url": "https://web-view.app.pokemonchampions.jp/battle/pages/events/rs179440087330payxlf/en/pokemon.html",
+   "used_for": "Partial eligibility check; items at item.html in the same folder",
+   "reliability": "official, partial retrieval",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "bulbapedia_md",
+   "name": "Bulbapedia: Regulation Set M-D",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Regulation_Set_M-D",
+   "used_for": "Full-list cross-check",
+   "reliability": "community wiki",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "serebii_available",
+   "name": "Serebii: Available Pokémon",
+   "url": "https://www.serebii.net/pokemonchampions/pokemon.shtml",
+   "used_for": "Kingambit cross-check",
+   "reliability": "third party",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "pokemon_home_regulation_updated",
+   "name": "Pokémon HOME news: Regulation Set M-D (Updated December 2)",
+   "url": "https://news.pokemon-home.com/en/page/878.html",
+   "used_for": "Four new Megas, Battle Bond Greninja, official list links",
+   "reliability": "official",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "bulbapedia_roster_md",
+   "name": "Bulbapedia: Regular Roster M-D",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Regular_Roster_M-D",
+   "used_for": "Roster count cross-check (295)",
+   "reliability": "community wiki",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "pikalytics_md",
+   "name": "Pikalytics Reg M-D tournament usage",
+   "url": "https://www.pikalytics.com/pokedex/championstournaments",
+   "used_for": "Online M-D usage and win rates",
+   "reliability": "third party aggregator",
+   "retrieved": "2026-12-23",
+   "commit": null
+  },
+  {
+   "id": "munchstats_md",
+   "name": "MunchStats M-D insights (Limitless data)",
+   "url": "https://www.munchstats.com/insights/",
+   "used_for": "Online M-D usage, win rates, Top 16 conversion",
+   "reliability": "third party aggregator",
+   "retrieved": "2026-12-23",
+   "commit": null
+  }
+ ]
+}

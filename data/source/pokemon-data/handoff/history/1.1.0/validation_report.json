@@ -1,0 +1,119 @@
+{
+ "generated": "2026-12-23",
+ "passed": true,
+ "reference_errors": [],
+ "unmatched_showdown_eligible": [],
+ "record_counts": {
+  "reference/abilities.json": 375,
+  "reference/learnsets.json": 1317,
+  "reference/mega_evolutions.json": 97,
+  "reference/moves.json": 938,
+  "reference/pokemon.json": 1579,
+  "reference/types.json": 19,
+  "competitive/champions_learnsets.json": 382,
+  "competitive/champions_move_overrides.json": 231,
+  "competitive/championship_results.json": 24,
+  "competitive/eligibility.json": 382,
+  "competitive/tournament_usage.json": 29,
+  "competitive/win_rates.json": 14
+ },
+ "coverage": {
+  "pokemon_forms": 1579,
+  "species": 1025,
+  "by_category": {
+   "species_default": 1025,
+   "mega": 97,
+   "gigantamax": 34,
+   "alternate_form": 187,
+   "cosmetic_form": 236
+  },
+  "eligible_forms": 382,
+  "eligible_species": 254,
+  "eligible_megas": 88,
+  "missing_artwork": [
+   "mothim-sandy",
+   "mothim-trash",
+   "arceus-unknown",
+   "scatterbug-polar",
+   "scatterbug-tundra",
+   "scatterbug-continental",
+   "scatterbug-garden",
+   "scatterbug-elegant",
+   "scatterbug-meadow",
+   "scatterbug-modern",
+   "scatterbug-marine",
+   "scatterbug-archipelago",
+   "scatterbug-high-plains",
+   "scatterbug-sandstorm",
+   "scatterbug-river",
+   "scatterbug-monsoon",
+   "scatterbug-savanna",
+   "scatterbug-sun",
+   "scatterbug-ocean",
+   "scatterbug-jungle",
+   "scatterbug-fancy",
+   "scatterbug-poke-ball",
+   "spewpa-polar",
+   "spewpa-tundra",
+   "spewpa-continental",
+   "spewpa-garden",
+   "spewpa-elegant",
+   "spewpa-meadow",
+   "spewpa-modern",
+   "spewpa-marine",
+   "spewpa-archipelago",
+   "spewpa-high-plains",
+   "spewpa-sandstorm",
+   "spewpa-river",
+   "spewpa-monsoon",
+   "spewpa-savanna",
+   "spewpa-sun",
+   "spewpa-ocean",
+   "spewpa-jungle",
+   "spewpa-fancy",
+   "spewpa-poke-ball",
+   "koraidon-limited-build",
+   "koraidon-sprinting-build",
+   "koraidon-swimming-build",
+   "koraidon-gliding-build",
+   "miraidon-low-power-mode",
+   "miraidon-drive-mode",
+   "miraidon-aquatic-mode",
+   "miraidon-glide-mode"
+  ],
+  "missing_abilities": [
+   "darkrai-mega",
+   "zygarde-mega",
+   "magearna-mega",
+   "magearna-original-mega",
+   "zeraora-mega"
+  ],
+  "missing_base_stats": [],
+  "megas_without_item_or_move": [],
+  "eligible_without_champions_learnset": [],
+  "vegas_top16_members_not_in_eligibility": [],
+  "eligibility_verification": {
+   "official_list_excerpt": 107,
+   "official_item_list_inferred": 68,
+   "third_party_list": 172,
+   "officially_announced": 31,
+   "simulator_only": 4
+  }
+ },
+ "source_conflicts": [
+  {
+   "kind": "abilities",
+   "pokemon_id": "greninja",
+   "pokeapi": [
+    "protean",
+    "torrent"
+   ],
+   "showdown": [
+    "battlebond",
+    "protean",
+    "torrent"
+   ]
+  }
+ ],
+ "dataset_version": "1.1.0"
+}

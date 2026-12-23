@@ -1,0 +1,532 @@
+{
+ "meta": {
+  "dataset_version": "1.2.0",
+  "retrieved": "2026-12-23",
+  "events": [
+   {
+    "id": "regional-las-vegas-2027",
+    "name": "2027 Las Vegas Regional Championships",
+    "dates": "2026-12-05/2026-12-06",
+    "regulation_set": "M-C",
+    "division": "masters",
+    "players": 984,
+    "teams": 980
+   },
+   {
+    "id": "worlds-2026",
+    "name": "2026 Pokémon World Championships (VGC)",
+    "dates": "2026-08-28/2026-08-30",
+    "regulation_set": "M-B",
+    "division": "masters",
+    "players": 395
+   }
+  ],
+  "source_ids": [
+   "pokemon_zone",
+   "pokemon_com",
+   "pokebase"
+  ],
+  "team_note": "Team ids are base species unless a form was listed; Mega use and items not recorded.",
+  "derived_vegas_top8_representation": [
+   {
+    "pokemon_id": "sneasler",
+    "teams_of_8": 5,
+    "pct": 62.5
+   },
+   {
+    "pokemon_id": "incineroar",
+    "teams_of_8": 4,
+    "pct": 50.0
+   },
+   {
+    "pokemon_id": "froslass",
+    "teams_of_8": 3,
+    "pct": 37.5
+   },
+   {
+    "pokemon_id": "garchomp",
+    "teams_of_8": 3,
+    "pct": 37.5
+   },
+   {
+    "pokemon_id": "kingambit",
+    "teams_of_8": 3,
+    "pct": 37.5
+   },
+   {
+    "pokemon_id": "milotic",
+    "teams_of_8": 3,
+    "pct": 37.5
+   },
+   {
+    "pokemon_id": "charizard",
+    "teams_of_8": 2,
+    "pct": 25.0
+   },
+   {
+    "pokemon_id": "delphox",
+    "teams_of_8": 2,
+    "pct": 25.0
+   },
+   {
+    "pokemon_id": "farigiraf",
+    "teams_of_8": 2,
+    "pct": 25.0
+   },
+   {
+    "pokemon_id": "rillaboom",
+    "teams_of_8": 2,
+    "pct": 25.0
+   },
+   {
+    "pokemon_id": "venusaur",
+    "teams_of_8": 2,
+    "pct": 25.0
+   },
+   {
+    "pokemon_id": "archaludon",
+    "teams_of_8": 1,
+    "pct": 12.5
+   },
+   {
+    "pokemon_id": "armarouge",
+    "teams_of_8": 1,
+    "pct": 12.5
+   },
+   {
+    "pokemon_id": "basculegion-male",
+    "teams_of_8": 1,
+    "pct": 12.5
+   },
+   {
+    "pokemon_id": "dragapult",
+    "teams_of_8": 1,
+    "pct": 12.5
+   },
+   {
+    "pokemon_id": "dragonite",
+    "teams_of_8": 1,
+    "pct": 12.5
+   },
+   {
+    "pokemon_id": "floette-eternal",
+    "teams_of_8": 1,
+    "pct": 12.5
+   },
+   {
+    "pokemon_id": "gengar",
+    "teams_of_8": 1,
+    "pct": 12.5
+   },
+   {
+    "pokemon_id": "grimmsnarl",
+    "teams_of_8": 1,
+    "pct": 12.5
+   },
+   {
+    "pokemon_id": "indeedee-female",
+    "teams_of_8": 1,
+    "pct": 12.5
+   },
+   {
+    "pokemon_id": "pelipper",
+    "teams_of_8": 1,
+    "pct": 12.5
+   },
+   {
+    "pokemon_id": "raichu",
+    "teams_of_8": 1,
+    "pct": 12.5
+   },
+   {
+    "pokemon_id": "salamence",
+    "teams_of_8": 1,
+    "pct": 12.5
+   },
+   {
+    "pokemon_id": "sinistcha-unremarkable",
+    "teams_of_8": 1,
+    "pct": 12.5
+   },
+   {
+    "pokemon_id": "swampert",
+    "teams_of_8": 1,
+    "pct": 12.5
+   },
+   {
+    "pokemon_id": "sylveon",
+    "teams_of_8": 1,
+    "pct": 12.5
+   },
+   {
+    "pokemon_id": "torkoal",
+    "teams_of_8": 1,
+    "pct": 12.5
+   },
+   {
+    "pokemon_id": "volcarona",
+    "teams_of_8": 1,
+    "pct": 12.5
+   }
+  ]
+ },
+ "records": [
+  {
+   "event_id": "regional-las-vegas-2027",
+   "placement": 1,
+   "player": "Raghav Malaviya",
+   "record": "15-2-0",
+   "team": [
+    "kingambit",
+    "garchomp",
+    "farigiraf",
+    "torkoal",
+    "delphox",
+    "venusaur"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/"
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "placement": 2,
+   "player": "Ian Holdeman",
+   "record": "14-3-0",
+   "team": [
+    "sneasler",
+    "incineroar",
+    "rillaboom",
+    "froslass",
+    "milotic",
+    "garchomp"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/"
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "placement": 3,
+   "player": "Conner Pietrusinski",
+   "record": "13-3-0",
+   "team": [
+    "froslass",
+    "volcarona",
+    "kingambit",
+    "salamence",
+    "basculegion-male",
+    "sneasler"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/"
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "placement": 4,
+   "player": "Joseph Ugarte",
+   "record": "13-3-0",
+   "team": [
+    "farigiraf",
+    "incineroar",
+    "charizard",
+    "sylveon",
+    "venusaur",
+    "garchomp"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/"
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "placement": 5,
+   "player": "Benny Vasquez",
+   "record": "12-3-0",
+   "team": [
+    "kingambit",
+    "incineroar",
+    "sneasler",
+    "delphox",
+    "sinistcha-unremarkable",
+    "floette-eternal"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/"
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "placement": 6,
+   "player": "Ethan Rauchwerk",
+   "record": "12-3-0",
+   "team": [
+    "armarouge",
+    "sneasler",
+    "milotic",
+    "indeedee-female",
+    "raichu",
+    "froslass"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/"
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "placement": 7,
+   "player": "Thomas Irwin",
+   "record": "12-3-0",
+   "team": [
+    "rillaboom",
+    "sneasler",
+    "charizard",
+    "incineroar",
+    "dragapult",
+    "milotic"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/"
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "placement": 8,
+   "player": "Devyn Powers",
+   "record": "12-3-0",
+   "team": [
+    "dragonite",
+    "gengar",
+    "swampert",
+    "archaludon",
+    "pelipper",
+    "grimmsnarl"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/"
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "placement": 9,
+   "player": "Ben Grissmer",
+   "record": "12-2-0",
+   "team": [
+    "indeedee-female",
+    "sneasler",
+    "whimsicott",
+    "blastoise",
+    "armarouge",
+    "gardevoir"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/"
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "placement": 10,
+   "player": "Alexavier Alvarez",
+   "record": "12-2-0",
+   "team": [
+    "rillaboom",
+    "floette-eternal",
+    "basculegion-male",
+    "salamence",
+    "sneasler",
+    "incineroar"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/"
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "placement": 11,
+   "player": "Shub Singh",
+   "record": "12-2-0",
+   "team": [
+    "whimsicott",
+    "charizard",
+    "sneasler",
+    "basculegion-male",
+    "kingambit",
+    "salamence"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/"
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "placement": 12,
+   "player": "Montana Mott",
+   "record": "12-2-0",
+   "team": [
+    "sneasler",
+    "dragonite",
+    "kingambit",
+    "rillaboom",
+    "froslass",
+    "basculegion-male"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/"
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "placement": 13,
+   "player": "Ian Larson",
+   "record": "11-3-0",
+   "team": [
+    "milotic",
+    "gardevoir",
+    "gengar",
+    "arcanine-hisui",
+    "sneasler",
+    "indeedee-female"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/"
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "placement": 14,
+   "player": "James Baek",
+   "record": "11-3-0",
+   "team": [
+    "raichu",
+    "rillaboom",
+    "milotic",
+    "arcanine-hisui",
+    "kingambit",
+    "salamence"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/"
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "placement": 15,
+   "player": "Vincent-Demetrio Young",
+   "record": "11-3-0",
+   "team": [
+    "rillaboom",
+    "staraptor",
+    "milotic",
+    "arcanine-hisui",
+    "raichu",
+    "gholdengo"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/"
+  },
+  {
+   "event_id": "regional-las-vegas-2027",
+   "placement": 16,
+   "player": "Aaron Brok",
+   "record": "11-3-0",
+   "team": [
+    "raichu",
+    "sneasler",
+    "pelipper",
+    "golisopod",
+    "basculegion-female",
+    "archaludon"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon-zone.com/champions/tournaments/vgc/2027-las-vegas-pokemon-vgc-regional-championships/"
+  },
+  {
+   "event_id": "worlds-2026",
+   "placement": 1,
+   "player": "Takuma Yamazaki",
+   "record": null,
+   "team": [
+    "floette-eternal",
+    "basculegion-male",
+    "kingambit",
+    "dragonite",
+    "garchomp",
+    "sneasler"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon.com/us/play-pokemon/worlds/2026/vgc-masters",
+   "country": "JP"
+  },
+  {
+   "event_id": "worlds-2026",
+   "placement": 2,
+   "player": "Hiroshi Onishi",
+   "record": null,
+   "team": [
+    "kingambit",
+    "basculegion-male",
+    "garchomp",
+    "charizard",
+    "whimsicott",
+    "floette-eternal"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon.com/us/play-pokemon/worlds/2026/vgc-masters",
+   "country": "JP"
+  },
+  {
+   "event_id": "worlds-2026",
+   "placement": 3,
+   "player": "Zachary Weed",
+   "record": null,
+   "team": [
+    "froslass",
+    "sneasler",
+    "lycanroc-midday",
+    "basculegion-male",
+    "kingambit",
+    "scovillain"
+   ],
+   "team_status": "complete",
+   "source_url": "https://www.pokemon.com/us/play-pokemon/worlds/2026/vgc-masters",
+   "country": "US"
+  },
+  {
+   "event_id": "worlds-2026",
+   "placement": 4,
+   "player": "João Felipe Leite",
+   "record": null,
+   "team": null,
+   "team_status": "not_collected",
+   "source_url": "https://pokebase.app/pokemon-champions/tournaments/6a94f91567e8feeaf2ac331a",
+   "country": "BR"
+  },
+  {
+   "event_id": "worlds-2026",
+   "placement": 5,
+   "player": "Antonio Sánchez",
+   "record": null,
+   "team": null,
+   "team_status": "not_collected",
+   "source_url": "https://pokebase.app/pokemon-champions/tournaments/6a94f91567e8feeaf2ac331a",
+   "country": "ES"
+  },
+  {
+   "event_id": "worlds-2026",
+   "placement": 6,
+   "player": "Yuya Wakasugi",
+   "record": null,
+   "team": null,
+   "team_status": "not_collected",
+   "source_url": "https://pokebase.app/pokemon-champions/tournaments/6a94f91567e8feeaf2ac331a",
+   "country": "JP"
+  },
+  {
+   "event_id": "worlds-2026",
+   "placement": 7,
+   "player": "Stefano Greppi",
+   "record": null,
+   "team": null,
+   "team_status": "not_collected",
+   "source_url": "https://pokebase.app/pokemon-champions/tournaments/6a94f91567e8feeaf2ac331a",
+   "country": "IT"
+  },
+  {
+   "event_id": "worlds-2026",
+   "placement": 8,
+   "player": "Giovanni Piscitelli",
+   "record": null,
+   "team": null,
+   "team_status": "not_collected",
+   "source_url": "https://pokebase.app/pokemon-champions/tournaments/6a94f91567e8feeaf2ac331a",
+   "country": "IT"
+  }
+ ]
+}

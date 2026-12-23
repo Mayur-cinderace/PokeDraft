@@ -1,0 +1,303 @@
+{
+ "meta": {
+  "dataset_version": "1.3.2",
+  "retrieved": "2026-12-23",
+  "note": "Fallbacks are NOT official artwork and are not written to pokemon.json."
+ },
+ "records": [
+  {
+   "pokemon_id": "mothim-sandy",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "mothim-trash",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "arceus-unknown",
+   "category": "cosmetic_form",
+   "fallback_kind": "home_render",
+   "fallback_url": "https://raw.githubusercontent.com/PokeAPI/sprites/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/other/home/493-unknown.png"
+  },
+  {
+   "pokemon_id": "scatterbug-polar",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-tundra",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-continental",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-garden",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-elegant",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-meadow",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-modern",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-marine",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-archipelago",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-high-plains",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-sandstorm",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-river",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-monsoon",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-savanna",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-sun",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-ocean",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-jungle",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-fancy",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "scatterbug-poke-ball",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-polar",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-tundra",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-continental",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-garden",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-elegant",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-meadow",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-modern",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-marine",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-archipelago",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-high-plains",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-sandstorm",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-river",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-monsoon",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-savanna",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-sun",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-ocean",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-jungle",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-fancy",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "spewpa-poke-ball",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "koraidon-limited-build",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "koraidon-sprinting-build",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "koraidon-swimming-build",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "koraidon-gliding-build",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "miraidon-low-power-mode",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "miraidon-drive-mode",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "miraidon-aquatic-mode",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  },
+  {
+   "pokemon_id": "miraidon-glide-mode",
+   "category": "cosmetic_form",
+   "fallback_kind": null,
+   "fallback_url": null
+  }
+ ]
+}
