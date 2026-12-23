@@ -114,11 +114,14 @@ async def ingest_dataset(session: AsyncSession, source_dir: Path) -> dict[str, A
         for r in _load_json(source_dir / "competitive/champions_learnsets.json")["records"]
     ]
     elig_json = _load_json(source_dir / "competitive/eligibility.json")
-    elig_ruleset = (
+    raw_reg = (
         str(elig_json.get("meta", {}).get("ruleset", {}).get("regulation_set") or "champions-md")
         .lower()
         .replace(" ", "-")
     )
+    if raw_reg == "m-d":
+        raw_reg = "md"
+    elig_ruleset = raw_reg if raw_reg.startswith("champions-") else f"champions-{raw_reg}"
     elig_raw = [EligibilityIn.model_validate(r) for r in elig_json["records"]]
 
     champ_json = _load_json(source_dir / "competitive/championship_results.json")

@@ -1,6 +1,7 @@
 import { Volume2, VolumeX } from "lucide-react";
 import { useState } from "react";
 import { PokemonCatalog } from "./components/pokemon/PokemonCatalog";
+import { ValuationExplorer } from "./components/valuation/ValuationExplorer";
 import { Button } from "./design-system/components/Button";
 import { Card } from "./design-system/components/Card";
 import { StateBanner } from "./design-system/components/StateBanner";
@@ -12,7 +13,9 @@ import { useBackendHealth } from "./hooks/useBackendHealth";
 export default function App() {
   const { status } = useBackendHealth();
   const [muted, setMuted] = useState(true);
-  const [activeTab, setActiveTab] = useState<"catalog" | "design-system">("catalog");
+  const [activeTab, setActiveTab] = useState<"catalog" | "valuations" | "design-system">(
+    "catalog",
+  );
 
   const healthLabel =
     status === "loading"
@@ -45,6 +48,12 @@ export default function App() {
               Pokémon Catalog
             </Button>
             <Button
+              variant={activeTab === "valuations" ? "primary" : "ghost"}
+              onClick={() => setActiveTab("valuations")}
+            >
+              Valuations
+            </Button>
+            <Button
               variant={activeTab === "design-system" ? "primary" : "ghost"}
               onClick={() => setActiveTab("design-system")}
             >
@@ -74,6 +83,8 @@ export default function App() {
 
         {activeTab === "catalog" ? (
           <PokemonCatalog />
+        ) : activeTab === "valuations" ? (
+          <ValuationExplorer />
         ) : (
           <>
             <div className="grid gap-6 lg:grid-cols-2">

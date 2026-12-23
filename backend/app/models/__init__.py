@@ -13,6 +13,7 @@ from app.models.pokemon_data import (
     Type,
     TypeMatchup,
 )
+from app.models.valuation import PokemonValuation, ValuationVersion
 
 __all__ = [
     "Ability",
@@ -26,6 +27,8 @@ __all__ = [
     "PokemonEligibility",
     "PokemonForm",
     "PokemonType",
+    "PokemonValuation",
     "Type",
     "TypeMatchup",
+    "ValuationVersion",
 ]
