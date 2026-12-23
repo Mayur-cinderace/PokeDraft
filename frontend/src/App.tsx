@@ -1,0 +1,141 @@
+import { Volume2, VolumeX } from "lucide-react";
+import { useState } from "react";
+import { Button } from "./design-system/components/Button";
+import { Card } from "./design-system/components/Card";
+import { StateBanner } from "./design-system/components/StateBanner";
+import { StatusPill } from "./design-system/components/StatusPill";
+import { TypeBadge } from "./design-system/components/TypeBadge";
+import { POKEMON_TYPE_KEYS } from "./design-system/types";
+import { useBackendHealth } from "./hooks/useBackendHealth";
+
+export default function App() {
+  const { status } = useBackendHealth();
+  const [muted, setMuted] = useState(true);
+
+  const healthLabel =
+    status === "loading"
+      ? "Checking Backend..."
+      : status === "connected"
+        ? "Backend Connected"
+        : "Backend Unavailable";
+
+  return (
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <header className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-500/15 text-sm font-bold text-sky-300 ring-1 ring-sky-500/40">
+              PD
+            </div>
+            <div>
+              <h1 className="text-lg font-bold tracking-tight">PokéDraft</h1>
+              <p className="text-xs text-[var(--text-muted)]">
+                Foundation &amp; Design System Shell
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <StatusPill kind={status} label={healthLabel} />
+            <Button
+              variant="ghost"
+              aria-label={muted ? "Unmute sound effects" : "Mute sound effects"}
+              onClick={() => setMuted((prev) => !prev)}
+            >
+              {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+              <span className="hidden sm:inline">{muted ? "Muted" : "Sound On"}</span>
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl space-y-6 px-6 py-8">
+        {status === "unavailable" && (
+          <StateBanner
+            state="disconnected"
+            title="Backend API is currently unavailable"
+            description="Retrying automatically every 5 seconds. Verify FastAPI and PostgreSQL are running."
+          />
+        )}
+
+        <div className="grid gap-6 lg:grid-cols-2">
+          <Card>
+            <h2 className="text-base font-semibold">18 Pokémon Type Tokens</h2>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+              Centralized CSS variables tuned for WCAG AA contrast on dark surfaces.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {POKEMON_TYPE_KEYS.map((typeKey) => (
+                <TypeBadge key={typeKey} type={typeKey} />
+              ))}
+            </div>
+          </Card>
+
+          <Card accentType="dragon">
+            <h2 className="text-base font-semibold">Participant &amp; Interactive Primitives</h2>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+              Semantic status pills, tabular numeric typography, and accessible button states.
+            </p>
+
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <StatusPill kind="human" />
+              <StatusPill kind="ai" />
+              <StatusPill kind="connected" />
+              <StatusPill kind="reconnecting" />
+              <StatusPill kind="unavailable" />
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <Button variant="primary">Primary Action</Button>
+              <Button variant="secondary">Secondary</Button>
+              <Button variant="danger">Danger</Button>
+              <Button variant="primary" disabled>
+                Disabled
+              </Button>
+              <Button variant="secondary" loading>
+                Loading
+              </Button>
+            </div>
+
+            <div className="mt-5 flex items-baseline gap-6 border-t border-[var(--border-subtle)] pt-4">
+              <div>
+                <span className="block text-xs text-[var(--text-muted)]">Sample Timer</span>
+                <span className="tabular-nums text-2xl font-bold text-sky-300">00:60</span>
+              </div>
+              <div>
+                <span className="block text-xs text-[var(--text-muted)]">Starting Budget</span>
+                <span className="tabular-nums text-2xl font-bold text-emerald-300">1,000</span>
+              </div>
+            </div>
+          </Card>
+        </div>
+
+        <Card>
+          <h2 className="mb-4 text-base font-semibold">System State Banners</h2>
+          <div className="grid gap-3 md:grid-cols-2">
+            <StateBanner
+              state="loading"
+              title="Loading state"
+              description="Skeleton or pending async synchronization."
+            />
+            <StateBanner
+              state="empty"
+              title="Empty state"
+              description="No items present yet."
+            />
+            <StateBanner
+              state="error"
+              title="Error state"
+              description="Actionable error feedback without raw internals."
+            />
+            <StateBanner
+              state="disconnected"
+              title="Disconnected state"
+              description="Reconnecting automatically..."
+            />
+          </div>
+        </Card>
+      </main>
+    </div>
+  );
+}
