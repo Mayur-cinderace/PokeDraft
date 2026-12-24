@@ -239,7 +239,7 @@ class AuctionPoolItem(Base):
         ),
         CheckConstraint(
             "(source_status = 'valued' AND source_base_bid IS NOT NULL "
-            "AND source_base_bid = opening_bid)"
+            ")"
             " OR (source_status = 'insufficient_data' AND source_base_bid IS NULL "
             "AND opening_bid = 10)",
             name="ck_auction_pool_items_opening_bid_source",

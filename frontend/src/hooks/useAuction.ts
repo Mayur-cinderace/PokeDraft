@@ -37,7 +37,7 @@ export interface UseAuctionResult {
   createAuction: () => Promise<void>;
   startAuction: () => Promise<void>;
   submitBid: (lotId: string, amount: number) => Promise<void>;
-  pass: (lotId: string) => Promise<void>;
+  pass: (lotId: string, full?: boolean) => Promise<void>;
   retryUncertainRequest: () => Promise<void>;
   handleSocketEvent: (event: unknown) => Promise<void>;
 }
@@ -354,7 +354,7 @@ export function useAuction({
   );
 
   const pass = useCallback(
-    (lotId: string) => {
+    (lotId: string, full?: boolean) => {
       const current = snapshotRef.current;
       if (!roomCode || !credential || !current) {
         return Promise.resolve();
@@ -362,6 +362,7 @@ export function useAuction({
       const payload = {
         lot_id: lotId,
         expected_auction_revision: current.auction_revision,
+        ...(full ? { full: true } : {}),
       };
       return runMutation(`pass:${JSON.stringify(payload)}`, async (key) => {
         const result = await passAuctionLotRequest(

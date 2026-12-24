@@ -107,6 +107,10 @@ _ERROR_STATUS = {
 }
 
 
+# A pass at this sequence outlasts every later bid on the same lot.
+FULL_PASS_SEQUENCE = 1_000_000
+
+
 class AuctionServiceError(RuntimeError):
     def __init__(
         self,
@@ -593,6 +597,7 @@ class AuctionService:
         *,
         lot_id: UUID,
         expected_auction_revision: int,
+        full: bool = False,
     ) -> AuctionServiceResult:
         return await self._bid_or_pass(
             room_code,
@@ -602,6 +607,7 @@ class AuctionService:
             payload={
                 "lot_id": str(lot_id),
                 "expected_auction_revision": expected_auction_revision,
+                **({"full": True} if full else {}),
             },
             lot_id=lot_id,
             amount=None,
@@ -845,13 +851,22 @@ class AuctionService:
                                 actor.id,
                             )
                         ),
-                        is_already_passed=is_player_passed(passed_sequence, bid_sequence),
+                        is_already_passed=(
+                            passed_sequence == FULL_PASS_SEQUENCE
+                            if payload.get("full")
+                            else is_player_passed(passed_sequence, bid_sequence)
+                        ),
                         deadline_at=lot.deadline_at,
                         database_now=now,
                     )
                     record_pass(bid_sequence, lot.deadline_at)
                     mutation_started = True
-                    action = await self._apply_pass(auction, lot, actor.id, bid_sequence)
+                    action = await self._apply_pass(
+                        auction,
+                        lot,
+                        actor.id,
+                        FULL_PASS_SEQUENCE if payload.get("full") else bid_sequence,
+                    )
                     settled_last = await self._settle_if_uncontested(
                         room, auction, lot, participants, now
                     )

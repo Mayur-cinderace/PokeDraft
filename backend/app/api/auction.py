@@ -252,6 +252,7 @@ async def pass_lot(
             _idempotency_key(idempotency_key),
             lot_id=payload.lot_id,
             expected_auction_revision=payload.expected_auction_revision,
+            full=payload.full,
         )
     )
 

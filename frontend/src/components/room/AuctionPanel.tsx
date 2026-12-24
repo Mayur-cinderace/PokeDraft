@@ -224,6 +224,7 @@ export function AuctionPanel({
   const [imageUnavailable, setImageUnavailable] = useState(false);
   const lot = snapshot?.current_lot ?? null;
   const [minimized, setMinimized] = useState(false);
+  const [fullPassLot, setFullPassLot] = useState<string | null>(null);
   const live =
     snapshot?.status === "running" ||
     snapshot?.status === "awaiting_ai" ||
@@ -346,6 +347,7 @@ export function AuctionPanel({
     canParticipate &&
     !isLeader &&
     !isPassed &&
+    fullPassLot !== lot.lot_id &&
     lot.minimum_next_bid <= (currentParticipant?.max_bid ?? 0);
   const canPass =
     snapshot.status === "running" &&
@@ -671,6 +673,26 @@ export function AuctionPanel({
                 >
                   {isPassed ? "Passed this lot" : "PASS"}
                 </Button>
+                <Button
+                  className="mt-3 ml-2"
+                  variant="secondary"
+                  disabled={
+                    snapshot.status !== "running" ||
+                    !canParticipate ||
+                    isLeader ||
+                    (fullPassLot === lot.lot_id && !auction.error) ||
+                    auction.busy
+                  }
+                  onClick={() => {
+                    setFullPassLot(lot.lot_id);
+                    void auction.pass(lot.lot_id, true);
+                  }}
+                >
+                  Pass completely
+                </Button>
+                <p className="mt-2 text-xs text-[var(--text-muted)]">
+                  Pass completely sits you out until the next Pokémon, even if others keep bidding.
+                </p>
               </div>
             </div>
           )}

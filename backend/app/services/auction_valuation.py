@@ -5,6 +5,7 @@ from app.domain.auction import (
     AuctionDomainError,
     AuctionPoolEntry,
     ValuationStatus,
+    OPENING_BID_FLOOR,
     opening_bid_from_valuation,
 )
 from app.models.pokemon_data import PokemonEligibility
@@ -112,7 +113,7 @@ def build_auction_pool(
                 pokemon_id=pokemon_id,
                 valuation_status=valuation_status,
                 source_base_bid=valuation.base_bid,
-                opening_bid=opening_bid,
+                opening_bid=OPENING_BID_FLOOR,
             )
         )
 

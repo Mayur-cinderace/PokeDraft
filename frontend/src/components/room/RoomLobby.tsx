@@ -4,6 +4,7 @@ import { Card } from "../../design-system/components/Card";
 import { StateBanner } from "../../design-system/components/StateBanner";
 import { useRoom } from "../../hooks/useRoom";
 import { AuctionPanel } from "./AuctionPanel";
+import { MyRooms } from "./MyRooms";
 import { RoomEntry } from "./RoomEntry";
 import { RoomRoster } from "./RoomRoster";
 export function RoomLobby() {
@@ -75,11 +76,14 @@ export function RoomLobby() {
       )}
 
       {!room.session ? (
-        <RoomEntry
-          busy={room.busy}
-          onCreate={(displayName) => void room.createRoom(displayName)}
-          onJoin={(code, displayName) => void room.joinRoom(code, displayName)}
-        />
+        <>
+          <MyRooms busy={room.busy} onRejoin={(saved) => void room.rejoinRoom(saved)} />
+          <RoomEntry
+            busy={room.busy}
+            onCreate={(displayName) => void room.createRoom(displayName)}
+            onJoin={(code, displayName) => void room.joinRoom(code, displayName)}
+          />
+        </>
       ) : room.snapshot ? (
         <>
           <RoomRoster

@@ -29,21 +29,22 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      <header className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 backdrop-blur">
+      <header className="border-b-4 border-black/60 bg-[#d92d3a] [&_p]:text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-500/15 text-sm font-bold text-sky-300 ring-1 ring-sky-500/40">
-              PD
-            </div>
+            <div
+              aria-hidden="true"
+              className="h-11 w-11 rounded-full border-[3px] border-slate-900 bg-[radial-gradient(circle,white_0_5px,#0f172a_6px_9px,transparent_10px),linear-gradient(#ff5a65_0_45%,#0f172a_45%_55%,white_55%)]"
+            />
             <div>
-              <h1 className="text-lg font-bold tracking-tight">PokéDraft</h1>
+              <h1 className="text-2xl font-bold text-white">PokéDraft</h1>
               <p className="text-xs text-[var(--text-muted)]">
                 Multiplayer Pokémon auction drafting
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-3">
+          <div className="flex flex-wrap items-center justify-end gap-2 rounded-3xl bg-[var(--bg-canvas)] p-2">
             <Button
               variant={activeTab === "catalog" ? "primary" : "ghost"}
               onClick={() => setActiveTab("catalog")}

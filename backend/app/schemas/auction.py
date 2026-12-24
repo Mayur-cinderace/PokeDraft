@@ -37,6 +37,7 @@ class BidRequest(AuctionRequestModel):
 class PassRequest(AuctionRequestModel):
     lot_id: UUID
     expected_auction_revision: StrictInt = Field(ge=1)
+    full: bool = False
 
 
 class ValuationSnapshotOut(BaseModel):

@@ -215,7 +215,13 @@ async def plan_next_decision(db: AsyncSession, auction_id: UUID) -> PendingDecis
             facts.pokemon.get(lot.pokemon_id),
             [facts.pokemon[i] for i in roster_ids if i in facts.pokemon],
             facts.chart,
-            lot.opening_bid,
+            await db.scalar(
+                select(AuctionPoolItem.source_base_bid).where(
+                    AuctionPoolItem.auction_id == auction_id,
+                    AuctionPoolItem.pokemon_id == lot.pokemon_id,
+                )
+            )
+            or lot.opening_bid,
         )
         context = DecisionContext(
             evaluation=evaluation,

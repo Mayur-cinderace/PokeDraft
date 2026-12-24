@@ -1,8 +1,10 @@
 import type { AiStrategyId } from "../types/room";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { forgetRoom, rememberRoom } from "./savedRooms";
 import {
   addAiPlayerRequest,
   createRoomRequest,
+  fetchRoomSnapshot,
   initializeRoomRequest,
   joinRoomRequest,
   leaveRoomRequest,
@@ -94,6 +96,24 @@ export function useRoom() {
     [runAction],
   );
 
+  useEffect(() => {
+    if (session) rememberRoom(session);
+  }, [session]);
+
+  const rejoinRoom = useCallback(
+    (saved: RoomSession) =>
+      runAction(async () => {
+        const next = await fetchRoomSnapshot(saved.roomCode, saved.reconnectCredential);
+        setSnapshot(next);
+        setSession({
+          roomCode: saved.roomCode,
+          reconnectCredential: saved.reconnectCredential,
+          playerId: saved.playerId,
+        });
+      }),
+    [runAction],
+  );
+
   const updateDisplayName = useCallback(
     (displayName: string) => {
       if (!session) {
@@ -165,6 +185,7 @@ export function useRoom() {
     }
     return runAction(async () => {
       await leaveRoomRequest(session.roomCode, session.reconnectCredential);
+      forgetRoom(session.reconnectCredential);
       setSession(null);
       setSnapshot(null);
       setActionError(null);
@@ -183,6 +204,7 @@ export function useRoom() {
     clearError,
     createRoom,
     joinRoom,
+    rejoinRoom,
     updateDisplayName,
     addAiPlayer,
     removeAiPlayer,

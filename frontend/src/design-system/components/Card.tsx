@@ -15,7 +15,7 @@ export function Card({ children, accentType, className = "" }: CardProps) {
   return (
     <section
       style={accentStyle}
-      className={`rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-lg ${className}`}
+      className={`rounded-2xl border-2 border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 ${className}`}
     >
       {children}
     </section>

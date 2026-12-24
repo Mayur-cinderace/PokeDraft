@@ -31,3 +31,22 @@
     box-shadow: var(--focus-ring);
   }
 }
+
+/* The accent used across the app is Pikachu yellow. */
+@theme {
+  --color-sky-300: #ffdc4d;
+  --color-sky-400: #ffd52e;
+  --color-sky-500: #ffcb05;
+}
+
+@layer base {
+  body {
+    min-height: 100vh;
+    background-image: radial-gradient(#ffffff0d 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
+  }
+  input,
+  select {
+    min-height: 2.75rem;
+  }
+}
