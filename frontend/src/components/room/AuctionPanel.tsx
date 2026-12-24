@@ -1,3 +1,4 @@
+import { AuctionStage } from "./AuctionStage";
 import { AI_STRATEGY_LABELS } from "../../types/room";
 import { useEffect, useState } from "react";
 import { Clock3, Crown, LockKeyhole, Sparkles } from "lucide-react";
@@ -222,6 +223,31 @@ export function AuctionPanel({
   const [pokemonDetailUnavailable, setPokemonDetailUnavailable] = useState(false);
   const [imageUnavailable, setImageUnavailable] = useState(false);
   const lot = snapshot?.current_lot ?? null;
+  const [minimized, setMinimized] = useState(false);
+  const live =
+    snapshot?.status === "running" ||
+    snapshot?.status === "awaiting_ai" ||
+    snapshot?.status === "awaiting_players";
+  // Opens when the auction goes live and stays open for the final rosters.
+  const [wasLive, setWasLive] = useState(false);
+  useEffect(() => {
+    if (live) setWasLive(true);
+  }, [live]);
+  const fullScreen = (live || wasLive) && !minimized;
+
+  useEffect(() => {
+    if (!fullScreen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMinimized(true);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [fullScreen]);
 
   useEffect(() => {
     setPokemonDetail(null);
@@ -374,7 +400,20 @@ export function AuctionPanel({
   };
 
   return (
-    <div className="space-y-5">
+    <div
+      className={
+        fullScreen
+          ? "fixed inset-0 z-50 space-y-5 overflow-y-auto bg-[var(--bg-canvas)] p-4 sm:p-8"
+          : "space-y-5"
+      }
+    >
+      {(live || wasLive) && (
+        <div className="flex justify-end">
+          <Button variant="ghost" onClick={() => setMinimized((value) => !value)}>
+            {fullScreen ? "Exit full screen" : "Open full screen"}
+          </Button>
+        </div>
+      )}
       {auction.error && (
         <StateBanner
           state="error"
@@ -433,6 +472,14 @@ export function AuctionPanel({
       </Card>
 
       <AuctionStatusMessage snapshot={snapshot} />
+
+      {(live || wasLive) && (
+        <AuctionStage
+          snapshot={snapshot}
+          passedPlayerIds={auction.passedPlayerIds}
+          currentPlayerId={currentPlayerId}
+        />
+      )}
 
       {lot ? (
         <Card>
@@ -613,7 +660,7 @@ export function AuctionPanel({
               <div>
                 <h3 className="text-sm font-semibold">PASS</h3>
                 <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                  PASS does not reset the lot timer. Another valid bid reopens participation.
+                  PASS does not reset the lot timer. Another valid bid reopens participation. If everyone passes, the lot closes at once.
                 </p>
                 <Button
                   className="mt-3"

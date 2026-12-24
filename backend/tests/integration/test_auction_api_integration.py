@@ -323,10 +323,8 @@ async def test_auction_api_lifecycle_pass_replay_and_expired_settlement(
         )
         assert pass_response.status_code == 200, pass_response.text
         passed = pass_response.json()
-        assert (
-            passed["snapshot"]["current_lot"]["deadline_at"]
-            == reentry_snapshot["current_lot"]["deadline_at"]
-        )
+        # The only rival passed, so the lot is awarded at once and the next one opens.
+        assert passed["snapshot"]["current_lot"]["lot_id"] != lot["lot_id"]
 
         replay = await client.post(
             f"/api/rooms/{created.room.code}/auction/pass",
@@ -356,6 +354,7 @@ async def test_auction_api_lifecycle_pass_replay_and_expired_settlement(
         assert reused_key.status_code == 409
         assert reused_key.json()["code"] == "IDEMPOTENCY_KEY_REUSED"
 
+        lot = passed["snapshot"]["current_lot"]
         await test_db_session.execute(
             update(AuctionLot)
             .where(AuctionLot.id == lot["lot_id"])

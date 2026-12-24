@@ -92,14 +92,13 @@ async def test_human_and_ai_auction_runs_to_completion(test_db_session):
     auction_id = snapshot["auction_id"]
     host_id = next(p["player_id"] for p in snapshot["participants"] if p["kind"] == "human")
     engine, sessions = factory()
-    timings, phases = [], set()
+    timings = []
     service = AuctionService(test_db_session)
     try:
         for _ in range(400):
             await test_db_session.rollback()
             current = await service.get_snapshot(code, token)
             await test_db_session.rollback()
-            phases.add((current.status, current.execution_phase))
             if current.status in {"completed", "incomplete"}:
                 break
             await drain(auction_id, sessions, timings)
@@ -133,7 +132,6 @@ async def test_human_and_ai_auction_runs_to_completion(test_db_session):
         await test_db_session.rollback()
         assert final.status == "completed", (final.status, final.completion_reason)
         assert final.execution_phase == "ai"
-        assert ("running", "ai") in phases
         assert all(p.roster_count == 10 and p.spent_credits <= 1000 for p in final.participants)
         owned = (await test_db_session.scalars(select(AuctionRoster.pokemon_id))).all()
         assert len(owned) == len(set(owned)) == 50

@@ -812,6 +812,9 @@ class AuctionService:
                     action = await self._apply_bid(
                         auction, lot, actor.id, amount, bid_sequence, now
                     )
+                    settled_last = await self._settle_if_uncontested(
+                        room, auction, lot, participants, now
+                    )
                     result = BidResponseOut(
                         accepted=True,
                         action=self._action_reference(action),
@@ -849,6 +852,9 @@ class AuctionService:
                     record_pass(bid_sequence, lot.deadline_at)
                     mutation_started = True
                     action = await self._apply_pass(auction, lot, actor.id, bid_sequence)
+                    settled_last = await self._settle_if_uncontested(
+                        room, auction, lot, participants, now
+                    )
                     result = PassResponseOut(
                         accepted=True,
                         action=self._action_reference(action),
@@ -870,7 +876,7 @@ class AuctionService:
                     room.id,
                     auction,
                     action.action_sequence,
-                    action.action_sequence,
+                    settled_last or action.action_sequence,
                 )
                 return AuctionServiceResult(response_status, result_body)
             except AuctionServiceError as exc:
@@ -1106,8 +1112,13 @@ class AuctionService:
                 else:
                     record.state = "executed"
                     record.action_event_id = applied.event_id
+                    last = applied.action_sequence
+                    last = (
+                        await self._settle_if_uncontested(room, auction, lot, participants, now)
+                        or last
+                    )
                     await self._queue_notification(
-                        room.id, auction, applied.action_sequence, applied.action_sequence
+                        room.id, auction, applied.action_sequence, last
                     )
             self.db.add(record)
             await self.db.flush()
@@ -1369,6 +1380,40 @@ class AuctionService:
             action_type="status_changed",
             details={"status": "running"},
         )
+
+    async def _settle_if_uncontested(
+        self,
+        room: Room,
+        auction: AuctionSession,
+        lot: AuctionLot,
+        participants: dict[UUID, AuctionParticipant],
+        now: datetime,
+    ) -> int | None:
+        """Close the lot without waiting for the timer once nobody is left to bid.
+
+        A seat is out if it is the leader, departed, full, unable to afford the next
+        bid, or has passed since the latest bid. A disconnected player who could
+        still bid keeps the timer running. Returns the last action sequence.
+        """
+        if len(participants) < 2:
+            return None
+        bid_sequence = await self._bid_sequence(lot.id)
+        next_bid = minimum_next_bid(lot.opening_bid, lot.current_high_bid)
+        for seat in participants.values():
+            if (
+                seat.player_id == lot.leader_player_id
+                or seat.participation_status == "departed"
+                or seat.roster_count >= 10
+                or next_bid > maximum_bid(1000 - seat.spent_credits, seat.roster_count)
+            ):
+                continue
+            passed = await self._latest_pass_sequence(auction.id, lot.id, seat.player_id)
+            if not is_player_passed(passed, bid_sequence):
+                return None
+        _, last = await self._settle_and_advance(
+            room, auction, lot, participants, now, reason="all_passed"
+        )
+        return last
 
     async def _settle_and_advance(
         self,

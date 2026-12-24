@@ -9,11 +9,13 @@ import { StateBanner } from "./design-system/components/StateBanner";
 import { StatusPill } from "./design-system/components/StatusPill";
 import { TypeBadge } from "./design-system/components/TypeBadge";
 import { POKEMON_TYPE_KEYS } from "./design-system/types";
+import { useBackgroundMusic } from "./hooks/useBackgroundMusic";
 import { useBackendHealth } from "./hooks/useBackendHealth";
 
 export default function App() {
   const { status } = useBackendHealth();
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(false);
+  useBackgroundMusic(muted);
   const [activeTab, setActiveTab] = useState<
     "catalog" | "valuations" | "rooms" | "design-system"
   >("catalog");
@@ -69,11 +71,11 @@ export default function App() {
             <StatusPill kind={status} label={healthLabel} />
             <Button
               variant="ghost"
-              aria-label={muted ? "Unmute sound effects" : "Mute sound effects"}
+              aria-label={muted ? "Unmute music" : "Mute music"}
               onClick={() => setMuted((prev) => !prev)}
             >
               {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-              <span className="hidden sm:inline">{muted ? "Muted" : "Sound On"}</span>
+              <span className="hidden sm:inline">{muted ? "Music off" : "Music on"}</span>
             </Button>
           </div>
         </div>
