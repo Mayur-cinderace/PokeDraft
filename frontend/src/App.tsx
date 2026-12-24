@@ -1,6 +1,7 @@
 import { Volume2, VolumeX } from "lucide-react";
 import { useState } from "react";
 import { PokemonCatalog } from "./components/pokemon/PokemonCatalog";
+import { RoomLobby } from "./components/room/RoomLobby";
 import { ValuationExplorer } from "./components/valuation/ValuationExplorer";
 import { Button } from "./design-system/components/Button";
 import { Card } from "./design-system/components/Card";
@@ -13,9 +14,9 @@ import { useBackendHealth } from "./hooks/useBackendHealth";
 export default function App() {
   const { status } = useBackendHealth();
   const [muted, setMuted] = useState(true);
-  const [activeTab, setActiveTab] = useState<"catalog" | "valuations" | "design-system">(
-    "catalog",
-  );
+  const [activeTab, setActiveTab] = useState<
+    "catalog" | "valuations" | "rooms" | "design-system"
+  >("catalog");
 
   const healthLabel =
     status === "loading"
@@ -27,7 +28,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <header className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-500/15 text-sm font-bold text-sky-300 ring-1 ring-sky-500/40">
               PD
@@ -52,6 +53,12 @@ export default function App() {
               onClick={() => setActiveTab("valuations")}
             >
               Valuations
+            </Button>
+            <Button
+              variant={activeTab === "rooms" ? "primary" : "ghost"}
+              onClick={() => setActiveTab("rooms")}
+            >
+              Room Lobby
             </Button>
             <Button
               variant={activeTab === "design-system" ? "primary" : "ghost"}
@@ -85,6 +92,8 @@ export default function App() {
           <PokemonCatalog />
         ) : activeTab === "valuations" ? (
           <ValuationExplorer />
+        ) : activeTab === "rooms" ? (
+          <RoomLobby />
         ) : (
           <>
             <div className="grid gap-6 lg:grid-cols-2">

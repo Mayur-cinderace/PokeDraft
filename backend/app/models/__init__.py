@@ -1,3 +1,14 @@
+from app.models.auction import (
+    AuctionAction,
+    AuctionBid,
+    AuctionCreditLedger,
+    AuctionLot,
+    AuctionParticipant,
+    AuctionPoolItem,
+    AuctionRequest,
+    AuctionRoster,
+    AuctionSession,
+)
 from app.models.pokemon_data import (
     Ability,
     ChampionshipResult,
@@ -13,10 +24,25 @@ from app.models.pokemon_data import (
     Type,
     TypeMatchup,
 )
+from app.models.room import (
+    Room,
+    RoomPlayer,
+    RoomPresenceSession,
+    RoomWsTicket,
+)
 from app.models.valuation import PokemonValuation, ValuationVersion
 
 __all__ = [
     "Ability",
+    "AuctionAction",
+    "AuctionBid",
+    "AuctionCreditLedger",
+    "AuctionLot",
+    "AuctionParticipant",
+    "AuctionPoolItem",
+    "AuctionRequest",
+    "AuctionRoster",
+    "AuctionSession",
     "ChampionshipResult",
     "CompetitiveStat",
     "DatasetVersion",
@@ -28,6 +54,10 @@ __all__ = [
     "PokemonForm",
     "PokemonType",
     "PokemonValuation",
+    "Room",
+    "RoomPlayer",
+    "RoomPresenceSession",
+    "RoomWsTicket",
     "Type",
     "TypeMatchup",
     "ValuationVersion",

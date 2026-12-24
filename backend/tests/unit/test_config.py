@@ -26,3 +26,13 @@ def test_cors_credentials_disabled() -> None:
     cors_middlewares = [m for m in app.user_middleware if m.cls is CORSMiddleware]
     assert len(cors_middlewares) == 1
     assert cors_middlewares[0].kwargs.get("allow_credentials") is False
+
+
+def test_room_presence_timing_defaults() -> None:
+    s = Settings(_env_file=None)
+    assert s.room_reconnect_grace_seconds == 60
+    assert s.room_ws_ticket_lifetime_seconds == 30
+    assert s.room_ws_authentication_timeout_seconds == 12
+    assert s.room_ws_heartbeat_interval_seconds == 10
+    assert s.room_presence_lease_seconds == 30
+    assert s.room_reconciliation_interval_seconds == 5

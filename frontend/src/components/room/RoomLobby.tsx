@@ -1,0 +1,101 @@
+import { Button } from "../../design-system/components/Button";
+import { Card } from "../../design-system/components/Card";
+import { StateBanner } from "../../design-system/components/StateBanner";
+import { useRoom } from "../../hooks/useRoom";
+import { AuctionPanel } from "./AuctionPanel";
+import { RoomEntry } from "./RoomEntry";
+import { RoomRoster } from "./RoomRoster";
+
+export function RoomLobby() {
+  const room = useRoom();
+
+  return (
+    <div className="space-y-6">
+      <Card>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">
+          Multiplayer
+        </p>
+        <h2 className="mt-1 text-xl font-bold">Room lobby</h2>
+        <p className="mt-1 max-w-2xl text-sm text-[var(--text-secondary)]">
+          Create a room or join with a code. The server owns the roster and player presence.
+        </p>
+      </Card>
+
+      {room.error && (
+        <StateBanner
+          state="error"
+          title="Room update failed"
+          description={room.error}
+          action={
+            room.socketStatus === "error" || room.socketStatus === "reconnecting" ? (
+              <Button variant="secondary" onClick={room.retryConnection}>
+                Retry connection
+              </Button>
+            ) : (
+              <Button variant="ghost" onClick={room.clearError}>
+                Dismiss
+              </Button>
+            )
+          }
+        />
+      )}
+
+      {room.socketStatus === "reconnecting" && (
+        <StateBanner
+          state="disconnected"
+          title="Reconnecting to room"
+          description="Restoring your membership and fetching the latest room snapshot."
+          action={
+            <Button variant="secondary" onClick={room.retryConnection}>
+              Retry now
+            </Button>
+          }
+        />
+      )}
+
+      {room.snapshot?.status === "closed" && (
+        <StateBanner
+          state="error"
+          title="This room is closed"
+          description="You can no longer join or change its roster."
+        />
+      )}
+
+      {!room.session ? (
+        <RoomEntry
+          busy={room.busy}
+          onCreate={(displayName) => void room.createRoom(displayName)}
+          onJoin={(code, displayName) => void room.joinRoom(code, displayName)}
+        />
+      ) : room.snapshot ? (
+        <>
+          <RoomRoster
+            snapshot={room.snapshot}
+            currentPlayerId={room.session.playerId}
+            socketStatus={room.socketStatus}
+            busy={room.busy}
+            onUpdateDisplayName={(name) => void room.updateDisplayName(name)}
+            onAddAi={(name) => void room.addAiPlayer(name)}
+            onRemoveAi={(playerId) => void room.removeAiPlayer(playerId)}
+            onInitialize={() => void room.initializeRoom()}
+            onLeave={() => void room.leaveRoom()}
+          />
+          {room.snapshot.status === "initialized" && (
+            <AuctionPanel
+              roomSnapshot={room.snapshot}
+              currentPlayerId={room.session.playerId}
+              socketConnected={room.socketStatus === "connected"}
+              auction={room.auction}
+            />
+          )}
+        </>
+      ) : (
+        <StateBanner
+          state="loading"
+          title="Loading your room"
+          description="Fetching the authoritative room snapshot and establishing a secure connection."
+        />
+      )}
+    </div>
+  );
+}

@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -15,6 +16,17 @@ class Settings(BaseSettings):
         "postgresql+asyncpg://pokedraft:pokedraft@localhost:5432/pokedraft_test"
     )
     cors_origins: list[str] = ["http://localhost:5173"]
+    room_reconnect_grace_seconds: int = Field(default=60, ge=1)
+    room_ws_ticket_lifetime_seconds: int = Field(default=30, ge=1)
+    room_ws_authentication_timeout_seconds: int = Field(default=12, ge=1)
+    room_ws_heartbeat_interval_seconds: int = Field(default=10, ge=1)
+    room_presence_lease_seconds: int = Field(default=30, ge=1)
+    room_reconciliation_interval_seconds: int = Field(default=5, ge=1)
+    auction_worker_interval_seconds: float = Field(default=1.0, ge=1, le=60)
+    auction_worker_batch_size: int = Field(default=50, ge=1, le=500)
+    auction_worker_retry_attempts: int = Field(default=3, ge=1, le=10)
+    auction_worker_retry_backoff_seconds: float = Field(default=0.25, ge=0, le=10)
+    auction_audit_interval_seconds: int = Field(default=30, ge=1)
 
     model_config = SettingsConfigDict(
         env_file=(ROOT_DIR / ".env", BACKEND_DIR / ".env"),
