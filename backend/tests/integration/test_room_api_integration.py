@@ -8,7 +8,7 @@ from httpx import AsyncClient
 from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.config import BACKEND_DIR
+from app.core.config import BACKEND_DIR, settings
 from app.core.database import get_db
 from app.main import app
 from app.models.room import RoomWsTicket
@@ -35,6 +35,7 @@ async def prepare_room_database(session: AsyncSession) -> None:
     )
     assert migration.returncode == 0, f"Alembic failed: {migration.stderr}"
     await session.execute(text("TRUNCATE rooms CASCADE"))
+    await session.execute(text("TRUNCATE api_rate_limits"))
     await session.commit()
 
 
@@ -86,12 +87,21 @@ async def test_room_api_lifecycle_and_ticket_redaction(
         room_code = created["room"]["code"]
         host_id = created["player"]["player_id"]
         assert host_token
+        assert created["room"]["human_count"] == 1
+        assert created["room"]["ai_count"] == 7
+        assert len(created["room"]["players"]) == 8
+        assert {player["slot"] for player in created["room"]["players"]} == set(
+            range(1, 9)
+        )
 
         joined_response = await client.post(
             f"/api/rooms/{room_code}/join",
             json={"display_name": "Guest"},
         )
         assert joined_response.status_code == 201
+        assert joined_response.json()["room"]["human_count"] == 2
+        assert joined_response.json()["room"]["ai_count"] == 6
+        assert len(joined_response.json()["room"]["players"]) == 8
         guest_token = joined_response.json()["reconnect_token"]
         guest_id = joined_response.json()["player"]["player_id"]
 
@@ -116,6 +126,8 @@ async def test_room_api_lifecycle_and_ticket_redaction(
         )
         assert snapshot_response.status_code == 200
         assert snapshot_response.json()["human_count"] == 2
+        assert snapshot_response.json()["ai_count"] == 6
+        assert len(snapshot_response.json()["players"]) == 8
         assert host_token not in snapshot_response.text
         assert guest_token not in snapshot_response.text
 
@@ -150,18 +162,42 @@ async def test_room_api_lifecycle_and_ticket_redaction(
             headers=headers,
             json={"display_name": "CPU"},
         )
+        assert ai_response.status_code == 409
+        assert ai_response.json()["code"] == "ROOM_FULL"
+
+        current_snapshot = await client.get(
+            f"/api/rooms/{room_code}",
+            headers=headers,
+        )
+        removable_ai = next(
+            player
+            for player in current_snapshot.json()["players"]
+            if player["kind"] == "ai"
+        )
+        remove_seed_ai = await client.delete(
+            f"/api/rooms/{room_code}/players/{removable_ai['player_id']}/ai",
+            headers=headers,
+        )
+        assert remove_seed_ai.status_code == 200
+        assert remove_seed_ai.json()["ai_count"] == 5
+
+        ai_response = await client.post(
+            f"/api/rooms/{room_code}/players/ai",
+            headers=headers,
+            json={"display_name": "CPU"},
+        )
         assert ai_response.status_code == 200
         ai_player = next(
             player for player in ai_response.json()["players"] if player["kind"] == "ai"
         )
-        assert ai_response.json()["ai_count"] == 1
+        assert ai_response.json()["ai_count"] == 6
 
         removed_ai = await client.delete(
             f"/api/rooms/{room_code}/players/{ai_player['player_id']}/ai",
             headers=headers,
         )
         assert removed_ai.status_code == 200
-        assert removed_ai.json()["ai_count"] == 0
+        assert removed_ai.json()["ai_count"] == 5
 
         reconnect = await client.post(
             f"/api/rooms/{room_code}/reconnect",
@@ -342,5 +378,26 @@ async def test_room_api_rejects_initialization_without_connected_human(
         assert response.status_code == 400
         assert response.json()["code"] == "INVALID_REQUEST"
         assert reconnect_token not in response.text
+    finally:
+        app.dependency_overrides.pop(get_db, None)
+
+
+@pytest.mark.asyncio
+async def test_room_creation_rate_limit_returns_retry_after(
+    client: AsyncClient,
+    test_db_session: AsyncSession,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    await prepare_room_database(test_db_session)
+    install_database_override(test_db_session)
+    monkeypatch.setattr(settings, "room_create_rate_limit_per_minute", 1)
+    try:
+        first = await client.post("/api/rooms", json={"display_name": "Host"})
+        second = await client.post("/api/rooms", json={"display_name": "Host"})
+
+        assert first.status_code == 201
+        assert second.status_code == 429
+        assert second.json()["detail"]["code"] == "RATE_LIMITED"
+        assert int(second.headers["retry-after"]) > 0
     finally:
         app.dependency_overrides.pop(get_db, None)

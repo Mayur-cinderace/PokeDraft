@@ -84,7 +84,12 @@ _AUCTION_TRANSITIONS: dict[AuctionState, frozenset[AuctionState]] = {
             AuctionState.INCOMPLETE,
         }
     ),
-    AuctionState.AWAITING_AI: frozenset({AuctionState.INCOMPLETE}),
+    AuctionState.AWAITING_AI: frozenset(
+        {
+            AuctionState.RUNNING,  # Feature 6: hand-off to the AI execution phase
+            AuctionState.INCOMPLETE,
+        }
+    ),
     AuctionState.COMPLETED: frozenset(),
     AuctionState.INCOMPLETE: frozenset(),
 }
@@ -228,6 +233,21 @@ def calculate_available_credits(
     ):
         raise AuctionDomainError("INVALID_BUDGET", "Budget values are inconsistent.")
     return STARTING_CREDITS - spent_credits - reserved_credits
+
+
+def maximum_bid(available_credits: int, roster_count: int) -> int:
+    if (
+        type(available_credits) is not int
+        or available_credits < 0
+        or available_credits > STARTING_CREDITS
+        or type(roster_count) is not int
+        or not 0 <= roster_count <= ROSTER_SIZE
+    ):
+        raise AuctionDomainError("INVALID_BUDGET", "Budget or roster values are inconsistent.")
+    if roster_count == ROSTER_SIZE:
+        return 0
+    completion_reserve = OPENING_BID_FLOOR * (ROSTER_SIZE - roster_count - 1)
+    return max(0, available_credits - completion_reserve)
 
 
 def validate_budget(
@@ -403,11 +423,13 @@ def validate_bid(
     current_high_bid: int | None,
     spent_credits: int,
     reserved_credits: int,
+    roster_count: int,
     is_human: bool,
     is_connected: bool,
     is_passed: bool,
     deadline_at: datetime,
     database_now: datetime,
+    trusted_ai: bool = False,
 ) -> None:
     if _enum_value(AuctionState, auction_state, "INVALID_AUCTION_STATE") != AuctionState.RUNNING:
         raise AuctionDomainError("AUCTION_NOT_RUNNING", "Auction is not accepting bids.")
@@ -426,9 +448,9 @@ def validate_bid(
             "AUCTION_REVISION_CONFLICT",
             "Auction state changed; fetch the latest snapshot.",
         )
-    if not is_human:
-        raise AuctionDomainError("AI_CANNOT_BID", "AI participants cannot bid in Feature 5.")
-    if not is_connected:
+    if not is_human and not trusted_ai:
+        raise AuctionDomainError("AI_CANNOT_BID", "AI participants cannot bid through this path.")
+    if not is_connected and not (trusted_ai and not is_human):
         raise AuctionDomainError("PLAYER_NOT_CONNECTED", "Player must be connected to bid.")
     if leader_player_id == player_id:
         raise AuctionDomainError(
@@ -437,6 +459,10 @@ def validate_bid(
         )
     if is_passed:
         raise AuctionDomainError("PLAYER_PASSED", "Another player must bid before re-entry.")
+    if type(roster_count) is not int or not 0 <= roster_count <= ROSTER_SIZE:
+        raise AuctionDomainError("INVALID_ROSTER", "The player's roster count is invalid.")
+    if roster_count == ROSTER_SIZE:
+        raise AuctionDomainError("ROSTER_FULL", "The player's roster already has ten Pokémon.")
 
     validate_opening_bid(opening_bid)
     if type(amount) is not int or amount <= 0:
@@ -448,7 +474,12 @@ def validate_bid(
         )
     if amount < minimum_next_bid(opening_bid, current_high_bid):
         raise AuctionDomainError("BID_TOO_LOW", "Bid is below the minimum accepted amount.")
-    validate_budget(amount, spent_credits, reserved_credits)
+    available = calculate_available_credits(spent_credits, reserved_credits)
+    if amount > maximum_bid(available, roster_count):
+        raise AuctionDomainError(
+            "INSUFFICIENT_CREDITS",
+            "The bid would leave too few credits to complete the roster.",
+        )
 
 
 def validate_pass(
@@ -466,6 +497,7 @@ def validate_pass(
     is_already_passed: bool,
     deadline_at: datetime,
     database_now: datetime,
+    trusted_ai: bool = False,
 ) -> None:
     if _enum_value(AuctionState, auction_state, "INVALID_AUCTION_STATE") != AuctionState.RUNNING:
         raise AuctionDomainError("AUCTION_NOT_RUNNING", "Auction is not accepting PASS actions.")
@@ -484,9 +516,9 @@ def validate_pass(
             "AUCTION_REVISION_CONFLICT",
             "Auction state changed; fetch the latest snapshot.",
         )
-    if not is_human:
-        raise AuctionDomainError("AI_CANNOT_BID", "AI participants cannot PASS in Feature 5.")
-    if not is_connected:
+    if not is_human and not trusted_ai:
+        raise AuctionDomainError("AI_CANNOT_BID", "AI participants cannot PASS through this path.")
+    if not is_connected and not (trusted_ai and not is_human):
         raise AuctionDomainError("PLAYER_NOT_CONNECTED", "Player must be connected to PASS.")
     if leader_player_id == player_id:
         raise AuctionDomainError(

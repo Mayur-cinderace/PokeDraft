@@ -436,19 +436,6 @@ export function useAuction({
       if (current && raw.auction_revision <= current.auction_revision) {
         return;
       }
-      if (
-        current &&
-        raw.auction_revision > current.auction_revision + 1
-      ) {
-        setError("Auction updates were missed. Fetching the latest auction state.");
-        try {
-          await synchronize(true);
-        } catch (caught: unknown) {
-          setError(`Auction resynchronization failed: ${errorMessage(caught)}`);
-        }
-        return;
-      }
-
       const changes = raw.payload.changes ?? [];
       applySnapshot(raw.payload.snapshot, changes);
       if (raw.event_type === "auction.snapshot") {

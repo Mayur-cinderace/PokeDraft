@@ -21,6 +21,10 @@ from app.services.room import RoomService, RoomServiceError
 
 logger = logging.getLogger(__name__)
 
+
+def _utc_timestamp(value: datetime) -> str:
+    return value.astimezone(UTC).isoformat().replace("+00:00", "Z")
+
 ROOM_NOTIFICATION_CHANNEL = "pokedraft_room_events"
 _EVENT_TYPES = {
     "room.snapshot",
@@ -103,7 +107,7 @@ class RoomConnectionHub:
                 self._event(
                     snapshot,
                     "room.closed" if snapshot.status == "closed" else "room.snapshot",
-                    datetime.now(UTC).isoformat(),
+                    _utc_timestamp(datetime.now(UTC)),
                 )
             )
             return await self._send_auction_snapshot_locked(room_id, websocket)
@@ -196,7 +200,7 @@ class RoomConnectionHub:
             auction_revision=snapshot.auction_revision,
             event_id=f"{snapshot.auction_id}:snapshot:{snapshot.auction_revision}",
             event_type="auction.snapshot",
-            timestamp=snapshot.server_time.isoformat(),
+            timestamp=_utc_timestamp(snapshot.server_time),
             payload={"snapshot": snapshot.model_dump(mode="json")},
         )
         await self._send_or_close(websocket, event)
@@ -262,7 +266,7 @@ class RoomConnectionHub:
                     auction_revision=snapshot.auction_revision,
                     event_id=f"{snapshot.auction_id}:snapshot:{snapshot.auction_revision}",
                     event_type="auction.snapshot",
-                    timestamp=snapshot.server_time.isoformat(),
+                    timestamp=_utc_timestamp(snapshot.server_time),
                     payload={"snapshot": snapshot.model_dump(mode="json")},
                 )
             else:
@@ -278,7 +282,7 @@ class RoomConnectionHub:
                     auction_revision=snapshot.auction_revision,
                     event_id=f"{snapshot.auction_id}:update:{snapshot.auction_revision}",
                     event_type="auction.update",
-                    timestamp=snapshot.server_time.isoformat(),
+                    timestamp=_utc_timestamp(snapshot.server_time),
                     payload={
                         "snapshot": snapshot.model_dump(mode="json"),
                         "changes": changes,
@@ -311,7 +315,7 @@ class RoomConnectionHub:
                 room_event = self._event(
                     snapshot,
                     "room.closed" if snapshot.status == "closed" else "room.snapshot",
-                    datetime.now(UTC).isoformat(),
+                    _utc_timestamp(datetime.now(UTC)),
                 )
                 await asyncio.gather(
                     *(
@@ -335,7 +339,7 @@ class RoomConnectionHub:
                         f"{auction_snapshot.auction_revision}"
                     ),
                     event_type="auction.snapshot",
-                    timestamp=auction_snapshot.server_time.isoformat(),
+                    timestamp=_utc_timestamp(auction_snapshot.server_time),
                     payload={
                         "snapshot": auction_snapshot.model_dump(mode="json")
                     },
@@ -470,7 +474,7 @@ class RoomConnectionHub:
                 "room_revision": snapshot.room_revision,
                 "event_id": f"{snapshot.room_id}:{snapshot.room_revision}",
                 "event_type": "room.error",
-                "timestamp": datetime.now(UTC).isoformat(),
+                "timestamp": _utc_timestamp(datetime.now(UTC)),
                 "payload": {"code": code, "message": message},
             }
         )
@@ -643,7 +647,7 @@ class RoomNotificationListener:
                 await asyncio.gather(*pending, return_exceptions=True)
                 if disconnect_wait in done and disconnected.is_set():
                     logger.warning("Room notification listener disconnected")
-            except (OSError, TimeoutError, asyncpg.PostgresError, SQLAlchemyError) as exc:
+            except Exception as exc:
                 logger.warning(
                     "Room notification listener unavailable (%s)",
                     type(exc).__name__,
@@ -651,7 +655,13 @@ class RoomNotificationListener:
             finally:
                 self.connected.clear()
                 if connection is not None and not connection.is_closed():
-                    await connection.close()
+                    try:
+                        await connection.close()
+                    except Exception as exc:
+                        logger.warning(
+                            "Room notification listener close failed (%s)",
+                            type(exc).__name__,
+                        )
 
             if not stop_event.is_set():
                 try:

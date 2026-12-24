@@ -91,6 +91,44 @@ describe("RoomRoster", () => {
     onLeave: vi.fn(),
   });
 
+  it("renders all server-provided AI seats and authoritative lobby counts", () => {
+    const snapshot: RoomSnapshot = {
+      ...lobbySnapshot,
+      human_count: 1,
+      ai_count: 7,
+      players: [
+        lobbySnapshot.players[0],
+        ...Array.from({ length: 7 }, (_, index) => ({
+          player_id: `ai-${index + 1}`,
+          kind: "ai" as const,
+          display_name: `AI ${index + 1}`,
+          slot: index + 2,
+          join_order: index + 2,
+          presence: "connected" as const,
+          is_host: false,
+          ai_strategy: "balanced" as const,
+        })),
+      ],
+    };
+
+    render(
+      <RoomRoster
+        snapshot={snapshot}
+        currentPlayerId="host-1"
+        socketStatus="connected"
+        busy={false}
+        {...callbacks()}
+      />,
+    );
+
+    expect(screen.getByText("Players").parentElement).toHaveTextContent("8/8");
+    expect(screen.getByText("Humans").parentElement).toHaveTextContent("1");
+    expect(screen.getByText("AI players").parentElement).toHaveTextContent("7");
+    expect(
+      screen.getByRole("list", { name: "Room player roster" }).children,
+    ).toHaveLength(8);
+  });
+
   it("shows host-only controls and delegates roster changes without optimistic edits", () => {
     const handlers = callbacks();
     render(
@@ -112,7 +150,7 @@ describe("RoomRoster", () => {
       target: { value: "Bench Bot" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Add AI" }));
-    expect(handlers.onAddAi).toHaveBeenCalledWith("Bench Bot");
+    expect(handlers.onAddAi).toHaveBeenCalledWith("Bench Bot", "balanced");
     expect(screen.getByText("AI players").parentElement).toHaveTextContent("1");
 
     fireEvent.click(screen.getByRole("button", { name: "Remove CPU" }));

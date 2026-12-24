@@ -1,3 +1,4 @@
+import type { AiStrategyId } from "./room";
 export type AuctionStatus =
   | "ready"
   | "running"
@@ -20,6 +21,7 @@ export interface AuctionRosterEntry {
 export interface AuctionParticipant {
   player_id: string;
   kind: "human" | "ai";
+  ai_strategy?: AiStrategyId | null;
   display_name: string;
   presence: AuctionPresence;
   participation_status: AuctionParticipationStatus;
@@ -27,6 +29,7 @@ export interface AuctionParticipant {
   spent_credits: number;
   reserved_credits: number;
   available_credits: number;
+  max_bid: number;
   roster_count: number;
   roster: AuctionRosterEntry[];
 }
@@ -50,6 +53,7 @@ export interface AuctionSnapshot {
   room_id: string;
   room_code: string;
   status: AuctionStatus;
+  execution_phase?: "human" | "ai";
   auction_revision: number;
   last_action_sequence: number;
   valuation: {
@@ -149,6 +153,21 @@ export function isAuctionSnapshot(value: unknown): value is AuctionSnapshot {
     typeof candidate.last_action_sequence === "number" &&
     typeof candidate.server_time === "string" &&
     Array.isArray(candidate.participants) &&
+    candidate.participants.every((participant) => {
+      if (
+        typeof participant !== "object" ||
+        participant === null ||
+        !("max_bid" in participant)
+      ) {
+        return false;
+      }
+      return (
+        typeof participant.max_bid === "number" &&
+        Number.isSafeInteger(participant.max_bid) &&
+        participant.max_bid >= 0 &&
+        participant.max_bid <= 1000
+      );
+    }) &&
     (candidate.status === "ready" ||
       candidate.status === "running" ||
       candidate.status === "awaiting_players" ||

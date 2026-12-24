@@ -66,7 +66,7 @@ describe("useAuction", () => {
     vi.unstubAllGlobals();
   });
 
-  it("tracks PASS state from ordered updates and resynchronizes revision gaps", async () => {
+  it("tracks PASS state from ordered updates and applies snapshots across revision gaps", async () => {
     let authoritative = snapshot(1);
     const fetchMock = vi.fn().mockImplementation((input: RequestInfo | URL) => {
       const url = String(input);
@@ -154,7 +154,8 @@ describe("useAuction", () => {
       );
     });
     await waitFor(() => expect(result.current.snapshot?.auction_revision).toBe(5));
-    expect(fetchMock).toHaveBeenCalledTimes(4);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(result.current.error).toBeNull();
   });
 
   it("retries an uncertain mutation with the same idempotency key and request body", async () => {

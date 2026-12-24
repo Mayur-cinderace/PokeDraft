@@ -107,6 +107,11 @@ class RoomPlayer(Base):
         ),
         CheckConstraint("kind IN ('human', 'ai')", name="ck_room_players_kind"),
         CheckConstraint(
+            "ai_strategy IS NULL OR (kind = 'ai' AND ai_strategy IN "
+            "('conservative', 'aggressive', 'balanced', 'adaptive'))",
+            name="ck_room_players_ai_strategy",
+        ),
+        CheckConstraint(
             "char_length(btrim(display_name)) >= 1 AND char_length(display_name) <= 20",
             name="ck_room_players_display_name",
         ),
@@ -173,6 +178,7 @@ class RoomPlayer(Base):
         nullable=False,
     )
     kind: Mapped[str] = mapped_column(String(8), nullable=False)
+    ai_strategy: Mapped[str | None] = mapped_column(String(16), nullable=True)
     display_name: Mapped[str] = mapped_column(String(20), nullable=False)
     slot: Mapped[int] = mapped_column(SmallInteger, nullable=False)
     join_order: Mapped[int] = mapped_column(BigInteger, nullable=False)

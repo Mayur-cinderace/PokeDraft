@@ -1,3 +1,4 @@
+import type { AiStrategyId } from "../types/room";
 import { useCallback, useState } from "react";
 import {
   addAiPlayerRequest,
@@ -111,7 +112,7 @@ export function useRoom() {
   );
 
   const addAiPlayer = useCallback(
-    (displayName: string) => {
+    (displayName: string, strategyId?: AiStrategyId) => {
       if (!session) {
         return;
       }
@@ -120,6 +121,7 @@ export function useRoom() {
           session.roomCode,
           session.reconnectCredential,
           displayName,
+          strategyId,
         );
         applySnapshot(next);
       });

@@ -140,6 +140,34 @@ def get_display_name(value: str | None, player_id: UUID | None = None) -> str:
     return normalized
 
 
+def _new_ai_player(
+    room_id: UUID,
+    slot: int,
+    join_order: int,
+    now: datetime,
+    display_name: str | None = None,
+    strategy_id: str = "balanced",
+) -> RoomPlayer:
+    player_id = uuid4()
+    return RoomPlayer(
+        id=player_id,
+        room_id=room_id,
+        kind="ai",
+        ai_strategy=strategy_id,
+        display_name=get_display_name(display_name, player_id),
+        slot=slot,
+        join_order=join_order,
+        presence="connected",
+        is_host=False,
+        reconnect_token_hash=None,
+        reconnect_grace_expires_at=None,
+        last_seen_at=now,
+        roster_locked_at=None,
+        left_at=None,
+        created_at=now,
+    )
+
+
 def allocate_lowest_slot(active_slots: Iterable[int]) -> int:
     occupied = set(active_slots)
     for slot in range(1, MAX_PLAYERS + 1):
@@ -465,6 +493,18 @@ class RoomService:
                     self.db.add(creator)
                     await self.db.flush()
 
+                    for slot in range(2, MAX_PLAYERS + 1):
+                        self.db.add(
+                            _new_ai_player(
+                                room_id,
+                                slot,
+                                slot,
+                                now,
+                                display_name=f"AI {slot - 1}",
+                            )
+                        )
+                    await self.db.flush()
+
                     room.host_player_id = player_id
                     room.room_revision = 1
                     await self.db.flush()
@@ -509,10 +549,19 @@ class RoomService:
                         RoomPlayer.room_id == room.id,
                         RoomPlayer.presence != "left",
                     )
+                    .order_by(RoomPlayer.slot)
                 )
             ).all()
-            if len(players) >= 8:
-                raise RoomServiceError("ROOM_FULL", "Room is full.")
+            if len(players) >= MAX_PLAYERS:
+                ai_to_replace = next(
+                    (player for player in players if player.kind == "ai"),
+                    None,
+                )
+                if ai_to_replace is None:
+                    raise RoomServiceError("ROOM_FULL", "Room is full.")
+                await self.db.delete(ai_to_replace)
+                await self.db.flush()
+                players.remove(ai_to_replace)
 
             active_slots = [player.slot for player in players]
             slot = allocate_lowest_slot(active_slots)
@@ -1311,6 +1360,7 @@ class RoomService:
         room_code: str,
         reconnect_token: str,
         display_name: str | None = None,
+        strategy_id: str = "balanced",
     ) -> RoomSnapshotOut:
         code = normalize_room_code(room_code)
         token_hash = hash_secret(reconnect_token)
@@ -1338,24 +1388,15 @@ class RoomService:
                 raise RoomServiceError("ROOM_FULL", "Room is full.")
 
             slot = allocate_lowest_slot([player.slot for player in players])
-            player_id = uuid4()
             join_order = max((player.join_order for player in players), default=0) + 1
             now = await self._database_clock_timestamp()
-            ai = RoomPlayer(
-                id=player_id,
-                room_id=room.id,
-                kind="ai",
-                display_name=get_display_name(display_name, player_id),
-                slot=slot,
-                join_order=join_order,
-                presence="connected",
-                is_host=False,
-                reconnect_token_hash=None,
-                reconnect_grace_expires_at=None,
-                last_seen_at=now,
-                roster_locked_at=None,
-                left_at=None,
-                created_at=now,
+            ai = _new_ai_player(
+                room.id,
+                slot,
+                join_order,
+                now,
+                display_name,
+                strategy_id,
             )
             self.db.add(ai)
             await self.db.flush()
@@ -1895,6 +1936,7 @@ class RoomService:
                 join_order=player.join_order,
                 presence=player.presence,
                 is_host=player.is_host,
+                ai_strategy=player.ai_strategy,
             )
             for player in players
         ]
@@ -1932,7 +1974,10 @@ class RoomService:
                 "room_revision": room_revision,
                 "event_type": event_type,
                 "event_id": f"{room_id}:{room_revision}",
-                "timestamp": event_timestamp.isoformat(),
+                "timestamp": event_timestamp.astimezone(UTC).isoformat().replace(
+                    "+00:00",
+                    "Z",
+                ),
             },
             separators=(",", ":"),
         )

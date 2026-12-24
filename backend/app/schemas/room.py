@@ -13,6 +13,8 @@ def normalize_display_name(value: str | None) -> str | None:
     if value is None:
         return None
     normalized = value.strip()
+    if "\x00" in normalized:
+        return None
     return normalized or None
 
 
@@ -60,8 +62,12 @@ class DisplayNameUpdateRequest(BaseModel):
         return normalized
 
 
+AiStrategyId = Literal["conservative", "aggressive", "balanced", "adaptive"]
+
+
 class AddAiPlayerRequest(BaseModel):
     display_name: str | None = None
+    strategy_id: AiStrategyId = "balanced"
 
     @field_validator("display_name")
     @classmethod
@@ -84,6 +90,7 @@ class RoomPlayerOut(BaseModel):
     join_order: int = Field(ge=1)
     presence: PlayerPresence
     is_host: bool
+    ai_strategy: AiStrategyId | None = None
 
 
 class RoomSnapshotOut(BaseModel):

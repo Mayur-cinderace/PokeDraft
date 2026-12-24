@@ -61,6 +61,7 @@ function auctionSnapshot(
         spent_credits: 0,
         reserved_credits: 0,
         available_credits: 1000,
+        max_bid: 910,
         roster_count: 0,
         roster: [],
         ...overrides,
@@ -138,6 +139,7 @@ describe("AuctionPanel", () => {
     expect(screen.getByRole("button", { name: /Bid at opening/ })).toBeEnabled();
     expect(screen.getByRole("button", { name: /\+5/ })).toBeEnabled();
     expect(screen.getByRole("button", { name: "PASS" })).toBeEnabled();
+    expect(screen.getByText(/Maximum bid: 910/)).toBeInTheDocument();
     expect(screen.getByText(/PASS does not reset the lot timer/)).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("Custom bid amount"), {
@@ -197,5 +199,25 @@ describe("AuctionPanel", () => {
     expect(await screen.findByText(/Only connected, eligible human participants/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "PASS" })).toBeDisabled();
     expect(screen.getByRole("button", { name: /\+5/ })).toBeDisabled();
+  });
+
+  it("disables bid and PASS controls when the roster is full", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ id: 99 }), { status: 200 }),
+      ),
+    );
+    render(
+      <AuctionPanel
+        roomSnapshot={roomSnapshot}
+        currentPlayerId="player-1"
+        socketConnected
+        auction={auctionState(auctionSnapshot({ roster_count: 10, max_bid: 0 }))}
+      />,
+    );
+
+    expect(await screen.findByRole("button", { name: "PASS" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Bid at opening/ })).toBeDisabled();
   });
 });

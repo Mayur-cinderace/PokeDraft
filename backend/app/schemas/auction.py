@@ -64,8 +64,10 @@ class AuctionParticipantOut(BaseModel):
     spent_credits: int
     reserved_credits: int
     available_credits: int
+    max_bid: int = Field(ge=0, le=1000)
     roster_count: int
     roster: list[RosterEntryOut]
+    ai_strategy: str | None = None
 
 
 class CurrentLotOut(BaseModel):
@@ -95,6 +97,7 @@ class AuctionSnapshotOut(BaseModel):
     room_id: UUID
     room_code: str
     status: AuctionStatus
+    execution_phase: Literal["human", "ai"] = "human"
     auction_revision: int
     last_action_sequence: int
     valuation: ValuationSnapshotOut

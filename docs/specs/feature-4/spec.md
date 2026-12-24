@@ -228,7 +228,9 @@ The roster must expose a stable representation:
 AI requirements:
 
 - AI participants are server-created only.
-- The host may add an AI to the lowest available slot while `lobby`.
+- Room creation automatically fills slots 2–8 with AI participants in the same transaction as the creator.
+- When a human joins a full lobby, the lowest-slot AI is removed and the human receives that slot in the same transaction.
+- The host may add an AI to the lowest available slot while `lobby`; manually removed AI seats are not automatically refilled.
 - AI players are never added automatically during initialization or by reconciliation.
 - The host may remove an AI only while `lobby`.
 - AI count plus human count must not exceed 8.
@@ -719,7 +721,7 @@ FR-S-8: Pydantic validates all room code, slot, name, UUID, and enum inputs.
 
 FR-S-9: WebSocket origin and CORS policies follow the existing deployment settings.
 
-FR-S-10: Join and reconnect operations should be rate-limited at the HTTP/ASGI layer or proxy level, if available, to slow code guessing.
+FR-S-10: Room creation, join, reconnect, and auction bid operations are rate-limited per client IP at the HTTP/ASGI layer to reduce code guessing and abuse.
 
 FR-S-11: Database and stack trace details must never be returned to clients.
 
@@ -927,7 +929,7 @@ Before Feature 4 is declared complete:
 - [ ] **AC-14:** Existing Pokémon catalog and valuation behavior remains unchanged.
 - [ ] **AC-15:** All unit, integration, migration, lint, frontend test, type-check, and build gates pass.
 - [ ] **AC-16:** Room codes use exactly 6 characters from `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`, with uniqueness enforced by PostgreSQL and deterministic collision handling.
-- [ ] **AC-17:** Human names are optional, receive a server fallback, and can change only in `lobby`; AI filling is host-manual and never automatic.
+- [ ] **AC-17:** Human names are optional, receive a server fallback, and can change only in `lobby`; room creation automatically fills open slots with AI, and a human joining a full lobby atomically replaces the lowest-slot AI.
 - [ ] **AC-18:** Reconnect credentials are never in WebSocket URLs or broadcasts; a short-lived single-use ticket is required for WebSocket authentication.
 - [ ] **AC-19:** Reconnecting humans are not counted as connected; initialization requires at least one connected human.
 - [ ] **AC-20:** Host transfer supports a temporary no-host state. A host reconnect within grace restores the retained host identity; no-host is resolved by assigning the oldest connected eligible human.

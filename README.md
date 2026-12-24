@@ -5,7 +5,7 @@ Real-time multiplayer Pokémon auction drafting platform.
 ## Supported Runtime Versions
 
 - **Python**: `>= 3.12` (managed with [`uv`](https://docs.astral.sh/uv/) and `backend/uv.lock`)
-- **Node.js**: `>= 22` (verified on `v26.13.0`, managed with `npm` and `frontend/package-lock.json`)
+- **Node.js**: `>= 22.12` (verified on `v26.13.0`, managed with `npm` and `frontend/package-lock.json`)
 - **PostgreSQL**: `16` (pinned in `docker-compose.yml`) or compatible local PostgreSQL installation
 
 ## Setup & Local Development
@@ -42,8 +42,13 @@ Ensure your local PostgreSQL server is running, create databases `pokedraft` and
 cd backend
 uv sync --locked
 uv run alembic upgrade head
+uv run python -m app.cli.ingest_pokemon_data
+uv run python -m app.cli.compute_valuations
 uv run uvicorn app.main:app --reload
 ```
+
+Load the Pokémon dataset and compute its valuation snapshot after migrations and before
+starting a draft. Without these commands, no Pokémon pool is available to an auction.
 
 ### 4. Frontend Setup
 
@@ -54,6 +59,13 @@ npm run dev
 ```
 
 Open `http://localhost:5173`.
+
+The room API limits room creation to 5 requests/minute per client IP, joining to 10,
+reconnecting to 20, and bidding to 30. Configure these values with the
+`ROOM_*_RATE_LIMIT_PER_MINUTE` and `AUCTION_BID_RATE_LIMIT_PER_MINUTE` environment
+variables. Counters are kept in PostgreSQL and expire after 24 hours. When deployed behind
+a proxy, configure Uvicorn's trusted proxy handling so `request.client.host` reflects a
+validated client address.
 
 ## Verification Commands
 

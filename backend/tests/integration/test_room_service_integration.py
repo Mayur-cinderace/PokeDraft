@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import (
 )
 
 from app.core.config import BACKEND_DIR
-from app.models.room import Room
+from app.models.room import Room, RoomPlayer
 from app.services.room import RoomService, RoomServiceError
 from tests.integration.conftest import get_verified_test_database_url
 
@@ -76,11 +76,31 @@ async def test_create_join_snapshot_and_revision(
     assert created.reconnect_token
     assert created.room.room_revision == 1
     assert created.room.status == "lobby"
+    assert created.room.human_count == 1
+    assert created.room.ai_count == 7
+    assert len(created.room.players) == 8
+    assert [player.slot for player in created.room.players] == list(range(1, 9))
+    assert len({player.player_id for player in created.room.players}) == 8
+    assert all(
+        player.kind == "ai" and player.ai_strategy == "balanced"
+        for player in created.room.players
+        if player.kind == "ai"
+    )
+    ai_rows = (
+        await test_db_session.scalars(
+            select(RoomPlayer).where(
+                RoomPlayer.room_id == created.room.room_id,
+                RoomPlayer.kind == "ai",
+            )
+        )
+    ).all()
+    assert all(player.reconnect_token_hash is None for player in ai_rows)
+    await test_db_session.rollback()
 
     joined = await service.join_room(created.room.code, "Guest")
     assert joined.player is not None
     assert joined.player.slot == 2
-    assert joined.player.join_order == 2
+    assert joined.player.join_order > 8
     assert joined.player.presence == "reconnecting"
     assert joined.player.is_host is False
     assert joined.reconnect_token
@@ -88,8 +108,8 @@ async def test_create_join_snapshot_and_revision(
     snapshot = await service.get_snapshot(created.room.code)
     assert snapshot.room_revision == 2
     assert snapshot.human_count == 2
-    assert snapshot.ai_count == 0
-    assert len(snapshot.players) == 2
+    assert snapshot.ai_count == 6
+    assert len(snapshot.players) == 8
 
 
 async def test_concurrent_joins_do_not_overallocate(
@@ -129,6 +149,40 @@ async def test_concurrent_joins_do_not_overallocate(
 
         final = await service.get_snapshot(created.room.code)
         assert final.human_count == 8
+        assert final.ai_count == 0
+        assert len(final.players) == 8
+    finally:
+        await session1.close()
+        await session2.close()
+        await engine.dispose()
+
+
+async def test_concurrent_joins_replace_distinct_ai_seats(
+    test_db_session: AsyncSession,
+) -> None:
+    test_url = await upgrade_room_migration()
+    await test_db_session.execute(text("TRUNCATE rooms CASCADE"))
+    await test_db_session.commit()
+
+    service = RoomService(test_db_session)
+    created = await service.create_room("Host")
+    engine = create_async_engine(test_url, pool_pre_ping=True)
+    session_factory = async_sessionmaker(engine, expire_on_commit=False)
+    session1 = session_factory()
+    session2 = session_factory()
+    try:
+        results = await asyncio.gather(
+            RoomService(session1).join_room(created.room.code, "Concurrent-A"),
+            RoomService(session2).join_room(created.room.code, "Concurrent-B"),
+        )
+
+        snapshot = await service.get_snapshot(created.room.code)
+        assert all(result.player is not None for result in results)
+        assert snapshot.human_count == 3
+        assert snapshot.ai_count == 5
+        assert len(snapshot.players) == 8
+        assert {player.slot for player in snapshot.players} == set(range(1, 9))
+        assert len({player.player_id for player in snapshot.players}) == 8
     finally:
         await session1.close()
         await session2.close()
@@ -145,6 +199,13 @@ async def test_concurrent_ai_additions_do_not_overallocate(
     service = RoomService(test_db_session)
     created = await service.create_room("Host")
     assert created.reconnect_token
+    for player in created.room.players:
+        if player.kind == "ai":
+            await service.remove_ai_player(
+                created.room.code,
+                created.reconnect_token,
+                player.player_id,
+            )
     for index in range(6):
         await service.add_ai_player(
             created.room.code,
@@ -278,6 +339,13 @@ async def test_ai_add_remove_and_display_name_authorization(
     joined = await service.join_room(created.room.code, "Guest")
     assert created.reconnect_token
     assert joined.reconnect_token
+    seed_ai = next(player for player in joined.room.players if player.kind == "ai")
+    opened = await service.remove_ai_player(
+        created.room.code,
+        created.reconnect_token,
+        seed_ai.player_id,
+    )
+    assert opened.ai_count == 5
 
     lobby = await service.update_display_name(
         created.room.code,
@@ -313,14 +381,14 @@ async def test_ai_add_remove_and_display_name_authorization(
         "AI Buddy",
     )
     ai = next(player for player in ai_snapshot.players if player.kind == "ai")
-    assert ai_snapshot.ai_count == 1
+    assert ai_snapshot.ai_count == 6
 
     removed = await service.remove_ai_player(
         created.room.code,
         created.reconnect_token,
         ai.player_id,
     )
-    assert removed.ai_count == 0
+    assert removed.ai_count == 5
 
 
 async def test_initialization_and_concurrent_initialization(
@@ -366,6 +434,25 @@ async def test_initialization_and_concurrent_initialization(
         assert snapshot.status == "initialized"
         assert snapshot.initialized_at is not None
         assert snapshot.room_revision == 3
+        assert snapshot.human_count == 1
+        assert snapshot.ai_count == 7
+        assert len(snapshot.players) == 8
+        locked_players = (
+            await test_db_session.scalars(
+                select(RoomPlayer).where(RoomPlayer.room_id == created.room.room_id)
+            )
+        ).all()
+        assert all(player.roster_locked_at is not None for player in locked_players)
+        await test_db_session.rollback()
+
+        repeated = await service.initialize_room(
+            created.room.code,
+            created.reconnect_token,
+        )
+        assert repeated.room_revision == snapshot.room_revision
+        assert repeated.human_count == 1
+        assert repeated.ai_count == 7
+        assert len(repeated.players) == 8
     finally:
         await session1.close()
         await session2.close()

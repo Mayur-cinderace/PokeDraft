@@ -178,7 +178,8 @@ describe("useRoomSocket", () => {
 
     act(() => websocket.receive(roomEvent(snapshotFour, "room.host_changed")));
     await waitFor(() => expect(result.current.snapshot.room_revision).toBe(4));
-    expect(snapshotReads).toBe(2);
+    expect(snapshotReads).toBe(1);
+    expect(result.current.error).toBeNull();
   });
 
   it("reclaims membership and obtains a fresh ticket after a dropped socket", async () => {

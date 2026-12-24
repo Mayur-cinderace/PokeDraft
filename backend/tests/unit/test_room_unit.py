@@ -271,6 +271,7 @@ def test_display_name_and_schema_validation() -> None:
 
     assert CreateRoomRequest(display_name="  Trainer  ").display_name == "Trainer"
     assert CreateRoomRequest(display_name="x" * 21).display_name is None
+    assert CreateRoomRequest(display_name="Trainer\x00").display_name is None
     assert JoinRoomRequest(display_name=" ").display_name is None
     assert DisplayNameUpdateRequest(display_name="").display_name is None
     assert AddAiPlayerRequest(display_name="  AI Buddy ").display_name == "AI Buddy"

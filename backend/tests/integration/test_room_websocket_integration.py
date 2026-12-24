@@ -51,6 +51,7 @@ async def prepare_room_database(session: AsyncSession) -> None:
     )
     assert migration.returncode == 0, f"Alembic failed: {migration.stderr}"
     await session.execute(text("TRUNCATE rooms CASCADE"))
+    await session.execute(text("TRUNCATE api_rate_limits"))
     await session.commit()
 
 
@@ -98,7 +99,6 @@ async def test_room_notifications_forward_after_commit_and_across_instances(
     engine = create_async_engine(test_url, pool_pre_ping=True)
     session_factory = async_sessionmaker(engine, expire_on_commit=False)
     monkeypatch.setattr(room_notifications, "AsyncSessionLocal", session_factory)
-
     room = await RoomService(test_db_session).create_room("Host")
     assert room.reconnect_token is not None
     room_id = room.room.room_id
@@ -129,10 +129,9 @@ async def test_room_notifications_forward_after_commit_and_across_instances(
         await asyncio.wait_for(listener_one.connected.wait(), timeout=5)
         await asyncio.wait_for(listener_two.connected.wait(), timeout=5)
 
-        updated = await RoomService(test_db_session).add_ai_player(
+        updated = await RoomService(test_db_session).join_room(
             room.room.code,
-            room.reconnect_token,
-            "CPU",
+            "Guest",
         )
         for _ in range(100):
             if (
@@ -164,8 +163,12 @@ async def test_room_notifications_forward_after_commit_and_across_instances(
         payload_two = event_two["payload"]
         assert isinstance(payload_one, dict)
         assert isinstance(payload_two, dict)
-        assert payload_one["ai_count"] == 1
-        assert payload_two["ai_count"] == 1
+        assert payload_one["human_count"] == 2
+        assert payload_one["ai_count"] == 6
+        assert len(payload_one["players"]) == 8
+        assert payload_two["human_count"] == 2
+        assert payload_two["ai_count"] == 6
+        assert len(payload_two["players"]) == 8
 
         rollback_notification = json.dumps(
             {
@@ -263,17 +266,21 @@ async def test_websocket_authentication_heartbeat_and_timeout(
                 snapshot_event = websocket.receive_json()
                 assert snapshot_event["event_type"] == "room.snapshot"
                 assert snapshot_event["payload"]["room_id"] == room["room_id"]
+                assert snapshot_event["payload"]["human_count"] == 1
+                assert snapshot_event["payload"]["ai_count"] == 7
+                assert len(snapshot_event["payload"]["players"]) == 8
                 assert ticket not in str(websocket.scope["path"])
 
-                add_ai = client.post(
-                    f"/api/rooms/{room_code}/players/ai",
-                    headers={"Authorization": f"Bearer {reconnect_token}"},
-                    json={"display_name": "CPU"},
+                joined = client.post(
+                    f"/api/rooms/{room_code}/join",
+                    json={"display_name": "Guest"},
                 )
-                assert add_ai.status_code == 200
+                assert joined.status_code == 201
                 update_event = websocket.receive_json()
                 assert update_event["event_type"] == "room.player_joined"
-                assert update_event["payload"]["ai_count"] == 1
+                assert update_event["payload"]["human_count"] == 2
+                assert update_event["payload"]["ai_count"] == 6
+                assert len(update_event["payload"]["players"]) == 8
 
                 websocket.send_json({"type": "room.heartbeat"})
                 websocket.close()

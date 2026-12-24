@@ -23,6 +23,7 @@ from app.domain.auction import (
     is_player_passed,
     is_roster_complete,
     lot_deadline,
+    maximum_bid,
     may_reauction,
     minimum_next_bid,
     next_lot_attempt,
@@ -65,7 +66,7 @@ def test_auction_state_transition_table() -> None:
             AuctionState.RUNNING,
             AuctionState.INCOMPLETE,
         },
-        AuctionState.AWAITING_AI: {AuctionState.INCOMPLETE},
+        AuctionState.AWAITING_AI: {AuctionState.RUNNING, AuctionState.INCOMPLETE},
         AuctionState.COMPLETED: set(),
         AuctionState.INCOMPLETE: set(),
     }
@@ -173,6 +174,7 @@ def valid_bid_args(**overrides):
         "current_high_bid": None,
         "spent_credits": 0,
         "reserved_credits": 0,
+        "roster_count": 0,
         "is_human": True,
         "is_connected": True,
         "is_passed": False,
@@ -185,7 +187,7 @@ def valid_bid_args(**overrides):
 
 
 def test_valid_bid_and_budget_boundaries() -> None:
-    validate_bid(**valid_bid_args(amount=STARTING_CREDITS))
+    validate_bid(**valid_bid_args(amount=910))
     validate_budget(STARTING_CREDITS, 0)
     assert calculate_available_credits(900, 100) == 0
     assert_domain_error(
@@ -194,10 +196,20 @@ def test_valid_bid_and_budget_boundaries() -> None:
     )
     assert_domain_error(
         "INSUFFICIENT_CREDITS",
-        lambda: validate_bid(**valid_bid_args(amount=905, spent_credits=100, reserved_credits=0)),
+        lambda: validate_bid(**valid_bid_args(amount=915)),
+    )
+    assert_domain_error(
+        "INSUFFICIENT_CREDITS",
+        lambda: validate_bid(
+            **valid_bid_args(amount=815, spent_credits=100, roster_count=0)
+        ),
     )
     assert_domain_error("INVALID_BUDGET", lambda: calculate_available_credits(1001))
     assert_domain_error("INVALID_BUDGET", lambda: calculate_available_credits(-1))
+    assert maximum_bid(1000, 0) == 910
+    assert maximum_bid(1000, 8) == 990
+    assert maximum_bid(1000, 9) == 1000
+    assert maximum_bid(1000, 10) == 0
 
 
 @pytest.mark.parametrize(
@@ -209,6 +221,7 @@ def test_valid_bid_and_budget_boundaries() -> None:
         ({"player_id": uuid4(), "leader_player_id": None, "is_human": False}, "AI_CANNOT_BID"),
         ({"is_connected": False}, "PLAYER_NOT_CONNECTED"),
         ({"is_passed": True}, "PLAYER_PASSED"),
+        ({"roster_count": 10}, "ROSTER_FULL"),
         ({"expected_auction_revision": 4}, "AUCTION_REVISION_CONFLICT"),
         ({"auction_state": AuctionState.AWAITING_PLAYERS}, "AUCTION_NOT_RUNNING"),
         ({"lot_state": LotState.QUEUED}, "LOT_NOT_OPEN"),

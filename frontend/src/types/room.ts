@@ -1,5 +1,12 @@
 export type RoomStatus = "lobby" | "initialized" | "closed";
 export type PlayerKind = "human" | "ai";
+export type AiStrategyId = "conservative" | "aggressive" | "balanced" | "adaptive";
+export const AI_STRATEGY_LABELS: Record<AiStrategyId, string> = {
+  conservative: "Conservative",
+  aggressive: "Aggressive",
+  balanced: "Balanced",
+  adaptive: "Adaptive",
+};
 export type PlayerPresence = "connected" | "reconnecting" | "left";
 
 export interface RoomPlayer {
@@ -10,6 +17,7 @@ export interface RoomPlayer {
   join_order: number;
   presence: PlayerPresence;
   is_host: boolean;
+  ai_strategy?: AiStrategyId | null;
 }
 
 export interface RoomSnapshot {

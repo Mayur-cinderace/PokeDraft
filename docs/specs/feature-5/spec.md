@@ -102,7 +102,7 @@ The actual room models are in `backend/app/models/room.py`; room service and HTT
 - AI seats cannot bid or PASS in Feature 5.
 - The request must identify the current `lot_id` and provide `expected_auction_revision`.
 - The first bid must be at least `opening_bid`; the minimum later bid is `current_high_bid + 5`.
-- Bid amounts are positive integer multiples of five and cannot exceed `starting_credits - settled_spend`. The current high bid is a reservation, not yet a debit.
+- Bid amounts are positive integer multiples of five. A bid cannot exceed available credits after reserving 10 credits for each roster slot that remains after the current purchase. The current high bid is a reservation, not yet a debit.
 - The current leader cannot bid again against their own bid. An outbid former leader may bid again if otherwise eligible.
 - A PASS is recorded for the actor and lot. A later valid bid by a different participant clears that actor's pass restriction. A pass restriction does not clear because of a PASS, rejection, or the actor's own action.
 - Repeating PASS with a new key while the player remains passed returns `409 PLAYER_PASSED`; it creates no action and does not increment a revision.
@@ -112,7 +112,8 @@ The actual room models are in `backend/app/models/room.py`; room service and HTT
 ### 4.3 Budget reservation and settlement
 
 - The open lot's `(leader_player_id, current_high_bid)` is the sole live reservation. There is only one open lot per auction, so no separate reserve table or multi-lot reservation model is needed.
-- A candidate bidder must have enough unspent budget for their proposed bid. The current leader cannot bid, so an accepted new leader has no existing reservation to replace. Updating the open lot's leader atomically releases the old leader's implicit reservation.
+- For a participant with `R` allocated Pokémon, the maximum accepted bid is `max(0, available_credits - 10 * (10 - R - 1))`. This preserves at least the 10-credit opening floor for each remaining slot after the current purchase. The database service enforces this limit for human and AI bids; the snapshot exposes it as `max_bid`.
+- A candidate bidder must have enough unspent budget for their proposed bid and the completion reserve. The current leader cannot bid, so an accepted new leader has no existing reservation to replace. Updating the open lot's leader atomically releases the old leader's implicit reservation.
 - On award, in the same transaction:
   1. lock and verify the open lot and participant;
   2. insert one negative credit-ledger purchase entry for the winning amount;

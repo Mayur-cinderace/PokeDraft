@@ -1090,7 +1090,9 @@ Create isolated tests for:
 - Pydantic schemas;
 - ticket wrong-room/wrong-player/wrong-session/expired/used validation;
 - no client player/host trust;
-- no automatic AI filling.
+- automatic AI filling during room creation;
+- atomic replacement of the lowest-slot AI when a human joins a full lobby;
+- no automatic AI filling during initialization or reconciliation.
 
 No live PostgreSQL server is required for unit tests.
 

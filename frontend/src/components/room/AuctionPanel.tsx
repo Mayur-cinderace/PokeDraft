@@ -1,3 +1,4 @@
+import { AI_STRATEGY_LABELS } from "../../types/room";
 import { useEffect, useState } from "react";
 import { Clock3, Crown, LockKeyhole, Sparkles } from "lucide-react";
 import { fetchCurrentDataset, fetchPokemonDetail } from "../../api/pokemonClient";
@@ -22,8 +23,11 @@ function participantLabel(
   participants: AuctionParticipant[],
   playerId: string | null,
 ): string {
-  return participants.find((participant) => participant.player_id === playerId)
-    ?.display_name ?? "No leader";
+  const found = participants.find((participant) => participant.player_id === playerId);
+  if (!found) {
+    return "No leader";
+  }
+  return found.kind === "ai" ? `${found.display_name} (AI)` : found.display_name;
 }
 
 function AuctionStatusMessage({ snapshot }: { snapshot: AuctionSnapshot }) {
@@ -31,7 +35,7 @@ function AuctionStatusMessage({ snapshot }: { snapshot: AuctionSnapshot }) {
     ready: "Waiting for the host to start the auction.",
     running: "Auction in progress. Follow the current lot and submit bids before its deadline.",
     awaiting_players: "Auction suspended while disconnected participants reconnect.",
-    awaiting_ai: "Human rosters are complete. Waiting for the later AI-drafting feature.",
+    awaiting_ai: "Human rosters are complete. AI drafting is about to start.",
     completed: "Auction completed. Final rosters are shown below.",
     incomplete: "Auction is incomplete. Final participant rosters are shown below.",
   };
@@ -39,7 +43,11 @@ function AuctionStatusMessage({ snapshot }: { snapshot: AuctionSnapshot }) {
     <StateBanner
       state={snapshot.status === "awaiting_players" ? "disconnected" : "empty"}
       title={snapshot.status.replaceAll("_", " ")}
-      description={messages[snapshot.status]}
+      description={
+        snapshot.status === "running" && snapshot.execution_phase === "ai"
+          ? "Human rosters are complete. AI participants are finishing their drafts."
+          : messages[snapshot.status]
+      }
     />
   );
 }
@@ -110,6 +118,11 @@ function ParticipantCard({
           <h3 className="font-semibold">{participant.display_name}</h3>
           <p className="mt-1 flex flex-wrap gap-1.5">
             <StatusPill kind={participant.kind} />
+            {participant.kind === "ai" && participant.ai_strategy && (
+              <span className="text-xs font-semibold text-violet-300">
+                {AI_STRATEGY_LABELS[participant.ai_strategy]}
+              </span>
+            )}
             <StatusPill
               kind={
                 participant.presence === "connected"
@@ -307,13 +320,14 @@ export function AuctionPanel({
     canParticipate &&
     !isLeader &&
     !isPassed &&
-    lot.minimum_next_bid <= (currentParticipant?.available_credits ?? 0);
+    lot.minimum_next_bid <= (currentParticipant?.max_bid ?? 0);
   const canPass =
     snapshot.status === "running" &&
     lot !== null &&
     canParticipate &&
     !isLeader &&
-    !isPassed;
+    !isPassed &&
+    (currentParticipant?.roster_count ?? 10) < 10;
   const presetBase = lot
     ? (lot.current_high_bid ?? lot.opening_bid)
     : 0;
@@ -328,7 +342,7 @@ export function AuctionPanel({
     customAmount % 5 === 0 &&
     lot !== null &&
     customAmount >= lot.minimum_next_bid &&
-    customAmount <= (currentParticipant?.available_credits ?? 0);
+    customAmount <= (currentParticipant?.max_bid ?? 0);
   const customBidError =
     customBid.trim() === ""
       ? null
@@ -336,8 +350,8 @@ export function AuctionPanel({
         ? "Enter an integer bid that is a multiple of 5."
         : lot && customAmount < lot.minimum_next_bid
           ? `The minimum next bid is ${lot.minimum_next_bid}.`
-          : customAmount > (currentParticipant?.available_credits ?? 0)
-            ? "The bid exceeds your available budget."
+          : customAmount > (currentParticipant?.max_bid ?? 0)
+            ? "The bid exceeds your maximum bid after the roster reserve."
             : null;
 
   const submitBid = (amount: number) => {
@@ -348,10 +362,10 @@ export function AuctionPanel({
       !Number.isInteger(amount) ||
       amount % 5 !== 0 ||
       amount < lot.minimum_next_bid ||
-      amount > (currentParticipant?.available_credits ?? 0)
+      amount > (currentParticipant?.max_bid ?? 0)
     ) {
       setBidValidationError(
-        `Enter a multiple of 5 from ${lot.minimum_next_bid} through ${currentParticipant?.available_credits ?? 0}.`,
+        `Enter a multiple of 5 from ${lot.minimum_next_bid} through ${currentParticipant?.max_bid ?? 0}.`,
       );
       return;
     }
@@ -504,11 +518,17 @@ export function AuctionPanel({
                 <h3 className="text-sm font-semibold">Place a bid</h3>
                 <p className="mt-1 text-xs text-[var(--text-secondary)]">
                   Your available budget:{" "}
-                  {formatCredits(currentParticipant?.available_credits ?? 0)}
+                  {formatCredits(currentParticipant?.available_credits ?? 0)} · Maximum bid:{" "}
+                  {formatCredits(currentParticipant?.max_bid ?? 0)}
                 </p>
                 {!canParticipate && (
                   <p className="mt-2 text-xs text-amber-200">
                     Only connected, eligible human participants can bid.
+                  </p>
+                )}
+                {(currentParticipant?.roster_count ?? 0) >= 10 && (
+                  <p className="mt-2 text-xs text-amber-200">
+                    Your roster is full. You cannot bid or PASS.
                   </p>
                 )}
                 {isLeader && (
@@ -540,7 +560,7 @@ export function AuctionPanel({
                         !canBid ||
                         auction.busy ||
                         amount < lot.minimum_next_bid ||
-                        amount > (currentParticipant?.available_credits ?? 0)
+                        amount > (currentParticipant?.max_bid ?? 0)
                       }
                       onClick={() => submitBid(amount)}
                     >
@@ -561,7 +581,7 @@ export function AuctionPanel({
                       className={`${INPUT_CLASS} w-full`}
                       type="number"
                       min={lot.minimum_next_bid}
-                      max={currentParticipant?.available_credits ?? 0}
+                      max={currentParticipant?.max_bid ?? 0}
                       step={5}
                       value={customBid}
                       onChange={(event) => {

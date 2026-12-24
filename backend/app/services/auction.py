@@ -3,7 +3,7 @@ import hmac
 import json
 from collections.abc import Sequence
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -19,6 +19,7 @@ from app.domain.auction import (
     is_deadline_expired,
     is_player_passed,
     lot_deadline,
+    maximum_bid,
     minimum_next_bid,
     next_lot_attempt,
     record_pass,
@@ -31,6 +32,7 @@ from app.domain.auction import (
     validate_roster_add,
 )
 from app.models.auction import (
+    AiDecision,
     AuctionAction,
     AuctionBid,
     AuctionCreditLedger,
@@ -300,6 +302,9 @@ class AuctionService:
                         player_id=player.id,
                         kind_snapshot=player.kind,
                         display_name_snapshot=player.display_name,
+                        ai_strategy_snapshot=(
+                            player.ai_strategy or "balanced" if player.kind == "ai" else None
+                        ),
                         starting_credits=1000,
                         spent_credits=0,
                         roster_count=0,
@@ -623,7 +628,9 @@ class AuctionService:
                 return False
             if auction.status != "running":
                 return False
-            if not await self._has_connected_human(auction.id, room.id):
+            if auction.execution_phase != "ai" and not await self._has_connected_human(
+                auction.id, room.id
+            ):
                 await self.sync_room_change_locked(room)
                 return True
             lot = await self._lock_open_lot(auction.id)
@@ -781,6 +788,7 @@ class AuctionService:
                             current_high_bid=lot.current_high_bid,
                             spent_credits=participant.spent_credits,
                             reserved_credits=reservation,
+                            roster_count=participant.roster_count,
                             is_human=participant.kind_snapshot == "human",
                             is_connected=(
                                 room_player.presence == "connected"
@@ -800,34 +808,10 @@ class AuctionService:
                             else None
                         )
                         raise _domain_error(exc, minimum_bid=minimum) from exc
-                    next_revision = auction.auction_revision + 1
                     mutation_started = True
-                    await self._bump(auction, revision=next_revision)
-                    lot.deadline_at = lot_deadline(now)
-                    lot.current_high_bid = amount
-                    lot.leader_player_id = actor.id
-                    await self.db.flush()
-                    action = await self._record_action(
-                        auction,
-                        sequence=auction.last_action_sequence + 1,
-                        action_type="bid_accepted",
-                        actor_player_id=actor.id,
-                        lot_id=lot.id,
-                        amount=amount,
-                        details={"deadline_at": lot.deadline_at.isoformat()},
+                    action = await self._apply_bid(
+                        auction, lot, actor.id, amount, bid_sequence, now
                     )
-                    self.db.add(
-                        AuctionBid(
-                            id=uuid4(),
-                            auction_id=auction.id,
-                            lot_id=lot.id,
-                            player_id=actor.id,
-                            amount=amount,
-                            bid_sequence=bid_sequence + 1,
-                            action_id=action.event_id,
-                        )
-                    )
-                    await self.db.flush()
                     result = BidResponseOut(
                         accepted=True,
                         action=self._action_reference(action),
@@ -863,17 +847,8 @@ class AuctionService:
                         database_now=now,
                     )
                     record_pass(bid_sequence, lot.deadline_at)
-                    next_revision = auction.auction_revision + 1
                     mutation_started = True
-                    await self._bump(auction, revision=next_revision)
-                    action = await self._record_action(
-                        auction,
-                        sequence=auction.last_action_sequence + 1,
-                        action_type="pass_recorded",
-                        actor_player_id=actor.id,
-                        lot_id=lot.id,
-                        details={"bid_sequence": bid_sequence},
-                    )
+                    action = await self._apply_pass(auction, lot, actor.id, bid_sequence)
                     result = PassResponseOut(
                         accepted=True,
                         action=self._action_reference(action),
@@ -912,6 +887,232 @@ class AuctionService:
                     _domain_error(exc),
                 )
 
+    async def _apply_bid(
+        self,
+        auction: AuctionSession,
+        lot: AuctionLot,
+        player_id: UUID,
+        amount: int,
+        bid_sequence: int,
+        now: datetime,
+    ) -> AuctionAction:
+        """Persist an already-validated bid. Shared by human and AI commands."""
+        await self._bump(auction, revision=auction.auction_revision + 1)
+        lot.deadline_at = lot_deadline(now)
+        lot.current_high_bid = amount
+        lot.leader_player_id = player_id
+        await self.db.flush()
+        action = await self._record_action(
+            auction,
+            sequence=auction.last_action_sequence + 1,
+            action_type="bid_accepted",
+            actor_player_id=player_id,
+            lot_id=lot.id,
+            amount=amount,
+            details={
+                "deadline_at": lot.deadline_at.astimezone(UTC)
+                .isoformat()
+                .replace("+00:00", "Z")
+            },
+        )
+        self.db.add(
+            AuctionBid(
+                id=uuid4(),
+                auction_id=auction.id,
+                lot_id=lot.id,
+                player_id=player_id,
+                amount=amount,
+                bid_sequence=bid_sequence + 1,
+                action_id=action.event_id,
+            )
+        )
+        await self.db.flush()
+        return action
+
+    async def _apply_pass(
+        self,
+        auction: AuctionSession,
+        lot: AuctionLot,
+        player_id: UUID,
+        bid_sequence: int,
+    ) -> AuctionAction:
+        await self._bump(auction, revision=auction.auction_revision + 1)
+        return await self._record_action(
+            auction,
+            sequence=auction.last_action_sequence + 1,
+            action_type="pass_recorded",
+            actor_player_id=player_id,
+            lot_id=lot.id,
+            details={"bid_sequence": bid_sequence},
+        )
+
+    async def begin_ai_phase(self, room_id: UUID) -> bool:
+        """Hand an ``awaiting_ai`` auction to AI-only execution. Idempotent."""
+        async with self.db.begin():
+            room = await self.db.scalar(select(Room).where(Room.id == room_id).with_for_update())
+            if room is None or room.status == "closed":
+                return False
+            auction = await self._lock_session(room.id)
+            if auction is None or auction.status != "awaiting_ai":
+                return False
+            now = await self._database_now()
+            first = auction.last_action_sequence + 1
+            auction.execution_phase = "ai"
+            await self._bump(auction, status="running", revision=auction.auction_revision + 1)
+            await self._record_action(
+                auction,
+                sequence=first,
+                action_type="status_changed",
+                details={"status": "running", "execution_phase": "ai"},
+            )
+            opened = await self._open_next_lot(auction, now)
+            if opened is None:
+                await self._set_terminal(
+                    auction,
+                    now,
+                    "incomplete",
+                    "pool_exhausted",
+                    sequence=first + 1,
+                    increment_revision=False,
+                )
+            else:
+                await self._record_action(
+                    auction,
+                    sequence=first + 1,
+                    action_type="lot_opened",
+                    lot_id=opened.id,
+                    details=self._lot_opened_details(opened),
+                )
+            await self._queue_notification(room.id, auction, first, first + 1)
+            return True
+
+    async def execute_ai_decision(
+        self,
+        *,
+        room_id: UUID,
+        participant_id: UUID,
+        lot_id: UUID,
+        expected_auction_revision: int,
+        strategy_id: str,
+        strategy_version: str,
+        action: str,
+        amount: int | None,
+        reason: str,
+        summary: dict[str, Any],
+    ) -> str:
+        """Trusted internal command for AI seats. There is deliberately no HTTP route.
+
+        The decision audit row and the bid/PASS commit in one transaction under the
+        room lock, so a decision is applied exactly once and a crash leaves nothing
+        half-done. Returns executed, no_action, stale, rejected or duplicate.
+        """
+        async with self.db.begin():
+            room = await self.db.scalar(select(Room).where(Room.id == room_id).with_for_update())
+            if room is None or room.status == "closed":
+                return "stale"
+            auction = await self._lock_session(room.id)
+            if auction is None:
+                return "stale"
+            lot = await self._lock_open_lot(auction.id)
+            participants = await self._lock_participants(auction.id)
+            participant = participants.get(participant_id)
+            if participant is None or participant.kind_snapshot != "ai":
+                raise _error("UNAUTHORIZED_PLAYER", "Participant is not an AI seat.")
+            if (
+                lot is None
+                or lot.id != lot_id
+                or auction.status != "running"
+                or auction.auction_revision != expected_auction_revision
+            ):
+                return "stale"
+            if await self.db.scalar(
+                select(AiDecision.id).where(
+                    AiDecision.auction_id == auction.id,
+                    AiDecision.participant_id == participant_id,
+                    AiDecision.lot_id == lot_id,
+                    AiDecision.input_auction_revision == expected_auction_revision,
+                )
+            ):
+                return "duplicate"
+            now = await self._database_now()
+            if lot.deadline_at is None or is_deadline_expired(lot.deadline_at, now):
+                return "stale"
+
+            record = AiDecision(
+                id=uuid4(),
+                auction_id=auction.id,
+                participant_id=participant_id,
+                lot_id=lot_id,
+                pokemon_id=lot.pokemon_id,
+                input_auction_revision=expected_auction_revision,
+                strategy_id=strategy_id,
+                strategy_version=strategy_version,
+                action=action,
+                amount=amount,
+                reason=reason[:64],
+                summary=summary,
+                state="no_action",
+            )
+            if action != "no_action":
+                bid_sequence = await self._bid_sequence(lot.id)
+                passed = await self._latest_pass_sequence(auction.id, lot.id, participant_id)
+                seat = await self.db.scalar(
+                    select(RoomPlayer).where(
+                        RoomPlayer.room_id == room.id, RoomPlayer.id == participant_id
+                    )
+                )
+                common = dict(
+                    auction_state=auction.status,
+                    lot_state=lot.state,
+                    expected_auction_revision=expected_auction_revision,
+                    current_auction_revision=auction.auction_revision,
+                    lot_id=lot_id,
+                    current_lot_id=lot.id,
+                    player_id=participant_id,
+                    leader_player_id=lot.leader_player_id,
+                    is_human=False,
+                    is_connected=False,
+                    trusted_ai=True,
+                    deadline_at=lot.deadline_at,
+                    database_now=now,
+                )
+                try:
+                    if participant.roster_count >= 10 or seat is None or seat.presence == "left":
+                        raise AuctionDomainError("AI_INELIGIBLE", "AI seat cannot act.")
+                    if action == "bid":
+                        validate_bid(
+                            **common,
+                            amount=amount,
+                            opening_bid=lot.opening_bid,
+                            current_high_bid=lot.current_high_bid,
+                            spent_credits=participant.spent_credits,
+                            reserved_credits=0,
+                            roster_count=participant.roster_count,
+                            is_passed=is_player_passed(passed, bid_sequence),
+                        )
+                        applied = await self._apply_bid(
+                            auction, lot, participant_id, amount, bid_sequence, now
+                        )
+                    else:
+                        validate_pass(
+                            **common, is_already_passed=is_player_passed(passed, bid_sequence)
+                        )
+                        applied = await self._apply_pass(
+                            auction, lot, participant_id, bid_sequence
+                        )
+                except AuctionDomainError as exc:
+                    record.state = "rejected"
+                    record.result_code = exc.code
+                else:
+                    record.state = "executed"
+                    record.action_event_id = applied.event_id
+                    await self._queue_notification(
+                        room.id, auction, applied.action_sequence, applied.action_sequence
+                    )
+            self.db.add(record)
+            await self.db.flush()
+            return record.state
+
     async def sync_room_change_locked(
         self,
         room: Room,
@@ -923,6 +1124,8 @@ class AuctionService:
         auction = await self._lock_session(room.id)
         if auction is None or auction.status in {"completed", "incomplete"}:
             return
+        if auction.execution_phase == "ai" and room.status != "closed":
+            return  # human presence does not govern the AI-only phase
         lot = await self._lock_open_lot(auction.id)
         participants = await self._lock_participants(auction.id)
         now = await self._database_now()
@@ -1262,7 +1465,7 @@ class AuctionService:
                 increment_revision=not revision_already_bumped,
             )
             return sequence, sequence
-        if not incomplete_humans:
+        if auction.execution_phase != "ai" and not incomplete_humans:
             active_ai = [
                 item
                 for item in participants.values()
@@ -1304,7 +1507,24 @@ class AuctionService:
             )
             return sequence, sequence
 
-        if not await self._has_connected_human(auction.id, room.id):
+        ai_phase = auction.execution_phase == "ai"
+        if ai_phase and not any(
+            item.kind_snapshot == "ai"
+            and item.participation_status != "departed"
+            and item.roster_count < 10
+            for item in participants.values()
+        ):
+            await self._set_terminal(
+                auction,
+                now,
+                "completed",
+                "rosters_complete",
+                sequence=sequence,
+                increment_revision=not revision_already_bumped,
+            )
+            return sequence, sequence
+
+        if not ai_phase and not await self._has_connected_human(auction.id, room.id):
             await self._bump(
                 auction,
                 status="awaiting_players",
@@ -1609,8 +1829,10 @@ class AuctionService:
                     spent_credits=participant.spent_credits,
                     reserved_credits=reserved,
                     available_credits=available,
+                    max_bid=maximum_bid(available, participant.roster_count),
                     roster_count=participant.roster_count,
                     roster=rosters.get(participant.player_id, []),
+                    ai_strategy=participant.ai_strategy_snapshot,
                 )
             )
 
@@ -1654,6 +1876,7 @@ class AuctionService:
             room_id=room.id,
             room_code=room.code,
             status=auction.status,
+            execution_phase=auction.execution_phase,
             auction_revision=auction.auction_revision,
             last_action_sequence=auction.last_action_sequence,
             valuation=ValuationSnapshotOut(
@@ -2140,7 +2363,11 @@ class AuctionService:
             "pokemon_id": lot.pokemon_id,
             "attempt_no": lot.attempt_no,
             "opening_bid": lot.opening_bid,
-            "deadline_at": lot.deadline_at.isoformat() if lot.deadline_at else None,
+            "deadline_at": (
+                lot.deadline_at.astimezone(UTC).isoformat().replace("+00:00", "Z")
+                if lot.deadline_at
+                else None
+            ),
         }
 
 

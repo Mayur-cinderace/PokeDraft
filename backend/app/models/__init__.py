@@ -1,4 +1,5 @@
 from app.models.auction import (
+    AiDecision,
     AuctionAction,
     AuctionBid,
     AuctionCreditLedger,
@@ -24,6 +25,7 @@ from app.models.pokemon_data import (
     Type,
     TypeMatchup,
 )
+from app.models.rate_limit import ApiRateLimit
 from app.models.room import (
     Room,
     RoomPlayer,
@@ -34,6 +36,7 @@ from app.models.valuation import PokemonValuation, ValuationVersion
 
 __all__ = [
     "Ability",
+    "AiDecision",
     "AuctionAction",
     "AuctionBid",
     "AuctionCreditLedger",
@@ -43,6 +46,7 @@ __all__ = [
     "AuctionRequest",
     "AuctionRoster",
     "AuctionSession",
+    "ApiRateLimit",
     "ChampionshipResult",
     "CompetitiveStat",
     "DatasetVersion",

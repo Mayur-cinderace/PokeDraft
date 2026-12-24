@@ -26,6 +26,7 @@ from app.schemas.room import (
     WsTicketRequest,
     WsTicketResponse,
 )
+from app.services.rate_limit import enforce_rate_limit
 from app.services.room import (
     RoomDomainError,
     RoomService,
@@ -131,8 +132,15 @@ def _require_issued_credential(
 )
 async def create_room(
     payload: CreateRoomRequest,
+    request: Request,
     db: Annotated[AsyncSession, Depends(get_db)],
 ) -> CreateRoomResponse:
+    await enforce_rate_limit(
+        db,
+        request,
+        scope="room_create",
+        limit=settings.room_create_rate_limit_per_minute,
+    )
     result = await _run_service_operation(_service(db).create_room(payload.display_name))
     player, reconnect_token = _require_issued_credential(
         result.player,
@@ -153,8 +161,15 @@ async def create_room(
 async def join_room(
     room_code: str,
     payload: JoinRoomRequest,
+    request: Request,
     db: Annotated[AsyncSession, Depends(get_db)],
 ) -> JoinRoomResponse:
+    await enforce_rate_limit(
+        db,
+        request,
+        scope="room_join",
+        limit=settings.room_join_rate_limit_per_minute,
+    )
     code = _validated_room_code(room_code)
     result = await _run_service_operation(_service(db).join_room(code, payload.display_name))
     player, reconnect_token = _require_issued_credential(
@@ -212,7 +227,9 @@ async def add_ai_player(
 ) -> RoomSnapshotOut:
     code = _validated_room_code(room_code)
     return await _run_service_operation(
-        _service(db).add_ai_player(code, credential, payload.display_name)
+        _service(db).add_ai_player(
+            code, credential, payload.display_name, payload.strategy_id
+        )
     )
 
 
@@ -254,8 +271,15 @@ async def initialize_room(
 async def reconnect_room(
     room_code: str,
     credential: Annotated[str, Depends(_reconnect_credential)],
+    request: Request,
     db: Annotated[AsyncSession, Depends(get_db)],
 ) -> ReconnectRoomResponse:
+    await enforce_rate_limit(
+        db,
+        request,
+        scope="room_reconnect",
+        limit=settings.room_reconnect_rate_limit_per_minute,
+    )
     code = _validated_room_code(room_code)
     result = await _run_service_operation(
         _service(db).reconnect_room(code, credential)

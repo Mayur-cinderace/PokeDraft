@@ -1,3 +1,4 @@
+import type { AiStrategyId } from "../types/room";
 import type {
   CreateRoomResponse,
   JoinRoomResponse,
@@ -115,11 +116,15 @@ export function addAiPlayerRequest(
   roomCode: string,
   reconnectCredential: string,
   displayName?: string,
+  strategyId: AiStrategyId = "balanced",
 ): Promise<RoomSnapshot> {
   return request<RoomSnapshot>(`${roomPath(roomCode)}/players/ai`, {
     method: "POST",
     headers: authorizationHeaders(reconnectCredential),
-    body: JSON.stringify({ display_name: displayName?.trim() || null }),
+    body: JSON.stringify({
+      display_name: displayName?.trim() || null,
+      strategy_id: strategyId,
+    }),
   });
 }
 

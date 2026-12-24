@@ -225,15 +225,6 @@ export function useRoomSocket({
       }
 
       if (
-        current &&
-        event.room_revision > current.room_revision + 1
-      ) {
-        setError("Room updates were missed. Fetching the latest snapshot.");
-        await syncSnapshot();
-        return;
-      }
-
-      if (
         isRoomSnapshot(event.payload) &&
         event.payload.room_revision === event.room_revision
       ) {

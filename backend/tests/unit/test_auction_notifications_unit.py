@@ -141,6 +141,7 @@ async def test_committed_auction_update_is_room_scoped_and_duplicate_safe(
     assert len(socket.events) == 1
     event = socket.events[0]
     assert event["event_type"] == "auction.update"
+    assert event["timestamp"].endswith("Z")
     assert event["room_revision"] == 12
     assert event["auction_revision"] == 1
     assert event["payload"]["changes"][0]["type"] == "auction.lot_opened"

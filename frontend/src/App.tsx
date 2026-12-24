@@ -36,12 +36,12 @@ export default function App() {
             <div>
               <h1 className="text-lg font-bold tracking-tight">PokéDraft</h1>
               <p className="text-xs text-[var(--text-muted)]">
-                Foundation &amp; Design System Shell
+                Multiplayer Pokémon auction drafting
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-end gap-3">
             <Button
               variant={activeTab === "catalog" ? "primary" : "ghost"}
               onClick={() => setActiveTab("catalog")}
@@ -88,13 +88,12 @@ export default function App() {
           />
         )}
 
-        {activeTab === "catalog" ? (
-          <PokemonCatalog />
-        ) : activeTab === "valuations" ? (
-          <ValuationExplorer />
-        ) : activeTab === "rooms" ? (
+        {activeTab === "catalog" && <PokemonCatalog />}
+        {activeTab === "valuations" && <ValuationExplorer />}
+        <div hidden={activeTab !== "rooms"}>
           <RoomLobby />
-        ) : (
+        </div>
+        {activeTab === "design-system" && (
           <>
             <div className="grid gap-6 lg:grid-cols-2">
           <Card>

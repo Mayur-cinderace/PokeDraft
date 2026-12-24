@@ -11,6 +11,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import settings
 from app.core.database import get_db
 from app.schemas.auction import (
     AuctionErrorOut,
@@ -28,6 +29,7 @@ from app.services.auction import (
     AuctionServiceError,
     AuctionServiceResult,
 )
+from app.services.rate_limit import enforce_rate_limit
 
 logger = logging.getLogger(__name__)
 
@@ -208,10 +210,17 @@ async def get_auction(
 async def submit_bid(
     room_code: str,
     payload: BidRequest,
+    request: Request,
     credential: Annotated[str, Depends(_credential)],
     db: Annotated[AsyncSession, Depends(get_db)],
     idempotency_key: Annotated[str | None, Header(alias="Idempotency-Key")] = None,
 ) -> Response:
+    await enforce_rate_limit(
+        db,
+        request,
+        scope="auction_bid",
+        limit=settings.auction_bid_rate_limit_per_minute,
+    )
     return await _mutation(
         AuctionService(db).submit_bid(
             room_code,

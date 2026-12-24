@@ -23,7 +23,7 @@ This specification was grounded in the implementation, not just the preceding fe
 
 ### 2.2 Rooms and participant identity
 
-- `backend/app/models/room.py` represents human and AI players with stable room-player IDs and locked roster slots. AI room players have no reconnect credential and are created/removed only in the lobby by the connected host.
+- `backend/app/models/room.py` represents human and AI players with stable room-player IDs and locked roster slots. Room creation seeds AI seats; the connected host may manage AI seats only in the lobby. AI room players have no reconnect credential.
 - `backend/app/services/room.py` allocates AI seats, assigns their identity and join order, locks the roster on initialization, and uses PostgreSQL transactions for room mutations. An AI room player currently has room presence `connected`, but does not have a WebSocket presence lease.
 - `backend/app/schemas/room.py` and `backend/app/api/room.py` currently accept an optional AI display name but no strategy selection.
 - Human WebSocket presence is backed by `RoomPresenceSession` leases and PostgreSQL time. AI must not be treated as a human socket or be granted a reconnect credential.

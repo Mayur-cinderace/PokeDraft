@@ -56,6 +56,7 @@ async def prepare_auction_database(session: AsyncSession) -> None:
     )
     assert migration.returncode == 0, f"Alembic failed: {migration.stderr}"
     await session.execute(text("TRUNCATE rooms CASCADE"))
+    await session.execute(text("TRUNCATE api_rate_limits"))
     await session.commit()
     await ingest_dataset(session, ROOT_DIR / "data" / "source" / "pokemon-data")
     await create_valuation_snapshot(session, ruleset="champions-md")
@@ -88,11 +89,26 @@ async def connect_room_player(
     return connection_session_id
 
 
+async def remove_auto_ai_seats(
+    service: RoomService,
+    room: RoomMutationResult,
+) -> None:
+    assert room.reconnect_token is not None
+    for player in room.room.players:
+        if player.kind == "ai":
+            await service.remove_ai_player(
+                room.room.code,
+                room.reconnect_token,
+                player.player_id,
+            )
+
+
 async def create_running_auction(
     session: AsyncSession,
 ) -> tuple[RoomService, RoomMutationResult, dict[str, Any]]:
     rooms = RoomService(session)
     created = await rooms.create_room("Timer Host")
+    await remove_auto_ai_seats(rooms, created)
     await connect_room_player(
         rooms,
         created.room.code,
@@ -144,6 +160,7 @@ async def test_auction_api_lifecycle_pass_replay_and_expired_settlement(
     try:
         rooms = RoomService(test_db_session)
         created = await rooms.create_room("Host")
+        await remove_auto_ai_seats(rooms, created)
         joined = await rooms.join_room(created.room.code, "Guest")
         host_session_id = await connect_room_player(
             rooms,
@@ -705,6 +722,7 @@ async def test_auction_websocket_updates_are_committed_ordered_and_room_scoped(
     monkeypatch.setattr(room_notifications, "AsyncSessionLocal", session_factory)
     rooms = RoomService(test_db_session)
     created = await rooms.create_room("Auction Host")
+    await remove_auto_ai_seats(rooms, created)
     guest = await rooms.join_room(created.room.code, "Auction Guest")
     host_session = await connect_room_player(
         rooms,

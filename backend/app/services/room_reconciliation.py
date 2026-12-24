@@ -2,12 +2,11 @@ import asyncio
 import logging
 from datetime import datetime
 
-from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.database import AsyncSessionLocal
-from app.services.room import RoomService, RoomServiceError
+from app.services.room import RoomService
 
 logger = logging.getLogger(__name__)
 
@@ -33,13 +32,11 @@ async def run_room_reconciliation(stop_event: asyncio.Event) -> None:
                 service = RoomService(db)
                 await service.reconcile_presence_sessions()
                 await service.reconcile_grace()
-        except SQLAlchemyError as exc:
+        except Exception as exc:
             logger.warning(
-                "Room reconciliation database operation failed (%s)",
+                "Room reconciliation operation failed (%s)",
                 type(exc).__name__,
             )
-        except RoomServiceError as exc:
-            logger.error("Room reconciliation failed (%s)", exc.code)
 
         try:
             await asyncio.wait_for(

@@ -4,7 +4,12 @@ import { Button } from "../../design-system/components/Button";
 import { Card } from "../../design-system/components/Card";
 import { StatusPill } from "../../design-system/components/StatusPill";
 import type { RoomSocketStatus } from "../../hooks/useRoomSocket";
-import type { RoomPlayer, RoomSnapshot } from "../../types/room";
+import {
+  AI_STRATEGY_LABELS,
+  type AiStrategyId,
+  type RoomPlayer,
+  type RoomSnapshot,
+} from "../../types/room";
 
 interface RoomRosterProps {
   snapshot: RoomSnapshot;
@@ -12,7 +17,7 @@ interface RoomRosterProps {
   socketStatus: RoomSocketStatus;
   busy: boolean;
   onUpdateDisplayName: (name: string) => void;
-  onAddAi: (name: string) => void;
+  onAddAi: (name: string, strategy: AiStrategyId) => void;
   onRemoveAi: (playerId: string) => void;
   onInitialize: () => void;
   onLeave: () => void;
@@ -55,6 +60,11 @@ function PlayerCard({
           </div>
           <div className="mt-1 flex flex-wrap gap-1.5">
             <StatusPill kind={player.kind} />
+            {player.kind === "ai" && player.ai_strategy && (
+              <span className="text-xs font-semibold text-violet-300">
+                {AI_STRATEGY_LABELS[player.ai_strategy]}
+              </span>
+            )}
             <StatusPill
               kind={
                 player.kind === "ai"
@@ -108,6 +118,7 @@ export function RoomRoster({
   const isLobby = snapshot.status === "lobby";
   const [displayName, setDisplayName] = useState(currentPlayer?.display_name ?? "");
   const [aiName, setAiName] = useState("");
+  const [aiStrategy, setAiStrategy] = useState<AiStrategyId>("balanced");
   const [confirmInitialize, setConfirmInitialize] = useState(false);
 
   useEffect(() => {
@@ -253,7 +264,7 @@ export function RoomRoster({
             className="mt-4 flex flex-wrap gap-2"
             onSubmit={(event) => {
               event.preventDefault();
-              onAddAi(aiName.trim());
+              onAddAi(aiName.trim(), aiStrategy);
               setAiName("");
             }}
           >
@@ -265,6 +276,18 @@ export function RoomRoster({
               placeholder="Optional AI display name"
               aria-label="AI player display name"
             />
+            <select
+              className={INPUT_CLASS}
+              value={aiStrategy}
+              onChange={(event) => setAiStrategy(event.target.value as AiStrategyId)}
+              aria-label="AI strategy"
+            >
+              {Object.entries(AI_STRATEGY_LABELS).map(([id, label]) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
+            </select>
             <Button
               type="submit"
               variant="secondary"

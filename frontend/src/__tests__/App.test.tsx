@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
 
@@ -39,5 +39,24 @@ describe("App Shell", () => {
       expect(screen.getByText("Backend Unavailable")).toBeInTheDocument();
     });
     expect(screen.getByText("Backend API is currently unavailable")).toBeInTheDocument();
+  });
+
+  it("keeps the room lobby mounted when switching tabs", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ status: "ok", database: "connected" }),
+      }),
+    );
+
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Room Lobby" }));
+    const nameInput = await screen.findByLabelText("Create-room display name");
+    fireEvent.change(nameInput, { target: { value: "May" } });
+    fireEvent.click(screen.getByRole("button", { name: "Pokémon Catalog" }));
+    fireEvent.click(screen.getByRole("button", { name: "Room Lobby" }));
+
+    expect(screen.getByLabelText("Create-room display name")).toHaveValue("May");
   });
 });

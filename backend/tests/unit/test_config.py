@@ -11,7 +11,7 @@ def test_env_paths_are_working_directory_independent(tmp_path: Path, monkeypatch
     monkeypatch.chdir(tmp_path)
     s = Settings()
     assert BACKEND_DIR.name == "backend"
-    assert ROOT_DIR.name == "PokeDraft"
+    assert ROOT_DIR == BACKEND_DIR.parent
     assert s.database_url.startswith("postgresql+asyncpg://")
 
 

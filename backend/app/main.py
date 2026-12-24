@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.ai.coordinator import run_ai_coordinator
 from app.api.auction import auction_service_error_handler
 from app.api.auction import router as auction_router
 from app.api.health import router as health_router
@@ -60,9 +61,19 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         )
         _app.state.auction_reconciliation_task = auction_task
 
+    ai_stop_event = asyncio.Event()
+    ai_task = (
+        asyncio.create_task(run_ai_coordinator(ai_stop_event), name="ai-bidding")
+        if settings.ai_bidding_enabled
+        else None
+    )
+
     try:
         yield
     finally:
+        if ai_task is not None:
+            ai_stop_event.set()
+            await ai_task
         if owns_task and task is not None and stop_event is not None:
             stop_event.set()
             await task

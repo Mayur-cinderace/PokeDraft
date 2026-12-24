@@ -319,7 +319,7 @@ async def process_due_lots_once(
                 room_id,
                 type(exc).__name__,
             )
-            raise
+            continue
         except AuctionServiceError as exc:
             logger.error(
                 "Auction deadline transition rejected room_id=%s code=%s",
@@ -339,6 +339,13 @@ async def process_due_lots_once(
                 "Auction deadline room transition failed room_id=%s code=%s",
                 room_id,
                 exc.code,
+            )
+            continue
+        except Exception as exc:
+            logger.exception(
+                "Unexpected auction deadline failure room_id=%s (%s)",
+                room_id,
+                type(exc).__name__,
             )
             continue
         settled += int(did_settle)
@@ -465,15 +472,21 @@ async def reconcile_auction_invariants(
 
     issues: list[AuctionInvariantIssue] = []
     for auction_id, room_id in references:
-        issues.extend(
-            await retry_database_operation(
+        try:
+            issues.extend(await retry_database_operation(
                 lambda auction_id=auction_id, room_id=room_id: _audit_one_auction(
                     session_factory,
                     auction_id,
                     room_id,
                 )
+            ))
+        except Exception as exc:
+            logger.exception(
+                "Auction invariant audit failed auction_id=%s room_id=%s (%s)",
+                auction_id,
+                room_id,
+                type(exc).__name__,
             )
-        )
     return issues
 
 
@@ -519,9 +532,9 @@ async def run_auction_reconciliation(stop_event: asyncio.Event) -> None:
             )
             if include_audit:
                 last_audit = time.monotonic()
-        except SQLAlchemyError as exc:
+        except Exception as exc:
             logger.warning(
-                "Auction reconciliation database operation failed (%s)",
+                "Auction reconciliation operation failed (%s)",
                 type(exc).__name__,
             )
 

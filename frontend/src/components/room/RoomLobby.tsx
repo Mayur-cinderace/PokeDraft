@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Button } from "../../design-system/components/Button";
 import { Card } from "../../design-system/components/Card";
 import { StateBanner } from "../../design-system/components/StateBanner";
@@ -5,9 +6,21 @@ import { useRoom } from "../../hooks/useRoom";
 import { AuctionPanel } from "./AuctionPanel";
 import { RoomEntry } from "./RoomEntry";
 import { RoomRoster } from "./RoomRoster";
-
 export function RoomLobby() {
   const room = useRoom();
+
+  useEffect(() => {
+    if (!room.session) {
+      return;
+    }
+
+    const warnBeforeLeaving = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warnBeforeLeaving);
+    return () => window.removeEventListener("beforeunload", warnBeforeLeaving);
+  }, [room.session]);
 
   return (
     <div className="space-y-6">
@@ -75,7 +88,7 @@ export function RoomLobby() {
             socketStatus={room.socketStatus}
             busy={room.busy}
             onUpdateDisplayName={(name) => void room.updateDisplayName(name)}
-            onAddAi={(name) => void room.addAiPlayer(name)}
+            onAddAi={(name, strategy) => void room.addAiPlayer(name, strategy)}
             onRemoveAi={(playerId) => void room.removeAiPlayer(playerId)}
             onInitialize={() => void room.initializeRoom()}
             onLeave={() => void room.leaveRoom()}

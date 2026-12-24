@@ -89,6 +89,9 @@ class AuctionSession(Base):
     valuation_version_id: Mapped[int] = mapped_column(Integer, nullable=False)
     dataset_version_id: Mapped[int] = mapped_column(Integer, nullable=False)
     creator_player_id: Mapped[UUIDValue] = mapped_column(UUID(as_uuid=True), nullable=False)
+    execution_phase: Mapped[str] = mapped_column(
+        String(8), nullable=False, server_default="human", default="human"
+    )
     status: Mapped[str] = mapped_column(String(24), nullable=False, server_default="ready")
     auction_revision: Mapped[int] = mapped_column(
         BigInteger,
@@ -169,6 +172,7 @@ class AuctionParticipant(Base):
     room_id: Mapped[UUIDValue] = mapped_column(UUID(as_uuid=True), nullable=False)
     player_id: Mapped[UUIDValue] = mapped_column(UUID(as_uuid=True), primary_key=True)
     kind_snapshot: Mapped[str] = mapped_column(String(8), nullable=False)
+    ai_strategy_snapshot: Mapped[str | None] = mapped_column(String(16), nullable=True)
     display_name_snapshot: Mapped[str] = mapped_column(String(20), nullable=False)
     starting_credits: Mapped[int] = mapped_column(
         Integer,
@@ -779,4 +783,41 @@ class AuctionRequest(Base):
             foreign(AuctionRequest.player_id) == RoomPlayer.id,
         ),
         viewonly=True,
+    )
+
+
+class AiDecision(Base):
+    """Operational audit of AI decisions; bids and spending live in the auction tables."""
+
+    __tablename__ = "ai_decisions"
+    __table_args__ = (
+        ForeignKeyConstraint(["auction_id"], ["auction_sessions.id"], ondelete="CASCADE"),
+        UniqueConstraint(
+            "auction_id",
+            "participant_id",
+            "lot_id",
+            "input_auction_revision",
+            name="uq_ai_decisions_input",
+        ),
+    )
+
+    id: Mapped[UUIDValue] = mapped_column(UUID(as_uuid=True), primary_key=True)
+    auction_id: Mapped[UUIDValue] = mapped_column(UUID(as_uuid=True), nullable=False)
+    participant_id: Mapped[UUIDValue] = mapped_column(UUID(as_uuid=True), nullable=False)
+    lot_id: Mapped[UUIDValue] = mapped_column(UUID(as_uuid=True), nullable=False)
+    pokemon_id: Mapped[str] = mapped_column(String(96), nullable=False)
+    input_auction_revision: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    strategy_id: Mapped[str] = mapped_column(String(16), nullable=False)
+    strategy_version: Mapped[str] = mapped_column(String(16), nullable=False)
+    action: Mapped[str] = mapped_column(String(16), nullable=False)
+    amount: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    reason: Mapped[str] = mapped_column(String(64), nullable=False)
+    summary: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    state: Mapped[str] = mapped_column(String(16), nullable=False)
+    result_code: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    action_event_id: Mapped[UUIDValue | None] = mapped_column(
+        UUID(as_uuid=True), nullable=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.clock_timestamp()
     )
