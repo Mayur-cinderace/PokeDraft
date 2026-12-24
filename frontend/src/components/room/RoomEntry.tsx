@@ -18,6 +18,8 @@ export function RoomEntry({ busy, onCreate, onJoin }: RoomEntryProps) {
   const [joinName, setJoinName] = useState("");
   const [roomCode, setRoomCode] = useState("");
 
+  const roomCodeInvalid = roomCode.length > 0 && !isValidRoomCode(roomCode);
+
   const submitCreate = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     onCreate(createName.trim());
@@ -29,22 +31,24 @@ export function RoomEntry({ busy, onCreate, onJoin }: RoomEntryProps) {
   };
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    <div className="grid gap-4 lg:grid-cols-2">
       <Card>
         <div className="mb-4 flex items-center gap-3">
-          <span className="rounded-lg bg-sky-500/15 p-2 text-sky-300">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-amber-400/30 bg-amber-500/10 text-[#ffd84d]">
             <Plus className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <h2 className="font-semibold">Create a room</h2>
-            <p className="text-sm text-[var(--text-secondary)]">
+            <h2 className="font-bold">Create a room</h2>
+            <p className="text-xs text-[var(--text-secondary)]">
               Start a lobby and invite your players.
             </p>
           </div>
         </div>
-        <form className="space-y-4" onSubmit={submitCreate}>
-          <label className="block space-y-1.5 text-sm">
-            <span className="text-[var(--text-secondary)]">Display name (optional)</span>
+        <form className="space-y-3.5" onSubmit={submitCreate}>
+          <label className="block space-y-1 text-sm">
+            <span className="text-xs font-medium text-[var(--text-secondary)]">
+              Display name (optional)
+            </span>
             <input
               className={INPUT_CLASS}
               maxLength={20}
@@ -62,32 +66,41 @@ export function RoomEntry({ busy, onCreate, onJoin }: RoomEntryProps) {
 
       <Card>
         <div className="mb-4 flex items-center gap-3">
-          <span className="rounded-lg bg-violet-500/15 p-2 text-violet-300">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-violet-400/30 bg-violet-500/10 text-violet-300">
             <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <h2 className="font-semibold">Join a room</h2>
-            <p className="text-sm text-[var(--text-secondary)]">
+            <h2 className="font-bold">Join a room</h2>
+            <p className="text-xs text-[var(--text-secondary)]">
               Enter the six-character code shared by the host.
             </p>
           </div>
         </div>
-        <form className="space-y-4" onSubmit={submitJoin}>
-          <label className="block space-y-1.5 text-sm">
-            <span className="text-[var(--text-secondary)]">Room code</span>
+        <form className="space-y-3.5" onSubmit={submitJoin}>
+          <label className="block space-y-1 text-sm">
+            <span className="text-xs font-medium text-[var(--text-secondary)]">Room code</span>
             <input
-              className={`${INPUT_CLASS} font-mono uppercase tracking-[0.2em]`}
+              className={`${INPUT_CLASS} font-mono text-base font-bold uppercase tracking-[0.22em] ${
+                roomCodeInvalid ? "border-rose-500/70" : ""
+              }`}
               maxLength={6}
               value={roomCode}
               onChange={(event) => setRoomCode(event.target.value.toUpperCase())}
               placeholder="ABC234"
               autoComplete="off"
               aria-label="Room code"
-              aria-invalid={roomCode.length > 0 && !isValidRoomCode(roomCode)}
+              aria-invalid={roomCodeInvalid}
             />
+            {roomCodeInvalid && (
+              <span role="alert" className="block text-xs text-rose-300">
+                Use 6 characters: A–Z and 2–9 (no 0, 1, I, or O).
+              </span>
+            )}
           </label>
-          <label className="block space-y-1.5 text-sm">
-            <span className="text-[var(--text-secondary)]">Display name (optional)</span>
+          <label className="block space-y-1 text-sm">
+            <span className="text-xs font-medium text-[var(--text-secondary)]">
+              Display name (optional)
+            </span>
             <input
               className={INPUT_CLASS}
               maxLength={20}

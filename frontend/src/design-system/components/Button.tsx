@@ -11,11 +11,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-sky-500 text-slate-950 hover:bg-sky-400 border border-sky-400 font-semibold",
+    "bg-[#f5c518] text-[#0b0e1a] hover:bg-[#ffd43b] border border-[#f5c518] font-bold",
   secondary:
-    "bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:bg-slate-700/70 border border-[var(--border-strong)]",
+    "bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated-hover)] border border-[var(--border-strong)] font-semibold",
   ghost:
-    "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-slate-800/60 border border-transparent",
+    "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] border border-transparent font-medium",
   danger:
     "bg-rose-600 text-white hover:bg-rose-500 border border-rose-500 font-semibold",
 };
@@ -36,7 +36,7 @@ export function Button({
       type={type}
       disabled={isDisabled}
       aria-busy={loading}
-      className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#14143a] disabled:cursor-not-allowed disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${className}`}
+      className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c518] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e1a] disabled:cursor-not-allowed disabled:opacity-45 ${VARIANT_CLASSES[variant]} ${className}`}
       {...props}
     >
       {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}

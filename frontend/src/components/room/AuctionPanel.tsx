@@ -1,20 +1,21 @@
 import { AuctionStage } from "./AuctionStage";
 import { AI_STRATEGY_LABELS } from "../../types/room";
 import { useEffect, useState } from "react";
-import { Clock3, Crown, LockKeyhole, Sparkles } from "lucide-react";
+import { Clock3, Crown, LockKeyhole, Maximize2, Minimize2, Sparkles } from "lucide-react";
 import { fetchCurrentDataset, fetchPokemonDetail } from "../../api/pokemonClient";
 import { Button } from "../../design-system/components/Button";
 import { Card } from "../../design-system/components/Card";
 import { StateBanner } from "../../design-system/components/StateBanner";
-import { StatusPill } from "../../design-system/components/StatusPill";
+import { StatusPill, type StatusKind } from "../../design-system/components/StatusPill";
 import { TypeBadge } from "../../design-system/components/TypeBadge";
+import { POKEMON_TYPES } from "../../design-system/types";
 import type { UseAuctionResult } from "../../hooks/useAuction";
 import type { AuctionParticipant, AuctionSnapshot } from "../../types/auction";
 import type { PokemonDetail } from "../../types/pokemon";
 import type { RoomSnapshot } from "../../types/room";
 
 const INPUT_CLASS =
-  "min-w-0 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]";
+  "min-w-0 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]";
 
 function formatCredits(value: number): string {
   return `${value.toLocaleString()} credits`;
@@ -31,7 +32,26 @@ function participantLabel(
   return found.kind === "ai" ? `${found.display_name} (AI)` : found.display_name;
 }
 
+function auctionStatusPillKind(status: AuctionSnapshot["status"]): StatusKind {
+  switch (status) {
+    case "running":
+    case "completed":
+      return "connected";
+    case "awaiting_players":
+      return "reconnecting";
+    case "incomplete":
+      return "error";
+    case "ready":
+    case "awaiting_ai":
+    default:
+      return "loading";
+  }
+}
+
 function AuctionStatusMessage({ snapshot }: { snapshot: AuctionSnapshot }) {
+  if (snapshot.status === "running" && snapshot.execution_phase !== "ai") {
+    return null;
+  }
   const messages: Record<AuctionSnapshot["status"], string> = {
     ready: "Waiting for the host to start the auction.",
     running: "Auction in progress. Follow the current lot and submit bids before its deadline.",
@@ -61,7 +81,7 @@ function AuctionCountdown({ snapshot }: { snapshot: AuctionSnapshot }) {
   const lot = snapshot.current_lot;
 
   useEffect(() => {
-    const timer = window.setInterval(() => setNow(Date.now()), 250);
+    const timer = window.setInterval(() => setNow(Date.now()), 500);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -84,24 +104,51 @@ function AuctionCountdown({ snapshot }: { snapshot: AuctionSnapshot }) {
   }
   const seconds = Math.ceil(remainingMs / 1000);
   const label = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  const isCritical = seconds <= 5 && snapshot.status === "running";
+  const isUrgent = seconds <= 10 && !isCritical && snapshot.status === "running";
+  const scale = Math.min(1, Math.max(0, remainingMs / 60_000));
 
   return (
-    <div className="flex items-center gap-2" aria-live="polite">
-      <Clock3 className="h-4 w-4 text-sky-300" aria-hidden="true" />
-      <span className="tabular-nums text-lg font-bold" aria-label="Time remaining">
-        {label}
-      </span>
-      {lot.deadline_at && (
-        <span className="text-xs text-[var(--text-muted)]">
-          Deadline {new Date(lot.deadline_at).toLocaleTimeString()}
+    <div className="space-y-1.5" aria-live="polite">
+      <div className="flex flex-wrap items-center gap-2">
+        <Clock3
+          className={`h-4 w-4 ${
+            isCritical ? "text-rose-400" : isUrgent ? "text-amber-300" : "text-[#f5c518]"
+          }`}
+          aria-hidden="true"
+        />
+        <span
+          className={`tabular-nums text-lg font-bold ${
+            isCritical ? "text-rose-300" : isUrgent ? "text-amber-300" : "text-[var(--text-primary)]"
+          }`}
+          aria-label="Time remaining"
+        >
+          {label}
         </span>
-      )}
-      {snapshot.status === "awaiting_players" && (
-        <span className="text-xs text-amber-200">Paused</span>
-      )}
-      {remainingMs === 0 && (
-        <span className="text-xs text-amber-200">Waiting for the server</span>
-      )}
+        {lot.deadline_at && (
+          <span className="text-xs text-[var(--text-muted)]">
+            Deadline {new Date(lot.deadline_at).toLocaleTimeString()}
+          </span>
+        )}
+        {snapshot.status === "awaiting_players" && (
+          <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[11px] font-semibold text-amber-200">
+            Paused
+          </span>
+        )}
+        {remainingMs === 0 && (
+          <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[11px] font-semibold text-amber-200">
+            Waiting for the server
+          </span>
+        )}
+      </div>
+      <div className="h-1 w-full overflow-hidden rounded-full bg-[#1a223d]" aria-hidden="true">
+        <div
+          className={`h-full origin-left ${
+            isCritical ? "bg-rose-500" : isUrgent ? "bg-amber-400" : "bg-[#f5c518]"
+          }`}
+          style={{ transform: `scaleX(${scale})` }}
+        />
+      </div>
     </div>
   );
 }
@@ -113,14 +160,14 @@ function ParticipantCard({
 }) {
   const progress = Math.min(100, (participant.roster_count / 10) * 100);
   return (
-    <Card className="space-y-3">
+    <div className="space-y-2.5 rounded-xl border border-[var(--border-subtle)] bg-[#0e1324] p-3.5">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <h3 className="font-semibold">{participant.display_name}</h3>
-          <p className="mt-1 flex flex-wrap gap-1.5">
+        <div className="min-w-0">
+          <h3 className="truncate text-sm font-bold">{participant.display_name}</h3>
+          <div className="mt-1 flex flex-wrap items-center gap-1">
             <StatusPill kind={participant.kind} />
             {participant.kind === "ai" && participant.ai_strategy && (
-              <span className="text-xs font-semibold text-violet-300">
+              <span className="text-[10px] font-semibold text-violet-300">
                 {AI_STRATEGY_LABELS[participant.ai_strategy]}
               </span>
             )}
@@ -137,28 +184,28 @@ function ParticipantCard({
             {participant.participation_status !== "eligible" && (
               <StatusPill kind="unavailable" label={participant.participation_status} />
             )}
-          </p>
+          </div>
         </div>
         <div className="text-right text-xs">
           <p>
             <span className="text-[var(--text-muted)]">Available </span>
-            <span className="tabular-nums font-semibold">
+            <span className="tabular-nums font-bold text-emerald-300">
               {formatCredits(participant.available_credits)}
             </span>
           </p>
-          <p className="mt-1 text-[var(--text-secondary)]">
-            Spent {formatCredits(participant.spent_credits)}
+          <p className="mt-0.5 text-[var(--text-secondary)]">
+            Spent <span className="tabular-nums">{formatCredits(participant.spent_credits)}</span>
           </p>
         </div>
       </div>
 
       <div>
-        <div className="flex justify-between text-xs">
-          <span>Roster</span>
-          <span className="tabular-nums">{participant.roster_count}/10</span>
+        <div className="flex justify-between text-[11px]">
+          <span className="text-[var(--text-secondary)]">Roster</span>
+          <span className="tabular-nums font-semibold">{participant.roster_count}/10</span>
         </div>
         <div
-          className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-800"
+          className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#1a223d]"
           role="progressbar"
           aria-label={`${participant.display_name} roster progress`}
           aria-valuemin={0}
@@ -166,7 +213,7 @@ function ParticipantCard({
           aria-valuenow={participant.roster_count}
         >
           <div
-            className="h-full rounded-full bg-sky-400"
+            className="h-full rounded-full bg-[#f5c518]"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -177,19 +224,23 @@ function ParticipantCard({
           {participant.roster.map((entry) => (
             <li
               key={entry.lot_id}
-              className="flex justify-between gap-2 text-[var(--text-secondary)]"
+              className="flex items-center justify-between gap-2 text-[var(--text-secondary)]"
             >
-              <span className="truncate">{entry.display_name}</span>
-              <span className="shrink-0 tabular-nums">{formatCredits(entry.amount)}</span>
+              <span className="truncate font-medium text-[var(--text-primary)]">
+                {entry.display_name}
+              </span>
+              <span className="shrink-0 tabular-nums font-semibold text-[#ffd84d]">
+                {formatCredits(entry.amount)}
+              </span>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="border-t border-[var(--border-subtle)] pt-2 text-xs text-[var(--text-muted)]">
+        <p className="border-t border-[var(--border-subtle)] pt-2 text-[11px] text-[var(--text-muted)]">
           No Pokémon drafted yet.
         </p>
       )}
-    </Card>
+    </div>
   );
 }
 
@@ -229,12 +280,23 @@ export function AuctionPanel({
     snapshot?.status === "running" ||
     snapshot?.status === "awaiting_ai" ||
     snapshot?.status === "awaiting_players";
-  // Opens when the auction goes live and stays open for the final rosters.
   const [wasLive, setWasLive] = useState(false);
   useEffect(() => {
     if (live) setWasLive(true);
   }, [live]);
   const fullScreen = (live || wasLive) && !minimized;
+
+  useEffect(() => {
+    setCustomBid("");
+    setBidValidationError(null);
+    setFullPassLot((prev) => (prev === lot?.lot_id ? prev : null));
+  }, [lot?.lot_id]);
+
+  useEffect(() => {
+    if (auction.error && fullPassLot === lot?.lot_id) {
+      setFullPassLot(null);
+    }
+  }, [auction.error, fullPassLot, lot?.lot_id]);
 
   useEffect(() => {
     if (!fullScreen) return;
@@ -300,25 +362,27 @@ export function AuctionPanel({
   if (!snapshot) {
     return (
       <Card>
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-300">
+        <p className="text-[11px] font-bold tracking-[0.16em] text-[#ffd84d] uppercase">
           Auction
         </p>
-        <h2 className="mt-1 text-lg font-bold">No auction has been created</h2>
-        <p className="mt-1 text-sm text-[var(--text-secondary)]">
+        <h2 className="mt-0.5 text-lg font-bold">No auction has been created</h2>
+        <p className="mt-1 text-xs text-[var(--text-secondary)]">
           The room roster is locked. The host can create an auction using the pinned
           valuation ruleset.
         </p>
         {auction.error && (
-          <StateBanner
-            state="error"
-            title="Auction update failed"
-            description={auction.error}
-            action={
-              <Button variant="ghost" onClick={auction.clearError}>
-                Dismiss
-              </Button>
-            }
-          />
+          <div className="mt-3">
+            <StateBanner
+              state="error"
+              title="Auction update failed"
+              description={auction.error}
+              action={
+                <Button variant="ghost" onClick={auction.clearError}>
+                  Dismiss
+                </Button>
+              }
+            />
+          </div>
         )}
         {isConnectedHost && (
           <Button
@@ -336,6 +400,7 @@ export function AuctionPanel({
 
   const isLeader = lot?.leader_player_id === currentPlayerId;
   const isPassed = auction.passedPlayerIds.has(currentPlayerId);
+  const isFullPassed = fullPassLot !== null && fullPassLot === lot?.lot_id && !auction.error;
   const canParticipate =
     currentParticipant?.kind === "human" &&
     currentParticipant.presence === "connected" &&
@@ -347,7 +412,7 @@ export function AuctionPanel({
     canParticipate &&
     !isLeader &&
     !isPassed &&
-    fullPassLot !== lot.lot_id &&
+    !isFullPassed &&
     lot.minimum_next_bid <= (currentParticipant?.max_bid ?? 0);
   const canPass =
     snapshot.status === "running" &&
@@ -382,6 +447,9 @@ export function AuctionPanel({
             ? "The bid exceeds your maximum bid after the roster reserve."
             : null;
 
+  const primaryType = pokemonDetail?.types[0];
+  const lotAccent = primaryType ? POKEMON_TYPES[primaryType]?.borderVar : undefined;
+
   const submitBid = (amount: number) => {
     if (!lot || !canBid || auction.busy) {
       return;
@@ -405,17 +473,65 @@ export function AuctionPanel({
     <div
       className={
         fullScreen
-          ? "fixed inset-0 z-50 space-y-5 overflow-y-auto bg-[var(--bg-canvas)] p-4 sm:p-8"
-          : "space-y-5"
+          ? "fixed inset-0 z-50 space-y-4 overflow-y-auto bg-[var(--bg-canvas)] p-4 sm:p-6"
+          : "space-y-4"
       }
     >
-      {(live || wasLive) && (
-        <div className="flex justify-end">
-          <Button variant="ghost" onClick={() => setMinimized((value) => !value)}>
-            {fullScreen ? "Exit full screen" : "Open full screen"}
-          </Button>
+      <Card className="py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-lg font-bold">Pokémon auction</h2>
+              <span className="rounded bg-[#0e1324] px-2 py-0.5 font-mono text-xs font-bold text-[#ffd84d]">
+                {snapshot.room_code}
+              </span>
+            </div>
+            <p className="text-xs text-[var(--text-secondary)]">
+              {snapshot.valuation.ruleset} · dataset v{snapshot.valuation.dataset_version_id} ·
+              valuation v{snapshot.valuation.valuation_version_id} · {snapshot.valuation.formula_version}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <StatusPill
+              kind={auctionStatusPillKind(snapshot.status)}
+              label={snapshot.status.replaceAll("_", " ")}
+            />
+            <StatusPill
+              kind="loading"
+              label={`Auction revision ${snapshot.auction_revision}`}
+            />
+            {isConnectedHost && snapshot.status === "ready" && (
+              <Button
+                loading={auction.busy}
+                disabled={auction.busy}
+                onClick={() => void auction.startAuction()}
+              >
+                Start auction
+              </Button>
+            )}
+            {(live || wasLive) && (
+              <Button
+                variant="secondary"
+                onClick={() => setMinimized((value) => !value)}
+                className="px-3 py-1 text-xs"
+              >
+                {fullScreen ? (
+                  <>
+                    <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    Exit full screen
+                  </>
+                ) : (
+                  <>
+                    <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    Open full screen
+                  </>
+                )}
+              </Button>
+            )}
+          </div>
         </div>
-      )}
+      </Card>
+
       {auction.error && (
         <StateBanner
           state="error"
@@ -442,81 +558,45 @@ export function AuctionPanel({
         />
       )}
 
-      <Card>
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-300">
-              Auction room {snapshot.room_code}
-            </p>
-            <h2 className="mt-1 text-xl font-bold">Pokémon auction</h2>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">
-              {snapshot.valuation.ruleset} · dataset v{snapshot.valuation.dataset_version_id} ·
-              valuation v{snapshot.valuation.valuation_version_id} · {snapshot.valuation.formula_version}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusPill kind="connected" label={snapshot.status.replaceAll("_", " ")} />
-            <StatusPill
-              kind="loading"
-              label={`Auction revision ${snapshot.auction_revision}`}
-            />
-            {isConnectedHost && snapshot.status === "ready" && (
-              <Button
-                loading={auction.busy}
-                disabled={auction.busy}
-                onClick={() => void auction.startAuction()}
-              >
-                Start auction
-              </Button>
-            )}
-          </div>
-        </div>
-      </Card>
-
       <AuctionStatusMessage snapshot={snapshot} />
 
-      {(live || wasLive) && (
-        <AuctionStage
-          snapshot={snapshot}
-          passedPlayerIds={auction.passedPlayerIds}
-          currentPlayerId={currentPlayerId}
-        />
-      )}
-
       {lot ? (
-        <Card>
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(280px,0.9fr)]">
-            <div className="flex min-h-56 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
-              {pokemonDetail?.official_artwork_url && !imageUnavailable ? (
-                <img
-                  src={pokemonDetail.official_artwork_url}
-                  alt={lot.display_name}
-                  className="h-56 w-full object-contain"
-                  onError={() => setImageUnavailable(true)}
-                />
-              ) : (
-                <div className="text-center text-[var(--text-muted)]">
-                  <Sparkles className="mx-auto mb-2 h-8 w-8 text-sky-300" />
-                  <p className="text-sm font-semibold">{lot.display_name}</p>
-                  <p className="mt-1 text-xs">
-                    {pokemonDetailUnavailable || imageUnavailable
-                      ? "Pinned Pokémon artwork is unavailable."
-                      : "Loading Pokémon artwork..."}
-                  </p>
-                </div>
-              )}
-            </div>
+        <Card className="p-4 sm:p-5">
+          <div className="grid gap-5 lg:grid-cols-[minmax(240px,0.85fr)_minmax(0,1.15fr)]">
+            <div
+              className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[#0e1324] p-4"
+              style={lotAccent ? { borderTopColor: lotAccent, borderTopWidth: "3px" } : undefined}
+            >
+              <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)] uppercase">
+                <span className="font-bold tracking-wider">Attempt {lot.attempt_no}</span>
+                <span className="font-mono">{lot.pokemon_id}</span>
+              </div>
 
-            <div className="space-y-4">
+              <div className="my-3 flex h-52 items-center justify-center">
+                {pokemonDetail?.official_artwork_url && !imageUnavailable ? (
+                  <img
+                    src={pokemonDetail.official_artwork_url}
+                    alt={lot.display_name}
+                    decoding="async"
+                    className="h-full w-full object-contain"
+                    onError={() => setImageUnavailable(true)}
+                  />
+                ) : (
+                  <div className="text-center text-[var(--text-muted)]">
+                    <Sparkles className="mx-auto mb-1.5 h-7 w-7 text-[#f5c518]" />
+                    <p className="text-sm font-semibold">{lot.display_name}</p>
+                    <p className="mt-1 text-xs">
+                      {pokemonDetailUnavailable || imageUnavailable
+                        ? "Pinned Pokémon artwork is unavailable."
+                        : "Loading Pokémon artwork..."}
+                    </p>
+                  </div>
+                )}
+              </div>
+
               <div>
-                <p className="text-xs uppercase tracking-wide text-[var(--text-muted)]">
-                  Current lot · attempt {lot.attempt_no}
-                </p>
-                <h3 className="mt-1 text-2xl font-bold">{lot.display_name}</h3>
-                <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
-                  {lot.pokemon_id}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
+                <h3 className="text-2xl font-bold text-[var(--text-primary)]">{lot.display_name}</h3>
+                <div className="mt-2 flex flex-wrap gap-1.5">
                   {pokemonDetail?.types.map((type) => (
                     <TypeBadge key={type} type={type} />
                   ))}
@@ -527,17 +607,19 @@ export function AuctionPanel({
                   )}
                 </div>
               </div>
+            </div>
 
+            <div className="flex flex-col justify-between gap-4">
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3">
-                  <p className="text-xs text-[var(--text-muted)]">Opening bid</p>
-                  <p className="mt-1 tabular-nums text-lg font-bold">
+                <div className="rounded-lg border border-[var(--border-subtle)] bg-[#0e1324] p-3">
+                  <p className="text-[11px] text-[var(--text-muted)]">Opening bid</p>
+                  <p className="mt-0.5 tabular-nums text-xl font-bold">
                     {formatCredits(lot.opening_bid)}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3">
-                  <p className="text-xs text-[var(--text-muted)]">Current high bid</p>
-                  <p className="mt-1 tabular-nums text-lg font-bold">
+                <div className="rounded-lg border border-[#f5c518]/40 bg-[#1e1b10] p-3">
+                  <p className="text-[11px] text-[#ffd84d]/80">Current high bid</p>
+                  <p className="mt-0.5 tabular-nums text-xl font-bold text-[#ffd84d]">
                     {lot.current_high_bid === null
                       ? "No bids"
                       : formatCredits(lot.current_high_bid)}
@@ -545,157 +627,161 @@ export function AuctionPanel({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="flex items-center gap-1.5 text-sm text-[var(--text-secondary)]">
-                  {lot.leader_player_id && (
-                    <Crown className="h-4 w-4 text-amber-300" aria-hidden="true" />
-                  )}
-                  Leader: {participantLabel(snapshot.participants, lot.leader_player_id)}
-                </p>
+              <div className="space-y-2 rounded-lg border border-[var(--border-subtle)] bg-[#0e1324] p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <p className="flex items-center gap-1.5 text-[var(--text-secondary)]">
+                    {lot.leader_player_id && (
+                      <Crown className="h-3.5 w-3.5 text-[#f5c518]" aria-hidden="true" />
+                    )}
+                    Leader:{" "}
+                    <span className="font-bold text-[var(--text-primary)]">
+                      {participantLabel(snapshot.participants, lot.leader_player_id)}
+                    </span>
+                  </p>
+                  <span className="text-[var(--text-muted)]">
+                    {lot.accepted_bid_count} accepted bids · min next{" "}
+                    <strong className="tabular-nums text-[var(--text-secondary)]">
+                      {formatCredits(lot.minimum_next_bid)}
+                    </strong>
+                  </span>
+                </div>
                 <AuctionCountdown snapshot={snapshot} />
               </div>
-              <p className="text-xs text-[var(--text-muted)]">
-                {lot.accepted_bid_count} accepted bids · minimum next bid{" "}
-                {formatCredits(lot.minimum_next_bid)}
-              </p>
+
+              {snapshot.status === "running" && (
+                <div className="space-y-3 border-t border-[var(--border-subtle)] pt-3">
+                  <div>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-sm font-bold">Place a bid</h3>
+                      <p className="text-xs text-[var(--text-secondary)]">
+                        Your available budget:{" "}
+                        {formatCredits(currentParticipant?.available_credits ?? 0)} · Maximum bid:{" "}
+                        {formatCredits(currentParticipant?.max_bid ?? 0)}
+                      </p>
+                    </div>
+                    {!canParticipate && (
+                      <p className="mt-1.5 rounded-md border border-amber-500/30 bg-[#22190c] px-2.5 py-1 text-xs text-amber-200">
+                        Only connected, eligible human participants can bid.
+                      </p>
+                    )}
+                    {(currentParticipant?.roster_count ?? 0) >= 10 && (
+                      <p className="mt-1.5 rounded-md border border-amber-500/30 bg-[#22190c] px-2.5 py-1 text-xs text-amber-200">
+                        Your roster is full. You cannot bid or PASS.
+                      </p>
+                    )}
+                    {isLeader && (
+                      <p className="mt-1.5 rounded-md border border-amber-500/30 bg-[#22190c] px-2.5 py-1 text-xs text-amber-200">
+                        You are the current leader and cannot bid against yourself.
+                      </p>
+                    )}
+                    {isPassed && (
+                      <p className="mt-1.5 rounded-md border border-amber-500/30 bg-[#22190c] px-2.5 py-1 text-xs text-amber-200">
+                        You have passed this lot. Another participant must bid before you can re-enter.
+                      </p>
+                    )}
+
+                    <div className="mt-2.5 flex flex-wrap gap-2">
+                      {lot.current_high_bid === null && (
+                        <Button
+                          variant="secondary"
+                          disabled={!canBid || auction.busy}
+                          loading={auction.busy}
+                          onClick={() => submitBid(lot.opening_bid)}
+                        >
+                          Bid at opening ({lot.opening_bid})
+                        </Button>
+                      )}
+                      {presets.map(({ increment, amount }) => (
+                        <Button
+                          key={increment}
+                          variant="secondary"
+                          disabled={
+                            !canBid ||
+                            auction.busy ||
+                            amount < lot.minimum_next_bid ||
+                            amount > (currentParticipant?.max_bid ?? 0)
+                          }
+                          onClick={() => submitBid(amount)}
+                        >
+                          +{increment} ({amount})
+                        </Button>
+                      ))}
+                    </div>
+
+                    <form
+                      className="mt-2.5 flex flex-wrap gap-2"
+                      onSubmit={(event) => {
+                        event.preventDefault();
+                        submitBid(customAmount);
+                      }}
+                    >
+                      <label className="min-w-[160px] flex-1">
+                        <span className="sr-only">Custom bid amount</span>
+                        <input
+                          className={`${INPUT_CLASS} w-full tabular-nums`}
+                          type="number"
+                          min={lot.minimum_next_bid}
+                          max={currentParticipant?.max_bid ?? 0}
+                          step={5}
+                          value={customBid}
+                          onChange={(event) => {
+                            setCustomBid(event.target.value);
+                            setBidValidationError(null);
+                          }}
+                          placeholder="Custom bid (multiple of 5)"
+                          aria-label="Custom bid amount"
+                        />
+                      </label>
+                      <Button
+                        type="submit"
+                        disabled={!canBid || auction.busy || !customValid}
+                        loading={auction.busy}
+                      >
+                        Submit custom bid
+                      </Button>
+                    </form>
+                    {(bidValidationError ?? customBidError) && (
+                      <p role="alert" className="mt-1.5 text-xs font-medium text-rose-300">
+                        {bidValidationError ?? customBidError}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3">
+                    <p className="max-w-sm text-[11px] text-[var(--text-muted)]">
+                      PASS does not reset the lot timer. Pass completely sits you out until the next Pokémon.
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        variant="danger"
+                        disabled={!canPass || auction.busy}
+                        loading={auction.busy}
+                        onClick={() => void auction.pass(lot.lot_id)}
+                      >
+                        {isPassed ? "Passed this lot" : "PASS"}
+                      </Button>
+                      <Button
+                        variant="secondary"
+                        disabled={
+                          snapshot.status !== "running" ||
+                          !canParticipate ||
+                          isLeader ||
+                          isFullPassed ||
+                          auction.busy
+                        }
+                        onClick={() => {
+                          setFullPassLot(lot.lot_id);
+                          void auction.pass(lot.lot_id, true);
+                        }}
+                      >
+                        Pass completely
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
-
-          {snapshot.status === "running" && (
-            <div className="mt-5 grid gap-5 border-t border-[var(--border-subtle)] pt-5 lg:grid-cols-2">
-              <div>
-                <h3 className="text-sm font-semibold">Place a bid</h3>
-                <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                  Your available budget:{" "}
-                  {formatCredits(currentParticipant?.available_credits ?? 0)} · Maximum bid:{" "}
-                  {formatCredits(currentParticipant?.max_bid ?? 0)}
-                </p>
-                {!canParticipate && (
-                  <p className="mt-2 text-xs text-amber-200">
-                    Only connected, eligible human participants can bid.
-                  </p>
-                )}
-                {(currentParticipant?.roster_count ?? 0) >= 10 && (
-                  <p className="mt-2 text-xs text-amber-200">
-                    Your roster is full. You cannot bid or PASS.
-                  </p>
-                )}
-                {isLeader && (
-                  <p className="mt-2 text-xs text-amber-200">
-                    You are the current leader and cannot bid against yourself.
-                  </p>
-                )}
-                {isPassed && (
-                  <p className="mt-2 text-xs text-amber-200">
-                    You have passed this lot. Another participant must bid before you can re-enter.
-                  </p>
-                )}
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {lot.current_high_bid === null && (
-                    <Button
-                      variant="secondary"
-                      disabled={!canBid || auction.busy}
-                      loading={auction.busy}
-                      onClick={() => submitBid(lot.opening_bid)}
-                    >
-                      Bid at opening ({lot.opening_bid})
-                    </Button>
-                  )}
-                  {presets.map(({ increment, amount }) => (
-                    <Button
-                      key={increment}
-                      variant="secondary"
-                      disabled={
-                        !canBid ||
-                        auction.busy ||
-                        amount < lot.minimum_next_bid ||
-                        amount > (currentParticipant?.max_bid ?? 0)
-                      }
-                      onClick={() => submitBid(amount)}
-                    >
-                      +{increment} ({amount})
-                    </Button>
-                  ))}
-                </div>
-                <form
-                  className="mt-3 flex flex-wrap gap-2"
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    submitBid(customAmount);
-                  }}
-                >
-                  <label className="min-w-[160px] flex-1">
-                    <span className="sr-only">Custom bid amount</span>
-                    <input
-                      className={`${INPUT_CLASS} w-full`}
-                      type="number"
-                      min={lot.minimum_next_bid}
-                      max={currentParticipant?.max_bid ?? 0}
-                      step={5}
-                      value={customBid}
-                      onChange={(event) => {
-                        setCustomBid(event.target.value);
-                        setBidValidationError(null);
-                      }}
-                      placeholder="Custom bid (multiple of 5)"
-                      aria-label="Custom bid amount"
-                    />
-                  </label>
-                  <Button
-                    type="submit"
-                    disabled={!canBid || auction.busy || !customValid}
-                    loading={auction.busy}
-                  >
-                    Submit custom bid
-                  </Button>
-                </form>
-                <p className="mt-2 text-xs text-[var(--text-muted)]">
-                  Minimum {formatCredits(lot.minimum_next_bid)} · bids must be multiples of 5.
-                </p>
-                {(bidValidationError ?? customBidError) && (
-                  <p role="alert" className="mt-2 text-xs text-rose-300">
-                    {bidValidationError ?? customBidError}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <h3 className="text-sm font-semibold">PASS</h3>
-                <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                  PASS does not reset the lot timer. Another valid bid reopens participation. If everyone passes, the lot closes at once.
-                </p>
-                <Button
-                  className="mt-3"
-                  variant="danger"
-                  disabled={!canPass || auction.busy}
-                  loading={auction.busy}
-                  onClick={() => void auction.pass(lot.lot_id)}
-                >
-                  {isPassed ? "Passed this lot" : "PASS"}
-                </Button>
-                <Button
-                  className="mt-3 ml-2"
-                  variant="secondary"
-                  disabled={
-                    snapshot.status !== "running" ||
-                    !canParticipate ||
-                    isLeader ||
-                    (fullPassLot === lot.lot_id && !auction.error) ||
-                    auction.busy
-                  }
-                  onClick={() => {
-                    setFullPassLot(lot.lot_id);
-                    void auction.pass(lot.lot_id, true);
-                  }}
-                >
-                  Pass completely
-                </Button>
-                <p className="mt-2 text-xs text-[var(--text-muted)]">
-                  Pass completely sits you out until the next Pokémon, even if others keep bidding.
-                </p>
-              </div>
-            </div>
-          )}
         </Card>
       ) : (
         <Card>
@@ -703,10 +789,10 @@ export function AuctionPanel({
             {snapshot.status === "ready" ? (
               <LockKeyhole className="h-5 w-5 text-amber-300" aria-hidden="true" />
             ) : (
-              <Clock3 className="h-5 w-5 text-sky-300" aria-hidden="true" />
+              <Clock3 className="h-5 w-5 text-[#f5c518]" aria-hidden="true" />
             )}
             <div>
-              <h3 className="font-semibold">
+              <h3 className="font-bold">
                 {snapshot.status === "ready"
                   ? "Waiting for the host to start"
                   : "No active lot"}
@@ -722,21 +808,29 @@ export function AuctionPanel({
         </Card>
       )}
 
+      {(live || wasLive) && (
+        <AuctionStage
+          snapshot={snapshot}
+          passedPlayerIds={auction.passedPlayerIds}
+          currentPlayerId={currentPlayerId}
+        />
+      )}
+
       <Card>
-        <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h3 className="font-semibold">Participants and rosters</h3>
+            <h3 className="font-bold">Participants and rosters</h3>
             <p className="text-xs text-[var(--text-secondary)]">
               Credits and rosters are authoritative server snapshots.
             </p>
           </div>
-          <p className="text-xs text-[var(--text-muted)]">
+          <p className="tabular-nums text-xs text-[var(--text-muted)]">
             {snapshot.pool_summary.available_count} available ·{" "}
             {snapshot.pool_summary.sold_count} drafted ·{" "}
             {snapshot.pool_summary.exhausted_count} exhausted
           </p>
         </div>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {snapshot.participants.map((participant) => (
             <ParticipantCard key={participant.player_id} participant={participant} />
           ))}

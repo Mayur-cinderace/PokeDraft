@@ -121,7 +121,7 @@ export function submitAuctionBidRequest(
 export function passAuctionLotRequest(
   roomCode: string,
   reconnectCredential: string,
-  payload: { lot_id: string; expected_auction_revision: number },
+  payload: { lot_id: string; expected_auction_revision: number; full?: boolean },
   idempotencyKey: string,
 ): Promise<AuctionMutationResponse> {
   return request(`${auctionPath(roomCode)}/pass`, reconnectCredential, {

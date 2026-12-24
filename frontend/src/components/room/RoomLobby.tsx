@@ -7,6 +7,7 @@ import { AuctionPanel } from "./AuctionPanel";
 import { MyRooms } from "./MyRooms";
 import { RoomEntry } from "./RoomEntry";
 import { RoomRoster } from "./RoomRoster";
+
 export function RoomLobby() {
   const room = useRoom();
 
@@ -26,11 +27,11 @@ export function RoomLobby() {
   return (
     <div className="space-y-6">
       <Card>
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-300">
           Multiplayer
         </p>
-        <h2 className="mt-1 text-xl font-bold">Room lobby</h2>
-        <p className="mt-1 max-w-2xl text-sm text-[var(--text-secondary)]">
+        <h2 className="mt-0.5 text-xl font-bold">Room lobby</h2>
+        <p className="mt-0.5 max-w-2xl text-xs text-[var(--text-secondary)]">
           Create a room or join with a code. The server owns the roster and player presence.
         </p>
       </Card>

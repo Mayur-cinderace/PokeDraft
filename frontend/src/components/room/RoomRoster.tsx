@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Check, Crown, LockKeyhole, Plus, Radio, Trash2 } from "lucide-react";
+import { Check, Copy, Crown, LockKeyhole, Plus, Radio, Trash2 } from "lucide-react";
 import { Button } from "../../design-system/components/Button";
 import { Card } from "../../design-system/components/Card";
 import { StatusPill } from "../../design-system/components/StatusPill";
@@ -40,28 +40,42 @@ function PlayerCard({
   onRemoveAi: (playerId: string) => void;
 }) {
   return (
-    <li className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3">
+    <li
+      className={`flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3 ${
+        isCurrentPlayer
+          ? "border-[#f5c518]/45 bg-[#1b2135]"
+          : "border-[var(--border-subtle)] bg-[#0e1324]"
+      }`}
+    >
       <div className="flex min-w-0 items-center gap-3">
-        <span className="tabular-nums flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-strong)] text-sm font-bold text-[var(--text-secondary)]">
+        <span
+          className={`tabular-nums flex h-8 w-8 shrink-0 items-center justify-center rounded-md border text-xs font-bold ${
+            player.is_host
+              ? "border-amber-400/50 bg-amber-500/15 text-amber-300"
+              : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
+          }`}
+        >
           {player.slot}
         </span>
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="truncate text-sm font-semibold">{player.display_name}</span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="truncate text-sm font-bold">{player.display_name}</span>
             {player.is_host && (
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-300">
-                <Crown className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                <Crown className="h-3 w-3" aria-hidden="true" />
                 Host
               </span>
             )}
             {isCurrentPlayer && (
-              <span className="text-xs text-[var(--text-muted)]">You</span>
+              <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-slate-200 uppercase">
+                You
+              </span>
             )}
           </div>
-          <div className="mt-1 flex flex-wrap gap-1.5">
+          <div className="mt-1 flex flex-wrap items-center gap-1.5">
             <StatusPill kind={player.kind} />
             {player.kind === "ai" && player.ai_strategy && (
-              <span className="text-xs font-semibold text-violet-300">
+              <span className="text-[11px] font-semibold text-violet-300">
                 {AI_STRATEGY_LABELS[player.ai_strategy]}
               </span>
             )}
@@ -90,9 +104,9 @@ function PlayerCard({
           disabled={busy}
           aria-label={`Remove ${player.display_name}`}
           onClick={() => onRemoveAi(player.player_id)}
-          className="px-3 py-1.5"
+          className="px-2.5 py-1 text-xs"
         >
-          <Trash2 className="h-4 w-4" aria-hidden="true" />
+          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
           Remove
         </Button>
       )}
@@ -120,6 +134,7 @@ export function RoomRoster({
   const [aiName, setAiName] = useState("");
   const [aiStrategy, setAiStrategy] = useState<AiStrategyId>("balanced");
   const [confirmInitialize, setConfirmInitialize] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
 
   useEffect(() => {
     setDisplayName(currentPlayer?.display_name ?? "");
@@ -128,25 +143,76 @@ export function RoomRoster({
   const connectedHumans = snapshot.players.filter(
     (player) => player.kind === "human" && player.presence === "connected",
   ).length;
+  const totalSeats = snapshot.human_count + snapshot.ai_count;
+
+  const copyRoomCode = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(snapshot.code).then(() => {
+        setCopiedCode(true);
+        window.setTimeout(() => setCopiedCode(false), 1800);
+      });
+    }
+  };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <Card>
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
-              Room code
-            </p>
-            <p
-              aria-label="Room code"
-              className="mt-1 font-mono text-3xl font-bold tracking-[0.22em] text-sky-300"
-            >
-              {snapshot.code}
-            </p>
-            <p className="mt-2 text-sm text-[var(--text-secondary)]">
-              Share this code with the people joining your lobby.
-            </p>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <div>
+              <p className="text-[10px] font-bold tracking-[0.16em] text-[var(--text-muted)] uppercase">
+                Room code
+              </p>
+              <div className="mt-0.5 flex items-center gap-2.5">
+                <p
+                  aria-label="Room code"
+                  className="font-mono text-2xl font-bold tracking-[0.2em] text-[#ffd84d] sm:text-3xl"
+                >
+                  {snapshot.code}
+                </p>
+                <Button
+                  variant="secondary"
+                  onClick={copyRoomCode}
+                  aria-label="Copy room code"
+                  className="px-2.5 py-1 text-xs"
+                >
+                  {copiedCode ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      Copy
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+
+            <div className="hidden h-10 w-px bg-[var(--border-subtle)] sm:block" aria-hidden="true" />
+
+            <div className="flex flex-wrap gap-5 text-xs">
+              <div>
+                <span className="block text-[var(--text-muted)]">Players</span>
+                <span className="tabular-nums text-base font-bold">{totalSeats}/8</span>
+              </div>
+              <div>
+                <span className="block text-[var(--text-muted)]">Humans</span>
+                <span className="tabular-nums text-base font-bold text-cyan-300">
+                  {snapshot.human_count}
+                </span>
+              </div>
+              <div>
+                <span className="block text-[var(--text-muted)]">AI players</span>
+                <span className="tabular-nums text-base font-bold text-violet-300">
+                  {snapshot.ai_count}
+                </span>
+              </div>
+            </div>
           </div>
+
           <div className="flex flex-wrap items-center gap-2">
             <StatusPill
               kind={snapshot.status === "closed" ? "error" : "connected"}
@@ -166,41 +232,25 @@ export function RoomRoster({
             />
           </div>
         </div>
-        <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[var(--border-subtle)] pt-4 sm:grid-cols-3">
-          <div>
-            <span className="block text-xs text-[var(--text-muted)]">Players</span>
-            <span className="tabular-nums text-lg font-bold">
-              {snapshot.human_count + snapshot.ai_count}/8
-            </span>
-          </div>
-          <div>
-            <span className="block text-xs text-[var(--text-muted)]">Humans</span>
-            <span className="tabular-nums text-lg font-bold">{snapshot.human_count}</span>
-          </div>
-          <div>
-            <span className="block text-xs text-[var(--text-muted)]">AI players</span>
-            <span className="tabular-nums text-lg font-bold">{snapshot.ai_count}</span>
-          </div>
-        </div>
       </Card>
 
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-semibold">Lobby roster</h2>
+            <h2 className="font-bold">Lobby roster</h2>
             <p className="text-xs text-[var(--text-secondary)]">
               Revision {snapshot.room_revision} · players are ordered by slot.
             </p>
           </div>
           {snapshot.status === "initialized" && (
-            <span className="inline-flex items-center gap-1.5 text-xs text-emerald-300">
-              <LockKeyhole className="h-4 w-4" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-300">
+              <LockKeyhole className="h-3.5 w-3.5" aria-hidden="true" />
               Roster locked
             </span>
           )}
         </div>
 
-        <ul className="mt-4 space-y-2" aria-label="Room player roster">
+        <ul className="mt-3 grid gap-2 md:grid-cols-2" aria-label="Room player roster">
           {[...snapshot.players]
             .sort((left, right) => left.slot - right.slot)
             .map((player) => (
@@ -216,143 +266,143 @@ export function RoomRoster({
         </ul>
 
         {snapshot.players.length === 0 && (
-          <p className="mt-4 text-sm text-[var(--text-muted)]">No players are in this room.</p>
+          <p className="mt-3 text-sm text-[var(--text-muted)]">No players are in this room.</p>
         )}
       </Card>
 
-      {isLobby && currentPlayer && (
-        <Card>
-          <h2 className="font-semibold">Your lobby settings</h2>
-          <form
-            className="mt-3 flex flex-wrap items-end gap-3"
-            onSubmit={(event) => {
-              event.preventDefault();
-              onUpdateDisplayName(displayName.trim());
-            }}
-          >
-            <label className="min-w-[220px] flex-1 space-y-1.5 text-sm">
-              <span className="text-[var(--text-secondary)]">Display name</span>
-              <input
-                className={`${INPUT_CLASS} w-full`}
-                value={displayName}
-                maxLength={20}
-                onChange={(event) => setDisplayName(event.target.value)}
-                aria-label="Your display name"
-              />
-            </label>
-            <Button type="submit" variant="secondary" disabled={busy}>
-              Save name
-            </Button>
-          </form>
-        </Card>
-      )}
-
-      {isHost && isLobby && (
-        <Card>
-          <div className="flex items-start gap-3">
-            <span className="rounded-lg bg-violet-500/15 p-2 text-violet-300">
-              <Radio className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div>
-              <h2 className="font-semibold">Host controls</h2>
-              <p className="text-sm text-[var(--text-secondary)]">
-                Manage AI seats or lock the roster when your lobby is ready.
-              </p>
-            </div>
-          </div>
-          <form
-            className="mt-4 flex flex-wrap gap-2"
-            onSubmit={(event) => {
-              event.preventDefault();
-              onAddAi(aiName.trim(), aiStrategy);
-              setAiName("");
-            }}
-          >
-            <input
-              className={`${INPUT_CLASS} flex-1`}
-              value={aiName}
-              maxLength={20}
-              onChange={(event) => setAiName(event.target.value)}
-              placeholder="Optional AI display name"
-              aria-label="AI player display name"
-            />
-            <select
-              className={INPUT_CLASS}
-              value={aiStrategy}
-              onChange={(event) => setAiStrategy(event.target.value as AiStrategyId)}
-              aria-label="AI strategy"
-            >
-              {Object.entries(AI_STRATEGY_LABELS).map(([id, label]) => (
-                <option key={id} value={id}>
-                  {label}
-                </option>
-              ))}
-            </select>
-            <Button
-              type="submit"
-              variant="secondary"
-              disabled={busy || snapshot.human_count + snapshot.ai_count >= 8}
-            >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              Add AI
-            </Button>
-          </form>
-
-          {!confirmInitialize ? (
-            <Button
-              className="mt-4"
-              disabled={busy || connectedHumans < 1}
-              onClick={() => setConfirmInitialize(true)}
-            >
-              <LockKeyhole className="h-4 w-4" aria-hidden="true" />
-              Initialize room
-            </Button>
-          ) : (
-            <div className="mt-4 rounded-lg border border-amber-500/40 bg-amber-950/20 p-4">
-              <p className="text-sm font-semibold">Lock this player roster?</p>
-              <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                Players and AI seats can no longer be changed after initialization.
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <Button
-                  disabled={busy || connectedHumans < 1}
-                  onClick={() => {
-                    setConfirmInitialize(false);
-                    onInitialize();
-                  }}
-                >
-                  <Check className="h-4 w-4" aria-hidden="true" />
-                  Confirm initialization
+      {isLobby && (currentPlayer || isHost) && (
+        <div className={`grid gap-4 ${isHost ? "lg:grid-cols-[1fr_1.4fr]" : ""}`}>
+          {currentPlayer && (
+            <Card>
+              <h2 className="font-bold">Your lobby settings</h2>
+              <form
+                className="mt-3 flex flex-wrap items-end gap-2.5"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  onUpdateDisplayName(displayName.trim());
+                }}
+              >
+                <label className="min-w-[160px] flex-1 space-y-1 text-sm">
+                  <span className="text-xs text-[var(--text-secondary)]">Display name</span>
+                  <input
+                    className={`${INPUT_CLASS} w-full`}
+                    value={displayName}
+                    maxLength={20}
+                    onChange={(event) => setDisplayName(event.target.value)}
+                    aria-label="Your display name"
+                  />
+                </label>
+                <Button type="submit" variant="secondary" disabled={busy}>
+                  Save name
                 </Button>
-                <Button
-                  variant="ghost"
-                  disabled={busy}
-                  onClick={() => setConfirmInitialize(false)}
-                >
-                  Cancel
-                </Button>
-              </div>
-            </div>
+              </form>
+            </Card>
           )}
-        </Card>
+
+          {isHost && (
+            <Card>
+              <div className="flex items-center gap-2.5">
+                <Radio className="h-4 w-4 text-violet-300" aria-hidden="true" />
+                <h2 className="font-bold">Host controls</h2>
+              </div>
+              <form
+                className="mt-3 flex flex-wrap gap-2"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  onAddAi(aiName.trim(), aiStrategy);
+                  setAiName("");
+                }}
+              >
+                <input
+                  className={`${INPUT_CLASS} min-w-[140px] flex-1`}
+                  value={aiName}
+                  maxLength={20}
+                  onChange={(event) => setAiName(event.target.value)}
+                  placeholder="Optional AI display name"
+                  aria-label="AI player display name"
+                />
+                <select
+                  className={INPUT_CLASS}
+                  value={aiStrategy}
+                  onChange={(event) => setAiStrategy(event.target.value as AiStrategyId)}
+                  aria-label="AI strategy"
+                >
+                  {Object.entries(AI_STRATEGY_LABELS).map(([id, label]) => (
+                    <option key={id} value={id}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+                <Button
+                  type="submit"
+                  variant="secondary"
+                  disabled={busy || totalSeats >= 8}
+                >
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  Add AI
+                </Button>
+              </form>
+
+              {!confirmInitialize ? (
+                <Button
+                  className="mt-3"
+                  disabled={busy || connectedHumans < 1}
+                  onClick={() => setConfirmInitialize(true)}
+                >
+                  <LockKeyhole className="h-4 w-4" aria-hidden="true" />
+                  Initialize room
+                </Button>
+              ) : (
+                <div className="mt-3 rounded-lg border border-amber-500/40 bg-[#22190c] p-3">
+                  <p className="text-sm font-bold">Lock this player roster?</p>
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                    Players and AI seats can no longer be changed after initialization.
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    <Button
+                      disabled={busy || connectedHumans < 1}
+                      onClick={() => {
+                        setConfirmInitialize(false);
+                        onInitialize();
+                      }}
+                    >
+                      <Check className="h-4 w-4" aria-hidden="true" />
+                      Confirm initialization
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      disabled={busy}
+                      onClick={() => setConfirmInitialize(false)}
+                    >
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </Card>
+          )}
+        </div>
       )}
 
       {snapshot.status === "initialized" && (
-        <Card>
-          <div className="flex items-center gap-3">
-            <LockKeyhole className="h-5 w-5 text-emerald-300" aria-hidden="true" />
-            <div>
-              <h2 className="font-semibold">Room initialized</h2>
-              <p className="text-sm text-[var(--text-secondary)]">
-                The roster is locked. Auction status and participant controls appear below.
-              </p>
-            </div>
-          </div>
-        </Card>
+        <div className="flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-[#09261d] px-4 py-3 text-sm">
+          <LockKeyhole className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+          <span>
+            <strong className="text-emerald-200">Room initialized.</strong>{" "}
+            <span className="text-[var(--text-secondary)]">
+              The roster is locked. Auction controls appear below.
+            </span>
+          </span>
+        </div>
       )}
 
       <div className="flex justify-end">
-        <Button variant="ghost" disabled={busy} onClick={onLeave}>
+        <Button
+          variant="ghost"
+          disabled={busy}
+          onClick={onLeave}
+          className="text-rose-300 hover:bg-rose-500/10 hover:text-rose-200"
+        >
           Leave room
         </Button>
       </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Crown, Gavel } from "lucide-react";
 import type { AuctionSnapshot } from "../../types/auction";
 
 interface Bid {
@@ -7,7 +8,7 @@ interface Bid {
   amount: number;
 }
 
-/** Who is bidding, how much, and who has dropped out of the current lot. */
+/** Compact live bidding strip: last sale, active bidder statuses, and recent bids. */
 export function AuctionStage({
   snapshot,
   passedPlayerIds,
@@ -18,7 +19,6 @@ export function AuctionStage({
   currentPlayerId: string;
 }) {
   const lot = snapshot.current_lot;
-  // Bids seen since this screen opened, newest first.
   const [bids, setBids] = useState<Bid[]>([]);
 
   useEffect(() => {
@@ -29,7 +29,12 @@ export function AuctionStage({
       amount: lot.current_high_bid,
     };
     setBids((previous) =>
-      previous.some((b) => b.lotId === bid.lotId && b.amount === bid.amount)
+      previous.some(
+        (b) =>
+          b.lotId === bid.lotId &&
+          b.amount === bid.amount &&
+          b.playerId === bid.playerId,
+      )
         ? previous
         : [bid, ...previous].slice(0, 30),
     );
@@ -45,24 +50,34 @@ export function AuctionStage({
     .sort((a, b) => b.awarded_at.localeCompare(a.awarded_at))[0];
 
   return (
-    <section aria-label="Live bidding" className="space-y-4">
+    <section aria-label="Live bidding" className="space-y-3">
       {lastSale && (
-        <p role="status" className="rounded-lg bg-emerald-500/10 px-4 py-2 text-sm text-emerald-200">
-          Last sale: {lastSale.display_name} went to {nameOf(lastSale.owner)} for{" "}
-          {lastSale.amount.toLocaleString()}.
+        <p
+          role="status"
+          className="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-[#09261d] px-3.5 py-2 text-xs text-emerald-200 sm:text-sm"
+        >
+          <Gavel className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+          <span>
+            Last sale: <strong className="text-white">{lastSale.display_name}</strong> went to{" "}
+            <strong className="text-white">{nameOf(lastSale.owner)}</strong> for{" "}
+            <strong className="tabular-nums text-emerald-300">
+              {lastSale.amount.toLocaleString()}
+            </strong>
+            .
+          </span>
         </p>
       )}
       {lot && (
-        <>
-          <div aria-live="polite" className="text-center">
-            <p className="text-6xl font-black tabular-nums text-amber-300 sm:text-8xl">
-              {(lot.current_high_bid ?? lot.opening_bid).toLocaleString()}
-            </p>
-            <p className="mt-1 text-lg font-semibold">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-semibold text-[var(--text-secondary)]" aria-live="polite">
               {lot.leader_player_id
                 ? `Highest bid on ${lot.display_name}: ${nameOf(lot.leader_player_id)}`
                 : `Opening price for ${lot.display_name}. No bids yet.`}
             </p>
+            <span className="tabular-nums text-sm font-bold text-[#ffd84d]">
+              {(lot.current_high_bid ?? lot.opening_bid).toLocaleString()} cr
+            </span>
           </div>
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
             {snapshot.participants.map((p) => {
@@ -77,18 +92,34 @@ export function AuctionStage({
                       ? "Out of budget"
                       : "Still in";
               const last = lotBids.find((b) => b.playerId === p.player_id);
+              const inactive = status !== "Still in" && !leading;
               return (
                 <li
                   key={p.player_id}
-                  className={`rounded-xl border-2 p-3 text-center ${
+                  className={`rounded-lg border px-2.5 py-2 text-center ${
                     leading
-                      ? "border-amber-300 bg-amber-300/10"
-                      : "border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
-                  } ${status === "Still in" || leading ? "" : "opacity-50"}`}
+                      ? "border-[#f5c518] bg-[#241f0c]"
+                      : "border-[var(--border-subtle)] bg-[#0e1324]"
+                  } ${inactive ? "opacity-45" : ""}`}
                 >
-                  <p className="truncate font-bold">{nameOf(p.player_id)}</p>
-                  <p className="text-sm">{status}</p>
-                  <p className="text-xs tabular-nums text-[var(--text-muted)]">
+                  <p className="flex items-center justify-center gap-1 truncate text-xs font-bold">
+                    {leading && (
+                      <Crown className="h-3 w-3 shrink-0 text-[#f5c518]" aria-hidden="true" />
+                    )}
+                    <span className="truncate">{nameOf(p.player_id)}</span>
+                  </p>
+                  <p
+                    className={`mt-0.5 text-[11px] font-semibold ${
+                      leading
+                        ? "text-[#ffd84d]"
+                        : status === "Still in"
+                          ? "text-emerald-300"
+                          : "text-[var(--text-muted)]"
+                    }`}
+                  >
+                    {status}
+                  </p>
+                  <p className="text-[10px] tabular-nums text-[var(--text-muted)]">
                     {last ? `Bid ${last.amount}, ` : ""}
                     {p.available_credits} left
                   </p>
@@ -97,15 +128,19 @@ export function AuctionStage({
             })}
           </ul>
           {lotBids.length > 0 && (
-            <ol aria-label="Recent bids" className="flex gap-2 overflow-x-auto text-sm">
+            <ol aria-label="Recent bids" className="mt-2.5 flex gap-1.5 overflow-x-auto text-xs">
               {lotBids.map((b) => (
-                <li key={b.amount} className="shrink-0 rounded-full bg-[var(--bg-elevated)] px-3 py-1">
-                  {nameOf(b.playerId)} bid {b.amount}
+                <li
+                  key={`${b.lotId}-${b.amount}-${b.playerId}`}
+                  className="shrink-0 rounded-full border border-[var(--border-subtle)] bg-[#0e1324] px-2.5 py-0.5 text-[var(--text-secondary)]"
+                >
+                  <strong className="text-[var(--text-primary)]">{nameOf(b.playerId)}</strong> bid{" "}
+                  <span className="tabular-nums font-semibold text-[#ffd84d]">{b.amount}</span>
                 </li>
               ))}
             </ol>
           )}
-        </>
+        </div>
       )}
     </section>
   );

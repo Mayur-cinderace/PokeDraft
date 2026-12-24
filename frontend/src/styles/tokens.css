@@ -1,115 +1,121 @@
 :root {
-  /* Font stacks with system fallbacks */
+  /* Font stacks with fast system fallbacks */
   --font-display: "Fredoka", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "Nunito Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Dark gaming surface hierarchy */
-  --bg-canvas: #14143a;
-  --bg-surface: #1f1f52;
-  --bg-elevated: #2a2a68;
-  --border-subtle: #3a3a80;
-  --border-strong: #6060b0;
+  /* Crisp, high-performance obsidian-slate arena palette */
+  --bg-canvas: #0b0e1a;
+  --bg-surface: #12172a;
+  --bg-elevated: #182039;
+  --bg-elevated-hover: #1f2a4a;
+  --border-subtle: #232d4b;
+  --border-strong: #334168;
 
-  /* Text hierarchy (WCAG AA compliant on dark surfaces) */
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  /* Disciplined brand accents */
+  --accent-gold: #f5c518;
+  --accent-gold-hover: #ffd43b;
+  --accent-red: #ef4444;
+
+  /* Text hierarchy (WCAG AA compliant) */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
 
   /* Semantic state tokens */
-  --status-human-bg: #0c2738;
+  --status-human-bg: #0c2235;
   --status-human-border: #0284c7;
   --status-human-text: #7dd3fc;
 
-  --status-ai-bg: #26153c;
+  --status-ai-bg: #221436;
   --status-ai-border: #9333ea;
   --status-ai-text: #d8b4fe;
 
-  --status-success-bg: #0b2920;
+  --status-success-bg: #09261d;
   --status-success-border: #059669;
   --status-success-text: #6ee7b7;
 
-  --status-warning-bg: #2e200a;
+  --status-warning-bg: #291c08;
   --status-warning-border: #d97706;
   --status-warning-text: #fcd34d;
 
-  --status-danger-bg: #31101b;
+  --status-danger-bg: #2b1019;
   --status-danger-border: #e11d48;
   --status-danger-text: #fda4af;
 
   /* Accessible keyboard focus ring */
-  --focus-ring: 0 0 0 2px #14143a, 0 0 0 4px #ffcb05;
+  --focus-ring: 0 0 0 2px #0b0e1a, 0 0 0 4px #f5c518;
 
-  /* Centralized 18 Pokémon Type Tokens (WCAG AA >= 4.5:1 text/bg contrast) */
-  --type-normal-bg: #21242b;
-  --type-normal-border: #9ca3af;
-  --type-normal-text: #e5e7eb;
+  /* Centralized 18 Pokémon Type Tokens (WCAG AA >= 4.5:1) */
+  --type-normal-bg: #1f232c;
+  --type-normal-border: #94a3b8;
+  --type-normal-text: #e2e8f0;
 
-  --type-fire-bg: #2e1610;
+  --type-fire-bg: #2c150f;
   --type-fire-border: #f97316;
   --type-fire-text: #fdba74;
 
-  --type-water-bg: #102138;
+  --type-water-bg: #0f2038;
   --type-water-border: #3b82f6;
   --type-water-text: #93c5fd;
 
-  --type-electric-bg: #2b230b;
+  --type-electric-bg: #2a2209;
   --type-electric-border: #eab308;
   --type-electric-text: #fde047;
 
-  --type-grass-bg: #0f291a;
+  --type-grass-bg: #0d2718;
   --type-grass-border: #22c55e;
   --type-grass-text: #86efac;
 
-  --type-ice-bg: #0e272e;
+  --type-ice-bg: #0c262e;
   --type-ice-border: #06b6d4;
   --type-ice-text: #67e8f9;
 
-  --type-fighting-bg: #2e1316;
+  --type-fighting-bg: #2c1215;
   --type-fighting-border: #ef4444;
   --type-fighting-text: #fca5a5;
 
-  --type-poison-bg: #271333;
+  --type-poison-bg: #251231;
   --type-poison-border: #a855f7;
   --type-poison-text: #d8b4fe;
 
-  --type-ground-bg: #291f12;
+  --type-ground-bg: #271d10;
   --type-ground-border: #d97706;
   --type-ground-text: #fcd34d;
 
-  --type-flying-bg: #181f38;
+  --type-flying-bg: #161d36;
   --type-flying-border: #818cf8;
   --type-flying-text: #c7d2fe;
 
-  --type-psychic-bg: #2e1225;
+  --type-psychic-bg: #2c1123;
   --type-psychic-border: #ec4899;
   --type-psychic-text: #f9a8d4;
 
-  --type-bug-bg: #1d2910;
+  --type-bug-bg: #1b270e;
   --type-bug-border: #84cc16;
   --type-bug-text: #bef264;
 
-  --type-rock-bg: #262116;
+  --type-rock-bg: #241f14;
   --type-rock-border: #ca8a04;
   --type-rock-text: #fde047;
 
-  --type-ghost-bg: #1e1736;
+  --type-ghost-bg: #1c1534;
   --type-ghost-border: #7c3aed;
   --type-ghost-text: #c4b5fd;
 
-  --type-dragon-bg: #18173b;
+  --type-dragon-bg: #161538;
   --type-dragon-border: #6366f1;
   --type-dragon-text: #a5b4fc;
 
-  --type-dark-bg: #1c1917;
+  --type-dark-bg: #1b1817;
   --type-dark-border: #78716c;
   --type-dark-text: #d6d3d1;
 
-  --type-steel-bg: #18222c;
+  --type-steel-bg: #16202a;
   --type-steel-border: #64748b;
   --type-steel-text: #cbd5e1;
 
-  --type-fairy-bg: #2e1429;
+  --type-fairy-bg: #2c1327;
   --type-fairy-border: #f472b6;
   --type-fairy-text: #fbcfe8;
 }

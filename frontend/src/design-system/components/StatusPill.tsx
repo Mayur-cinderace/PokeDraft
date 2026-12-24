@@ -75,12 +75,12 @@ export function StatusPill({ kind, label }: StatusPillProps) {
         borderColor: style.border,
         color: style.text,
       }}
-      className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold tracking-wide"
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap"
     >
       {style.dot && (
         <span
           style={{ backgroundColor: style.dot }}
-          className="h-2 w-2 rounded-full"
+          className="h-1.5 w-1.5 rounded-full"
           aria-hidden="true"
         />
       )}

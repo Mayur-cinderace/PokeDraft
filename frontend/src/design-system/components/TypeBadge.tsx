@@ -15,7 +15,7 @@ export function TypeBadge({ type }: TypeBadgeProps) {
         borderColor: token.borderVar,
         color: token.textVar,
       }}
-      className="inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold tracking-wide uppercase"
+      className="inline-flex items-center rounded border px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase"
     >
       {token.label}
     </span>

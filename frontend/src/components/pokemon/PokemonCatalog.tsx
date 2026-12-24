@@ -1,4 +1,4 @@
-import { Search, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, RotateCcw, Search, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { fetchCurrentDataset, fetchPokemonList } from "../../api/pokemonClient";
 import { Button } from "../../design-system/components/Button";
@@ -6,9 +6,87 @@ import { Card } from "../../design-system/components/Card";
 import { StateBanner } from "../../design-system/components/StateBanner";
 import { StatusPill } from "../../design-system/components/StatusPill";
 import { TypeBadge } from "../../design-system/components/TypeBadge";
-import { POKEMON_TYPE_KEYS } from "../../design-system/types";
+import { POKEMON_TYPE_KEYS, POKEMON_TYPES } from "../../design-system/types";
 import type { DatasetVersionSummary, PokemonSummary } from "../../types/pokemon";
 import { PokemonDetailModal } from "./PokemonDetailModal";
+
+const PAGE_SIZE = 24;
+
+function PokemonCardItem({
+  pokemon,
+  onSelect,
+}: {
+  pokemon: PokemonSummary;
+  onSelect: (id: string) => void;
+}) {
+  const [imgError, setImgError] = useState(false);
+  const primaryType = pokemon.types[0];
+  const accentBorder = primaryType ? POKEMON_TYPES[primaryType]?.borderVar : "var(--border-subtle)";
+
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(pokemon.id)}
+      className="card-interactive group flex cursor-pointer flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-left hover:border-[#f5c518]/60"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="tabular-nums text-[11px] font-semibold text-[var(--text-muted)]">
+          #{String(pokemon.national_dex_number).padStart(3, "0")}
+        </span>
+        {pokemon.category === "mega" && (
+          <span className="rounded border border-purple-400/40 bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-purple-200 uppercase">
+            Mega
+          </span>
+        )}
+      </div>
+
+      <div
+        className="my-2.5 flex h-28 items-center justify-center rounded-lg border border-white/5 bg-[#0e1324] p-2"
+        style={{ borderBottomColor: accentBorder, borderBottomWidth: "2px" }}
+      >
+        {pokemon.official_artwork_url && !imgError ? (
+          <img
+            src={pokemon.official_artwork_url}
+            alt={pokemon.display_name}
+            loading="lazy"
+            decoding="async"
+            onError={() => setImgError(true)}
+            className="h-full w-full object-contain"
+          />
+        ) : (
+          <Sparkles className="h-7 w-7 text-[var(--text-muted)]" aria-label="No artwork" />
+        )}
+      </div>
+
+      <h3 className="truncate text-sm font-bold text-[var(--text-primary)] group-hover:text-[#ffd84d]">
+        {pokemon.display_name}
+      </h3>
+
+      <div className="mt-1.5 flex flex-wrap gap-1">
+        {pokemon.types.map((t) => (
+          <TypeBadge key={t} type={t} />
+        ))}
+      </div>
+
+      <div className="mt-auto pt-2.5">
+        {pokemon.eligibility ? (
+          <StatusPill
+            kind={
+              pokemon.eligibility.confidence === "confirmed"
+                ? "connected"
+                : pokemon.eligibility.confidence === "inferred"
+                  ? "reconnecting"
+                  : "unavailable"
+            }
+            label={pokemon.eligibility.confidence}
+          />
+        ) : (
+          <StatusPill kind="unavailable" label="not eligible" />
+        )}
+      </div>
+    </button>
+  );
+}
 
 export function PokemonCatalog() {
   const [dataset, setDataset] = useState<DatasetVersionSummary | null>(null);
@@ -16,12 +94,20 @@ export function PokemonCatalog() {
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("");
   const [eligibleOnly, setEligibleOnly] = useState(true);
   const [confidence, setConfidence] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 220);
+    return () => window.clearTimeout(timer);
+  }, [search]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -40,12 +126,12 @@ export function PokemonCatalog() {
 
     fetchPokemonList(
       {
-        search,
+        search: debouncedSearch,
         type: typeFilter || undefined,
         eligibleOnly,
         confidence: confidence || undefined,
         page,
-        pageSize: 24,
+        pageSize: PAGE_SIZE,
       },
       controller.signal,
     )
@@ -62,26 +148,53 @@ export function PokemonCatalog() {
       });
 
     return () => controller.abort();
-  }, [search, typeFilter, eligibleOnly, confidence, page]);
+  }, [debouncedSearch, typeFilter, eligibleOnly, confidence, page]);
 
-  const totalPages = Math.max(1, Math.ceil(total / 24));
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const hasFilters = Boolean(search.trim() || typeFilter || confidence || !eligibleOnly);
+
+  const resetFilters = () => {
+    setSearch("");
+    setDebouncedSearch("");
+    setTypeFilter("");
+    setConfidence("");
+    setEligibleOnly(true);
+    setPage(1);
+  };
+
+  const changePage = (nextPage: number) => {
+    setPage(nextPage);
+    if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <Card>
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold">Pokémon Data Explorer</h2>
+            <h2 className="text-lg font-bold">Pokémon Catalog</h2>
             <p className="text-xs text-[var(--text-secondary)]">
               {dataset
-                ? `Dataset v${dataset.version} • ${dataset.pokemon_forms_count} forms • ${dataset.eligible_forms_count} M-D eligible • ${dataset.mega_evolutions_count} Megas`
+                ? `Dataset v${dataset.version} · ${dataset.pokemon_forms_count} forms · ${dataset.eligible_forms_count} M-D eligible · ${dataset.mega_evolutions_count} Megas`
                 : "Browse reference forms, Mega Evolutions, and Regulation M-D eligibility."}
             </p>
           </div>
-          <div className="tabular-nums text-xs text-[var(--text-muted)]">{total} results</div>
+          <div className="flex items-center gap-2">
+            {hasFilters && (
+              <Button variant="ghost" onClick={resetFilters} className="px-2.5 py-1 text-xs">
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                Reset
+              </Button>
+            )}
+            <span className="tabular-nums rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs font-semibold text-[var(--text-secondary)]">
+              {total} results
+            </span>
+          </div>
         </div>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
           <label className="relative flex items-center">
             <Search className="pointer-events-none absolute left-3 h-4 w-4 text-[var(--text-muted)]" />
             <input
@@ -93,7 +206,7 @@ export function PokemonCatalog() {
               }}
               placeholder="Search Pokémon or Mega..."
               aria-label="Search Pokémon"
-              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] py-2 pr-3 pl-9 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] py-1.5 pr-3 pl-9 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
           </label>
 
@@ -104,7 +217,7 @@ export function PokemonCatalog() {
               setTypeFilter(e.target.value);
             }}
             aria-label="Filter by type"
-            className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)]"
+            className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-sm text-[var(--text-primary)]"
           >
             <option value="">All Types</option>
             {POKEMON_TYPE_KEYS.map((t) => (
@@ -121,7 +234,7 @@ export function PokemonCatalog() {
               setConfidence(e.target.value);
             }}
             aria-label="Filter by eligibility confidence"
-            className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)]"
+            className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-sm text-[var(--text-primary)]"
           >
             <option value="">All Confidences</option>
             <option value="confirmed">Confirmed</option>
@@ -129,7 +242,7 @@ export function PokemonCatalog() {
             <option value="unverified">Unverified</option>
           </select>
 
-          <label className="flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm">
+          <label className="flex min-h-[2.5rem] cursor-pointer items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm">
             <input
               type="checkbox"
               checked={eligibleOnly}
@@ -137,8 +250,9 @@ export function PokemonCatalog() {
                 setPage(1);
                 setEligibleOnly(e.target.checked);
               }}
+              className="h-4 w-4 accent-[#f5c518]"
             />
-            <span>M-D Eligible Only</span>
+            <span className="font-medium">M-D Eligible Only</span>
           </label>
         </div>
       </Card>
@@ -150,90 +264,43 @@ export function PokemonCatalog() {
           state="empty"
           title="No Pokémon match your filters"
           description="Try clearing your search or type filter."
+          action={
+            hasFilters ? (
+              <Button variant="secondary" onClick={resetFilters}>
+                Reset filters
+              </Button>
+            ) : undefined
+          }
         />
       )}
 
       {!loading && !error && items.length > 0 && (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {items.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => setSelectedId(p.id)}
-                className="flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-left transition-colors hover:border-sky-400/60"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="tabular-nums text-xs text-[var(--text-muted)]">
-                    #{p.national_dex_number}
-                  </span>
-                  {p.category === "mega" && (
-                    <span className="rounded bg-purple-500/20 px-1.5 py-0.5 text-[10px] font-bold uppercase text-purple-300">
-                      Mega
-                    </span>
-                  )}
-                </div>
-
-                <div className="my-3 flex h-28 items-center justify-center rounded-lg bg-[var(--bg-elevated)] p-2">
-                  {p.official_artwork_url ? (
-                    <img
-                      src={p.official_artwork_url}
-                      alt={p.display_name}
-                      loading="lazy"
-                      className="h-full w-full object-contain"
-                    />
-                  ) : (
-                    <Sparkles className="h-8 w-8 text-[var(--text-muted)]" aria-label="No artwork" />
-                  )}
-                </div>
-
-                <h3 className="text-sm font-semibold text-[var(--text-primary)]">
-                  {p.display_name}
-                </h3>
-
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {p.types.map((t) => (
-                    <TypeBadge key={t} type={t} />
-                  ))}
-                </div>
-
-                <div className="mt-3 pt-2">
-                  {p.eligibility ? (
-                    <StatusPill
-                      kind={
-                        p.eligibility.confidence === "confirmed"
-                          ? "connected"
-                          : p.eligibility.confidence === "inferred"
-                            ? "reconnecting"
-                            : "unavailable"
-                      }
-                      label={p.eligibility.confidence}
-                    />
-                  ) : (
-                    <StatusPill kind="unavailable" label="not eligible" />
-                  )}
-                </div>
-              </button>
+              <PokemonCardItem key={p.id} pokemon={p} onSelect={setSelectedId} />
             ))}
           </div>
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between pt-1">
             <Button
               variant="secondary"
               disabled={page <= 1}
-              onClick={() => setPage((prev) => Math.max(1, prev - 1))}
+              onClick={() => changePage(Math.max(1, page - 1))}
             >
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               Previous
             </Button>
-            <span className="tabular-nums text-xs text-[var(--text-secondary)]">
+            <span className="tabular-nums text-xs font-semibold text-[var(--text-secondary)]">
               Page {page} of {totalPages}
             </span>
             <Button
               variant="secondary"
               disabled={page >= totalPages}
-              onClick={() => setPage((prev) => Math.min(totalPages, prev + 1))}
+              onClick={() => changePage(Math.min(totalPages, page + 1))}
             >
               Next
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
         </>
