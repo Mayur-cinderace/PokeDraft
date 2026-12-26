@@ -12,7 +12,7 @@ function ArtworkThumb({ url, alt }: { url: string | null; alt: string }) {
   const [failed, setFailed] = useState(false);
   if (!url || failed) {
     return (
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[#0e1324]">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-inset)]">
         <Sparkles className="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden="true" />
       </span>
     );
@@ -24,7 +24,7 @@ function ArtworkThumb({ url, alt }: { url: string | null; alt: string }) {
       loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}
-      className="h-8 w-8 shrink-0 rounded-md border border-[var(--border-subtle)] bg-[#0e1324] object-contain p-0.5"
+      className="h-8 w-8 shrink-0 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-inset)] object-contain p-0.5"
     />
   );
 }
@@ -175,7 +175,7 @@ export function ValuationExplorer() {
         <>
           <div className="overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[var(--border-subtle)] bg-[#0e1324] text-[11px] font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+              <thead className="border-b border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[11px] font-semibold tracking-wider text-[var(--text-muted)] uppercase">
                 <tr>
                   <th className="py-2.5 pr-3 pl-4">Pokémon</th>
                   <th className="py-2.5 pr-3">Types</th>
@@ -220,9 +220,9 @@ export function ValuationExplorer() {
                       <td className="py-2.5 pr-3">
                         {pct !== null ? (
                           <div className="flex items-center gap-2">
-                            <div className="hidden h-1.5 w-14 overflow-hidden rounded-full bg-[#1a223d] sm:block">
+                            <div className="hidden h-1.5 w-14 overflow-hidden rounded-full bg-[var(--bg-elevated)] sm:block">
                               <div
-                                className="h-full rounded-full bg-[#f5c518]"
+                                className="h-full rounded-full bg-[var(--accent-gold)]"
                                 style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
                               />
                             </div>
@@ -235,7 +235,7 @@ export function ValuationExplorer() {
                         )}
                       </td>
                       <td className="tabular-nums py-2.5 pr-3">
-                        <span className="rounded border border-[var(--border-subtle)] bg-[#0e1324] px-2 py-0.5 font-semibold text-[var(--text-secondary)]">
+                        <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 py-0.5 font-semibold text-[var(--text-secondary)]">
                           {item.data_coverage.available_count}/{item.data_coverage.total_count}
                         </span>
                       </td>

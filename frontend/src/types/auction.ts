@@ -196,3 +196,26 @@ export function isAuctionSocketEvent(value: unknown): value is AuctionSocketEven
     isAuctionSnapshot(candidate.payload.snapshot)
   );
 }
+
+/**
+ * Fill nullable fields that a payload may omit, so the UI never reads `undefined`
+ * where it expects `null` (error responses once dropped them and blanked the page).
+ */
+export function normalizeAuctionSnapshot(snapshot: AuctionSnapshot): AuctionSnapshot {
+  const lot = snapshot.current_lot;
+  return {
+    ...snapshot,
+    started_at: snapshot.started_at ?? null,
+    completed_at: snapshot.completed_at ?? null,
+    completion_reason: snapshot.completion_reason ?? null,
+    current_lot: lot
+      ? {
+          ...lot,
+          current_high_bid: lot.current_high_bid ?? null,
+          leader_player_id: lot.leader_player_id ?? null,
+          deadline_at: lot.deadline_at ?? null,
+          paused_remaining_ms: lot.paused_remaining_ms ?? null,
+        }
+      : null,
+  };
+}

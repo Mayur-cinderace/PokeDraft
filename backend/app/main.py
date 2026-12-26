@@ -8,8 +8,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.ai.coordinator import run_ai_coordinator
 from app.api.auction import auction_service_error_handler
 from app.api.auction import router as auction_router
+from app.api.battle import router as battle_router
 from app.api.health import router as health_router
 from app.api.pokemon import router as pokemon_router
+from app.api.random_battle import router as random_battle_router
 from app.api.room import room_service_error_handler
 from app.api.room import router as room_router
 from app.api.room_ws import router as room_websocket_router
@@ -107,7 +109,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
     allow_credentials=False,
-    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -116,6 +118,8 @@ app.include_router(pokemon_router, prefix="/api")
 app.include_router(valuation_router, prefix="/api")
 app.include_router(room_router, prefix="/api")
 app.include_router(auction_router, prefix="/api")
+app.include_router(battle_router, prefix="/api")
+app.include_router(random_battle_router, prefix="/api")
 app.include_router(room_websocket_router, prefix="/api")
 app.add_exception_handler(RoomServiceError, room_service_error_handler)
 app.add_exception_handler(AuctionServiceError, auction_service_error_handler)

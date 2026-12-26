@@ -96,7 +96,7 @@ export function PokemonDetailModal({
           onClose();
         }
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#060811]/85 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--bg-canvas)]/85 p-4"
     >
       <div
         style={{ borderTopColor: accentColor }}
@@ -125,7 +125,7 @@ export function PokemonDetailModal({
           {detail && !loading && !error && (
             <>
               <div className="grid gap-5 sm:grid-cols-[190px_1fr]">
-                <div className="flex h-44 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[#0e1324] p-3">
+                <div className="flex h-44 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3">
                   {detail.official_artwork_url && !imgError ? (
                     <img
                       src={detail.official_artwork_url}
@@ -146,26 +146,13 @@ export function PokemonDetailModal({
                     {detail.types.map((t) => (
                       <TypeBadge key={t} type={t} />
                     ))}
-                    {detail.eligibility ? (
-                      <StatusPill
-                        kind={
-                          detail.eligibility.confidence === "confirmed"
-                            ? "connected"
-                            : detail.eligibility.confidence === "inferred"
-                              ? "reconnecting"
-                              : "unavailable"
-                        }
-                        label={`${detail.eligibility.ruleset}: ${detail.eligibility.confidence}`}
-                      />
-                    ) : (
-                      <StatusPill kind="unavailable" label="Not M-D Eligible" />
-                    )}
+                    {!detail.eligibility && <StatusPill kind="unavailable" label="Not M-D Eligible" />}
                   </div>
 
-                  <div className="space-y-2 rounded-lg border border-[var(--border-subtle)] bg-[#0e1324] p-3">
+                  <div className="space-y-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-semibold text-[var(--text-secondary)]">Base Stats</span>
-                      <span className="tabular-nums font-bold text-[#ffd84d]">
+                      <span className="tabular-nums font-bold text-[var(--accent-gold-hover)]">
                         BST {baseStatTotal}
                       </span>
                     </div>
@@ -176,7 +163,7 @@ export function PokemonDetailModal({
                           <div key={label} className="grid grid-cols-[34px_34px_1fr] items-center gap-2 text-xs">
                             <span className="font-semibold text-[var(--text-muted)]">{label}</span>
                             <span className="tabular-nums text-right font-bold">{val}</span>
-                            <div className="h-2 overflow-hidden rounded-full bg-[#1a223d]">
+                            <div className="h-2 overflow-hidden rounded-full bg-[var(--bg-elevated)]">
                               <div
                                 className="h-full rounded-full"
                                 style={{
@@ -229,7 +216,7 @@ export function PokemonDetailModal({
                     {detail.abilities.map((ab) => (
                       <div
                         key={`${ab.slot}-${ab.id}`}
-                        className="rounded-lg border border-[var(--border-subtle)] bg-[#0e1324] p-2.5 text-xs"
+                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-2.5 text-xs"
                       >
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-[var(--text-primary)]">
@@ -259,7 +246,7 @@ export function PokemonDetailModal({
                 ) : (
                   <div className="mt-2 overflow-x-auto rounded-lg border border-[var(--border-subtle)]">
                     <table className="w-full text-left text-xs">
-                      <thead className="border-b border-[var(--border-subtle)] bg-[#0e1324] text-[var(--text-muted)]">
+                      <thead className="border-b border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-muted)]">
                         <tr>
                           <th className="px-3 py-2">Ruleset</th>
                           <th className="px-3 py-2">Source</th>
@@ -295,7 +282,7 @@ export function PokemonDetailModal({
                     No Champions learnset recorded.
                   </p>
                 ) : (
-                  <div className="mt-2 flex max-h-36 flex-wrap gap-1.5 overflow-y-auto rounded-lg border border-[var(--border-subtle)] bg-[#0e1324] p-2.5">
+                  <div className="mt-2 flex max-h-36 flex-wrap gap-1.5 overflow-y-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-2.5">
                     {detail.champions_moves.map((mv) => (
                       <span
                         key={mv.id}

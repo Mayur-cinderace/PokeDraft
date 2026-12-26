@@ -15,8 +15,10 @@ from app.domain.auction import (
     AuctionDomainError,
     AuctionPoolEntry,
     AuctionState,
+    LotProfile,
     LotState,
     ValuationStatus,
+    arrange_initial_pool,
     bid_preset_amounts,
     calculate_available_credits,
     is_deadline_expired,
@@ -42,6 +44,7 @@ from app.domain.auction import (
     validate_pokemon_unowned,
     validate_roster_add,
 )
+from app.schemas.auction import AuctionErrorOut, AuctionSnapshotOut
 
 
 def assert_domain_error(code: str, action) -> None:
@@ -413,3 +416,49 @@ def test_initial_pool_shuffle_is_seedable_and_preserves_input() -> None:
         "MIXED_VALUATION_SNAPSHOT",
         lambda: shuffle_initial_pool(mixed_snapshot, Random(42)),
     )
+
+
+def test_arranged_pool_spreads_strength_species_and_types() -> None:
+    types = ("fire", "water", "grass", "steel", "ghost", "fairy")
+    entries = [
+        AuctionPoolEntry(1, 1, "champions-md", "v1", f"mon-{i}", ValuationStatus.VALUED,
+                         10 + 5 * (i % 29), 10)
+        for i in range(200)
+    ]
+    profiles = {
+        f"mon-{i}": LotProfile(species_id=f"species-{i // 2}", primary_type=types[i % 6])
+        for i in range(200)
+    }
+
+    ordered = arrange_initial_pool(entries, profiles, Random(7))
+
+    assert sorted(e.pokemon_id for e in ordered) == sorted(e.pokemon_id for e in entries)
+    stars = {
+        e.pokemon_id for e in sorted(entries, key=lambda e: -e.source_base_bid)[:30]
+    }
+    for start in range(0, 100, 20):
+        assert any(e.pokemon_id in stars for e in ordered[start : start + 20])
+    first = [profiles[e.pokemon_id] for e in ordered[:100]]
+    assert all(a.species_id != b.species_id for a, b in zip(first, first[1:], strict=False))
+    assert all(a.primary_type != b.primary_type for a, b in zip(first, first[1:], strict=False))
+    assert ordered != arrange_initial_pool(entries, profiles, Random(8))
+
+
+def test_error_body_keeps_null_fields_inside_the_snapshot() -> None:
+    now = datetime.now(UTC)
+    snapshot = AuctionSnapshotOut(
+        auction_id=uuid4(), room_id=uuid4(), room_code="ABC234", status="ready",
+        auction_revision=1, last_action_sequence=1,
+        valuation={"dataset_version_id": 1, "valuation_version_id": 1,
+                   "ruleset": "champions-md", "formula_version": "v1"},
+        server_time=now, created_at=now, started_at=None, completed_at=None,
+        completion_reason=None, participants=[], current_lot=None,
+        pool_summary={"total_count": 0, "available_count": 0, "sold_count": 0,
+                      "exhausted_count": 0, "retry_round": 0},
+    )
+
+    body = AuctionErrorOut(code="PLAYER_PASSED", message="x", snapshot=snapshot).to_body()
+
+    assert "minimum_next_bid" not in body
+    assert body["snapshot"]["current_lot"] is None
+    assert body["snapshot"]["started_at"] is None

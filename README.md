@@ -50,6 +50,31 @@ uv run uvicorn app.main:app --reload
 Load the Pokémon dataset and compute its valuation snapshot after migrations and before
 starting a draft. Without these commands, no Pokémon pool is available to an auction.
 
+### Battle Engine (doubles, Reg M-D)
+
+Run this in its own terminal. The first install needs internet access and compiles Pokémon Showdown
+(pinned to one commit, MIT licence).
+
+```powershell
+cd battle-engine
+npm install
+npm start
+```
+
+It listens on `127.0.0.1:8100` (`BATTLE_ENGINE_PORT` to change it, with `BATTLE_ENGINE_URL` set to
+match for the backend). The auction works without it. Run `uv run alembic upgrade head` once to add
+the battle tables and saved team sets. Tests: `npm test` and `npm run check-roster`.
+To play an AI drafter, save your team, then press **Play** next to them. Battles are saved after every
+turn: after a refresh or restart, rejoin the room and the battle reopens. Run
+`uv run alembic upgrade head` after updating (migration `0011_live_battles`), and restart the engine.
+When the auction ends, leave full screen to set up your team in the Doubles battles panel.
+
+### Random Battle
+
+Open **Random Battle** in the navigation; no room or auction is needed. After updating, run
+`uv run alembic upgrade head` (migration `0012_random_battles`) and restart the battle engine.
+Team art needs the ingested Pokémon data. Saved battles belong to the browser that started them.
+
 ### 4. Frontend Setup
 
 ```powershell

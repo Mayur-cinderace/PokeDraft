@@ -19,6 +19,7 @@ interface RoomRosterProps {
   onUpdateDisplayName: (name: string) => void;
   onAddAi: (name: string, strategy: AiStrategyId) => void;
   onRemoveAi: (playerId: string) => void;
+  onResize?: (size: number) => void;
   onInitialize: () => void;
   onLeave: () => void;
 }
@@ -43,8 +44,8 @@ function PlayerCard({
     <li
       className={`flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3 ${
         isCurrentPlayer
-          ? "border-[#f5c518]/45 bg-[#1b2135]"
-          : "border-[var(--border-subtle)] bg-[#0e1324]"
+          ? "border-[var(--accent-gold)]/45 bg-[var(--bg-elevated)]"
+          : "border-[var(--border-subtle)] bg-[var(--bg-inset)]"
       }`}
     >
       <div className="flex min-w-0 items-center gap-3">
@@ -122,6 +123,7 @@ export function RoomRoster({
   onUpdateDisplayName,
   onAddAi,
   onRemoveAi,
+  onResize,
   onInitialize,
   onLeave,
 }: RoomRosterProps) {
@@ -145,6 +147,15 @@ export function RoomRoster({
   ).length;
   const totalSeats = snapshot.human_count + snapshot.ai_count;
 
+  const [copiedLink, setCopiedLink] = useState(false);
+  const copyInviteLink = () => {
+    const link = `${window.location.origin}${window.location.pathname}?room=${snapshot.code}`;
+    void navigator.clipboard?.writeText(link).then(() => {
+      setCopiedLink(true);
+      window.setTimeout(() => setCopiedLink(false), 1800);
+    });
+  };
+
   const copyRoomCode = () => {
     if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
       void navigator.clipboard.writeText(snapshot.code).then(() => {
@@ -166,7 +177,7 @@ export function RoomRoster({
               <div className="mt-0.5 flex items-center gap-2.5">
                 <p
                   aria-label="Room code"
-                  className="font-mono text-2xl font-bold tracking-[0.2em] text-[#ffd84d] sm:text-3xl"
+                  className="font-mono text-2xl font-bold tracking-[0.2em] text-[var(--accent-gold-hover)] sm:text-3xl"
                 >
                   {snapshot.code}
                 </p>
@@ -188,6 +199,11 @@ export function RoomRoster({
                     </>
                   )}
                 </Button>
+                {isLobby && (
+                  <Button variant="secondary" onClick={copyInviteLink} className="px-2.5 py-1 text-xs">
+                    {copiedLink ? "Link copied" : "Copy invite link"}
+                  </Button>
+                )}
               </div>
             </div>
 
@@ -342,6 +358,24 @@ export function RoomRoster({
                   Add AI
                 </Button>
               </form>
+
+              {onResize && (
+                <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                  <span className="text-[var(--text-secondary)]">Table size:</span>
+                  {[2, 4, 6, 8].map((size) => (
+                    <Button
+                      key={size}
+                      variant={size === totalSeats ? "primary" : "secondary"}
+                      disabled={busy || size === totalSeats || size < snapshot.human_count}
+                      className="px-3 py-1 text-xs"
+                      aria-label={`Set table to ${size} players`}
+                      onClick={() => onResize(size)}
+                    >
+                      {size}
+                    </Button>
+                  ))}
+                </div>
+              )}
 
               {!confirmInitialize ? (
                 <Button

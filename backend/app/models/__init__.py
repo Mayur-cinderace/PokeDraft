@@ -10,6 +10,7 @@ from app.models.auction import (
     AuctionRoster,
     AuctionSession,
 )
+from app.models.battle import BattleMatch, BattleTeam
 from app.models.pokemon_data import (
     Ability,
     ChampionshipResult,
@@ -47,6 +48,8 @@ __all__ = [
     "AuctionRoster",
     "AuctionSession",
     "ApiRateLimit",
+    "BattleMatch",
+    "BattleTeam",
     "ChampionshipResult",
     "CompetitiveStat",
     "DatasetVersion",

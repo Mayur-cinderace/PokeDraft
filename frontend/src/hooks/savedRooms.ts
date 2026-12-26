@@ -28,3 +28,24 @@ export function rememberRoom(session: RoomSession) {
   forgetRoom(session.reconnectCredential);
   write([{ ...session, savedAt: Date.now() }, ...listRooms()]);
 }
+
+// The room open in this tab, so a refresh goes straight back to it.
+const ACTIVE = "pokedraft.active";
+
+export function setActiveRoom(credential: string | null) {
+  try {
+    if (credential) sessionStorage.setItem(ACTIVE, credential);
+    else sessionStorage.removeItem(ACTIVE);
+  } catch {
+    // Storage blocked: rejoin from "My rooms" instead.
+  }
+}
+
+export function activeRoom(): SavedRoom | undefined {
+  try {
+    const credential = sessionStorage.getItem(ACTIVE);
+    return listRooms().find((room) => room.reconnectCredential === credential);
+  } catch {
+    return undefined;
+  }
+}

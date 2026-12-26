@@ -422,7 +422,7 @@ class RoomService:
     ) -> None:
         values = (
             (
-                settings.room_reconnect_grace_seconds
+                settings.room_seat_hold_seconds
                 if reconnect_grace_seconds is None
                 else reconnect_grace_seconds
             ),

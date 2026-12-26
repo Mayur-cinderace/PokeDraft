@@ -1,6 +1,8 @@
-import { Volume2, VolumeX } from "lucide-react";
 import { useState } from "react";
 import { PokemonCatalog } from "./components/pokemon/PokemonCatalog";
+import { ErrorBoundary } from "./design-system/components/ErrorBoundary";
+import { MusicControl } from "./design-system/components/MusicControl";
+import { RandomBattle } from "./components/random/RandomBattle";
 import { RoomLobby } from "./components/room/RoomLobby";
 import { ValuationExplorer } from "./components/valuation/ValuationExplorer";
 import { Button } from "./design-system/components/Button";
@@ -12,20 +14,33 @@ import { POKEMON_TYPE_KEYS } from "./design-system/types";
 import { useBackgroundMusic } from "./hooks/useBackgroundMusic";
 import { useBackendHealth } from "./hooks/useBackendHealth";
 
-type TabId = "catalog" | "valuations" | "rooms" | "design-system";
+type TabId = "catalog" | "valuations" | "rooms" | "random" | "design-system";
 
 const NAV_TABS: { id: TabId; label: string }[] = [
   { id: "catalog", label: "Pokémon Catalog" },
   { id: "valuations", label: "Valuations" },
   { id: "rooms", label: "Room Lobby" },
+  { id: "random", label: "Random Battle" },
   { id: "design-system", label: "Design System" },
 ];
 
 export default function App() {
   const { status } = useBackendHealth();
-  const [muted, setMuted] = useState(false);
-  useBackgroundMusic(muted);
-  const [activeTab, setActiveTab] = useState<TabId>("catalog");
+  useBackgroundMusic();
+  // An invite link (?room=CODE) goes straight to the lobby.
+  const [activeTab, setTab] = useState<TabId>(() =>
+    // #random keeps a refresh on the random battle, so it can resume.
+    window.location.hash === "#random"
+      ? "random"
+      : new URLSearchParams(window.location.search).has("room")
+        ? "rooms"
+        : "catalog",
+  );
+  const setActiveTab = (id: TabId) => {
+    setTab(id);
+    const { pathname, search } = window.location;
+    window.history.replaceState(null, "", `${pathname}${search}${id === "random" ? "#random" : ""}`);
+  };
 
   const healthLabel =
     status === "loading"
@@ -36,7 +51,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[#0f1325]">
+      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           <div className="flex items-center gap-2.5">
             <div
@@ -53,7 +68,7 @@ export default function App() {
 
           <nav
             aria-label="Primary navigation"
-            className="order-3 flex w-full items-center gap-1 overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1 sm:order-2 sm:w-auto"
+            className="order-3 flex w-full items-center gap-1 overflow-x-auto rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-1 sm:order-2 sm:w-auto"
           >
             {NAV_TABS.map(({ id, label }) => {
               const isActive = activeTab === id;
@@ -63,9 +78,9 @@ export default function App() {
                   type="button"
                   onClick={() => setActiveTab(id)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`shrink-0 cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+                  className={`shrink-0 cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
                     isActive
-                      ? "bg-[#f5c518] text-[#0b0e1a]"
+                      ? "bg-[var(--accent-gold)] text-[var(--ink)]"
                       : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
                   }`}
                 >
@@ -77,14 +92,7 @@ export default function App() {
 
           <div className="order-2 flex items-center gap-2 sm:order-3">
             <StatusPill kind={status} label={healthLabel} />
-            <button
-              type="button"
-              aria-label={muted ? "Unmute music" : "Mute music"}
-              onClick={() => setMuted((prev) => !prev)}
-              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-            >
-              {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-            </button>
+            <MusicControl />
           </div>
         </div>
       </header>
@@ -100,8 +108,11 @@ export default function App() {
 
         {activeTab === "catalog" && <PokemonCatalog />}
         {activeTab === "valuations" && <ValuationExplorer />}
+        {activeTab === "random" && <RandomBattle />}
         <div hidden={activeTab !== "rooms"}>
-          <RoomLobby />
+          <ErrorBoundary>
+            <RoomLobby />
+          </ErrorBoundary>
         </div>
         {activeTab === "design-system" && (
           <div className="space-y-5">

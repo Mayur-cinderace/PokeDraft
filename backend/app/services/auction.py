@@ -15,6 +15,8 @@ from app.domain.auction import (
     AuctionDomainError,
     AuctionPoolEntry,
     AuctionState,
+    LotProfile,
+    arrange_initial_pool,
     calculate_available_credits,
     is_deadline_expired,
     is_player_passed,
@@ -23,7 +25,6 @@ from app.domain.auction import (
     minimum_next_bid,
     next_lot_attempt,
     record_pass,
-    shuffle_initial_pool,
     validate_auction_transition,
     validate_award,
     validate_bid,
@@ -43,7 +44,12 @@ from app.models.auction import (
     AuctionRoster,
     AuctionSession,
 )
-from app.models.pokemon_data import DatasetVersion, PokemonEligibility, PokemonForm
+from app.models.pokemon_data import (
+    DatasetVersion,
+    PokemonEligibility,
+    PokemonForm,
+    PokemonType,
+)
 from app.models.room import Room, RoomPlayer, RoomPresenceSession
 from app.models.valuation import PokemonValuation, ValuationVersion
 from app.schemas.auction import (
@@ -279,7 +285,10 @@ class AuctionService:
                     eligibility,
                     valuation_rows,
                 )
-                ordered_entries = shuffle_initial_pool(entries)
+                ordered_entries = arrange_initial_pool(
+                    entries,
+                    await self._lot_profiles(valuation_version.dataset_version_id),
+                )
                 now = await self._database_now()
                 mutation_started = True
                 auction = AuctionSession(
@@ -1800,6 +1809,34 @@ class AuctionService:
                 return in_round
         return None
 
+    async def _lot_profiles(self, dataset_version_id: int) -> dict[str, LotProfile]:
+        rows = (
+            await self.db.execute(
+                select(
+                    PokemonForm.id,
+                    PokemonForm.species_id,
+                    PokemonType.type_id,
+                    PokemonForm.hp
+                    + PokemonForm.attack
+                    + PokemonForm.defense
+                    + PokemonForm.sp_attack
+                    + PokemonForm.sp_defense
+                    + PokemonForm.speed,
+                )
+                .join(
+                    PokemonType,
+                    (PokemonType.dataset_version_id == PokemonForm.dataset_version_id)
+                    & (PokemonType.pokemon_id == PokemonForm.id)
+                    & (PokemonType.slot == 1),
+                )
+                .where(PokemonForm.dataset_version_id == dataset_version_id)
+            )
+        ).all()
+        return {
+            pokemon_id: LotProfile(species_id, type_id, stat_total)
+            for pokemon_id, species_id, type_id, stat_total in rows
+        }
+
     async def _active_valuation(self) -> tuple[ValuationVersion, DatasetVersion]:
         rows = (
             await self.db.execute(
@@ -2085,7 +2122,7 @@ class AuctionService:
             minimum_next_bid=exc.minimum_next_bid,
             snapshot=snapshot,
         )
-        body = error.model_dump(mode="json", exclude_none=True)
+        body = error.to_body()
         await self._complete_request(
             request,
             auction.id if auction is not None else None,

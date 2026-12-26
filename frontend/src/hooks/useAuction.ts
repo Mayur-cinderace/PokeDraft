@@ -12,8 +12,15 @@ import type {
   AuctionSnapshot,
   AuctionSocketChange,
 } from "../types/auction";
-import { isAuctionSnapshot, isAuctionSocketEvent } from "../types/auction";
+import {
+  isAuctionSnapshot,
+  isAuctionSocketEvent,
+  normalizeAuctionSnapshot,
+} from "../types/auction";
 import type { RoomSession, RoomSnapshot } from "../types/room";
+
+// The server records a "pass completely" at this sequence so later bids never reopen it.
+const FULL_PASS_SEQUENCE = 1_000_000;
 
 interface UseAuctionOptions {
   session: RoomSession | null;
@@ -32,6 +39,7 @@ export interface UseAuctionResult {
   error: string | null;
   uncertain: boolean;
   passedPlayerIds: ReadonlySet<string>;
+  fullPassedPlayerIds?: ReadonlySet<string>;
   clearError: () => void;
   refreshSnapshot: () => Promise<void>;
   createAuction: () => Promise<void>;
@@ -66,6 +74,11 @@ export function useAuction({
   const [error, setError] = useState<string | null>(null);
   const [uncertain, setUncertain] = useState(false);
   const [passedPlayerIds, setPassedPlayerIds] = useState<Set<string>>(new Set());
+  const [fullPassed, setFullPassed] = useState<{ lotId: string; ids: Set<string> }>({
+    lotId: "",
+    ids: new Set(),
+  });
+  const fullPassedRef = useRef(fullPassed);
   const snapshotRef = useRef(snapshot);
   const passedRef = useRef(passedPlayerIds);
   const busyRef = useRef(false);
@@ -85,8 +98,21 @@ export function useAuction({
     setPassedPlayerIds(next);
   }, []);
 
+  const addFullPass = useCallback((lotId: string, playerId: string) => {
+    const current = fullPassedRef.current;
+    const ids = new Set(current.lotId === lotId ? current.ids : []);
+    ids.add(playerId);
+    fullPassedRef.current = { lotId, ids };
+    setFullPassed(fullPassedRef.current);
+  }, []);
+
   const applySnapshot = useCallback(
-    (next: AuctionSnapshot, changes: AuctionSocketChange[] = []) => {
+    (raw: AuctionSnapshot, changes: AuctionSocketChange[] = []) => {
+      // Ignore anything that is not a whole snapshot rather than rendering it.
+      if (!raw || !Array.isArray(raw.participants)) {
+        return;
+      }
+      const next = normalizeAuctionSnapshot(raw);
       if (roomId && next.room_id !== roomId) {
         return;
       }
@@ -108,6 +134,14 @@ export function useAuction({
         if (change.lot_id && change.lot_id !== next.current_lot?.lot_id) {
           continue;
         }
+        if (
+          change.type === "auction.participant_passed" &&
+          change.bid_sequence === FULL_PASS_SEQUENCE &&
+          change.lot_id &&
+          typeof change.player_id === "string"
+        ) {
+          addFullPass(change.lot_id, change.player_id);
+        }
         if (change.type === "auction.bid_accepted") {
           nextPassed.clear();
         } else if (
@@ -125,11 +159,16 @@ export function useAuction({
         }
       }
 
+      // A new bid reopens ordinary passes, never complete ones.
+      if (next.current_lot?.lot_id === fullPassedRef.current.lotId) {
+        fullPassedRef.current.ids.forEach((id) => nextPassed.add(id));
+      }
+
       snapshotRef.current = next;
       setSnapshot(next);
       setPassedIds(nextPassed);
     },
-    [roomId, setPassedIds],
+    [addFullPass, roomId, setPassedIds],
   );
 
   const restorePassedState = useCallback(
@@ -153,11 +192,21 @@ export function useAuction({
         if (item.lot_id !== lot.lot_id) {
           continue;
         }
+        if (
+          item.type === "pass_recorded" &&
+          item.actor_player_id &&
+          item.details?.bid_sequence === FULL_PASS_SEQUENCE
+        ) {
+          addFullPass(lot.lot_id, item.actor_player_id);
+        }
         if (item.type === "pass_recorded" && item.actor_player_id) {
           next.add(item.actor_player_id);
         } else if (item.type === "bid_accepted") {
           next.clear();
         }
+      }
+      if (fullPassedRef.current.lotId === lot.lot_id) {
+        fullPassedRef.current.ids.forEach((id) => next.add(id));
       }
       if (
         snapshotRef.current?.auction_id === current.auction_id &&
@@ -166,7 +215,7 @@ export function useAuction({
         setPassedIds(next);
       }
     },
-    [credential, roomCode, setPassedIds],
+    [addFullPass, credential, roomCode, setPassedIds],
   );
 
   const synchronize = useCallback(
@@ -375,11 +424,14 @@ export function useAuction({
           const passed = new Set(passedRef.current);
           passed.add(session.playerId);
           setPassedIds(passed);
+          if (full) {
+            addFullPass(lotId, session.playerId);
+          }
         }
         return result.snapshot;
       });
     },
-    [credential, roomCode, runMutation, session?.playerId, setPassedIds],
+    [addFullPass, credential, roomCode, runMutation, session?.playerId, setPassedIds],
   );
 
   const retryUncertainRequest = useCallback(() => {
@@ -459,6 +511,7 @@ export function useAuction({
     error,
     uncertain,
     passedPlayerIds,
+    fullPassedPlayerIds: fullPassed.lotId === snapshot?.current_lot?.lot_id ? fullPassed.ids : undefined,
     clearError,
     refreshSnapshot,
     createAuction,

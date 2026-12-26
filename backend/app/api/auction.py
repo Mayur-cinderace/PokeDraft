@@ -48,7 +48,7 @@ class AuctionRoute(APIRoute):
                 )
                 return JSONResponse(
                     status_code=status.HTTP_400_BAD_REQUEST,
-                    content=error.model_dump(mode="json", exclude_none=True),
+                    content=error.to_body(),
                 )
 
         return handler
@@ -76,7 +76,7 @@ async def auction_service_error_handler(
     )
     return JSONResponse(
         status_code=exc.status_code,
-        content=error.model_dump(mode="json", exclude_none=True),
+        content=error.to_body(),
     )
 
 
@@ -121,7 +121,7 @@ async def _mutation(
         )
         return JSONResponse(
             status_code=status.HTTP_409_CONFLICT,
-            content=error.model_dump(mode="json", exclude_none=True),
+            content=error.to_body(),
         )
     except SQLAlchemyError as exc:
         logger.warning("Auction database operation failed (%s)", type(exc).__name__)
@@ -131,7 +131,7 @@ async def _mutation(
         )
         return JSONResponse(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            content=error.model_dump(mode="json", exclude_none=True),
+            content=error.to_body(),
         )
     return JSONResponse(status_code=result.status_code, content=result.body)
 

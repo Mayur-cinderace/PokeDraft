@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { Button } from "../../design-system/components/Button";
-import { Card } from "../../design-system/components/Card";
 import { StateBanner } from "../../design-system/components/StateBanner";
 import { useRoom } from "../../hooks/useRoom";
 import { AuctionPanel } from "./AuctionPanel";
+import { BattlePanel } from "./BattlePanel";
 import { MyRooms } from "./MyRooms";
 import { RoomEntry } from "./RoomEntry";
 import { RoomRoster } from "./RoomRoster";
@@ -26,16 +26,6 @@ export function RoomLobby() {
 
   return (
     <div className="space-y-6">
-      <Card>
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-300">
-          Multiplayer
-        </p>
-        <h2 className="mt-0.5 text-xl font-bold">Room lobby</h2>
-        <p className="mt-0.5 max-w-2xl text-xs text-[var(--text-secondary)]">
-          Create a room or join with a code. The server owns the roster and player presence.
-        </p>
-      </Card>
-
       {room.error && (
         <StateBanner
           state="error"
@@ -78,12 +68,12 @@ export function RoomLobby() {
 
       {!room.session ? (
         <>
-          <MyRooms busy={room.busy} onRejoin={(saved) => void room.rejoinRoom(saved)} />
           <RoomEntry
             busy={room.busy}
             onCreate={(displayName) => void room.createRoom(displayName)}
             onJoin={(code, displayName) => void room.joinRoom(code, displayName)}
           />
+          <MyRooms busy={room.busy} onRejoin={(saved) => void room.rejoinRoom(saved)} />
         </>
       ) : room.snapshot ? (
         <>
@@ -94,6 +84,7 @@ export function RoomLobby() {
             busy={room.busy}
             onUpdateDisplayName={(name) => void room.updateDisplayName(name)}
             onAddAi={(name, strategy) => void room.addAiPlayer(name, strategy)}
+            onResize={(size) => void room.resizeTable(size)}
             onRemoveAi={(playerId) => void room.removeAiPlayer(playerId)}
             onInitialize={() => void room.initializeRoom()}
             onLeave={() => void room.leaveRoom()}
@@ -104,6 +95,12 @@ export function RoomLobby() {
               currentPlayerId={room.session.playerId}
               socketConnected={room.socketStatus === "connected"}
               auction={room.auction}
+            />
+          )}
+          {room.snapshot.status === "initialized" && (
+            <BattlePanel
+              roomCode={room.session.roomCode}
+              token={room.session.reconnectCredential}
             />
           )}
         </>

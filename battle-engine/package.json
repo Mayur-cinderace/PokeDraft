@@ -1,0 +1,12 @@
+{
+  "name": "pokedraft-battle-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": { "node": ">=22.12" },
+  "scripts": { "postinstall": "node build-showdown.js",
+    "start": "node server.js", "test": "node --test", "check-roster": "node check-roster.js" },
+  "dependencies": {
+    "pokemon-showdown": "https://codeload.github.com/smogon/pokemon-showdown/tar.gz/482fd0b15b7cbb740e3f9dc35c26d29bf9b613a9"
+  }
+}

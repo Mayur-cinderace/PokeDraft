@@ -1,7 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ArrowRight, Plus } from "lucide-react";
 import { Button } from "../../design-system/components/Button";
-import { Card } from "../../design-system/components/Card";
 import { isValidRoomCode } from "../../types/room";
 
 interface RoomEntryProps {
@@ -10,15 +8,19 @@ interface RoomEntryProps {
   onJoin: (roomCode: string, displayName: string) => void;
 }
 
-const INPUT_CLASS =
-  "w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]";
+const NAME_INPUT = "field w-full !min-h-12 placeholder:text-[var(--text-muted)]";
+const LABEL = "block space-y-1.5 text-sm font-semibold text-[var(--text-secondary)]";
 
 export function RoomEntry({ busy, onCreate, onJoin }: RoomEntryProps) {
   const [createName, setCreateName] = useState("");
   const [joinName, setJoinName] = useState("");
-  const [roomCode, setRoomCode] = useState("");
+  const [roomCode, setRoomCode] = useState(() =>
+    (new URLSearchParams(window.location.search).get("room") ?? "").toUpperCase().slice(0, 6),
+  );
 
   const roomCodeInvalid = roomCode.length > 0 && !isValidRoomCode(roomCode);
+  // Only flag a code once it is fully typed, or as soon as it holds a banned character.
+  const showCodeError = roomCodeInvalid && (roomCode.length === 6 || /[^A-HJ-NP-Z2-9]/.test(roomCode));
 
   const submitCreate = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -31,82 +33,92 @@ export function RoomEntry({ busy, onCreate, onJoin }: RoomEntryProps) {
   };
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
-      <Card>
-        <div className="mb-4 flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-amber-400/30 bg-amber-500/10 text-[#ffd84d]">
-            <Plus className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <div>
-            <h2 className="font-bold">Create a room</h2>
-            <p className="text-xs text-[var(--text-secondary)]">
-              Start a lobby and invite your players.
-            </p>
-          </div>
+    <div className="panel grid overflow-hidden lg:grid-cols-[1.15fr_1fr]">
+      <section className="stage flex flex-col items-center justify-between gap-8 px-5 py-8 text-center sm:px-10 sm:py-10">
+        <div>
+          <div
+            aria-hidden="true"
+            className="mx-auto mb-5 h-24 w-24 rounded-full border-4 border-[var(--ink)] bg-[radial-gradient(circle,white_0_11px,var(--ink)_12px_18px,transparent_19px),linear-gradient(var(--accent-red)_0_45%,var(--ink)_45%_55%,#f8fafc_55%)] shadow-[0_0_60px_rgba(255,203,61,0.45)]"
+          />
+          <h2 className="text-3xl font-extrabold sm:text-4xl">Host an auction</h2>
+          <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--text-secondary)]">
+            Open a room, share the code, then bid against friends or AI rivals for your team.
+          </p>
         </div>
-        <form className="space-y-3.5" onSubmit={submitCreate}>
-          <label className="block space-y-1 text-sm">
-            <span className="text-xs font-medium text-[var(--text-secondary)]">
-              Display name (optional)
-            </span>
+        <form className="w-full max-w-sm space-y-3 text-left" onSubmit={submitCreate}>
+          <label className={LABEL}>
+            <span>Your name (optional)</span>
             <input
-              className={INPUT_CLASS}
+              className={NAME_INPUT}
               maxLength={20}
               value={createName}
               onChange={(event) => setCreateName(event.target.value)}
-              placeholder="Your name"
+              placeholder="e.g. Misty"
               aria-label="Create-room display name"
             />
           </label>
-          <Button type="submit" loading={busy} className="w-full">
+          <Button type="submit" loading={busy} className="min-h-12 w-full !text-base">
             Create room
           </Button>
         </form>
-      </Card>
+      </section>
 
-      <Card>
-        <div className="mb-4 flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-violet-400/30 bg-violet-500/10 text-violet-300">
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <div>
-            <h2 className="font-bold">Join a room</h2>
-            <p className="text-xs text-[var(--text-secondary)]">
-              Enter the six-character code shared by the host.
-            </p>
-          </div>
-        </div>
-        <form className="space-y-3.5" onSubmit={submitJoin}>
-          <label className="block space-y-1 text-sm">
-            <span className="text-xs font-medium text-[var(--text-secondary)]">Room code</span>
-            <input
-              className={`${INPUT_CLASS} font-mono text-base font-bold uppercase tracking-[0.22em] ${
-                roomCodeInvalid ? "border-rose-500/70" : ""
-              }`}
-              maxLength={6}
-              value={roomCode}
-              onChange={(event) => setRoomCode(event.target.value.toUpperCase())}
-              placeholder="ABC234"
-              autoComplete="off"
-              aria-label="Room code"
-              aria-invalid={roomCodeInvalid}
-            />
-            {roomCodeInvalid && (
-              <span role="alert" className="block text-xs text-rose-300">
-                Use 6 characters: A–Z and 2–9 (no 0, 1, I, or O).
+      <section className="flex flex-col justify-center border-t border-[var(--border-subtle)] px-5 py-8 sm:px-10 sm:py-10 lg:border-t-0 lg:border-l">
+        <h2 className="text-2xl font-extrabold">Join a room</h2>
+        <p className="mt-1 text-sm text-[var(--text-secondary)]">
+          Type the six-character code your host shared.
+        </p>
+        <form className="mt-6 space-y-4" onSubmit={submitJoin}>
+          <label className={LABEL}>
+            <span>Room code</span>
+            <span className="group relative block">
+              <span aria-hidden="true" className="grid grid-cols-6 gap-1.5 sm:gap-2">
+                {Array.from({ length: 6 }, (_, index) => (
+                  <span
+                    key={index}
+                    className={`flex h-14 items-center justify-center rounded-xl border-2 bg-[var(--bg-inset)] text-2xl font-extrabold text-[var(--accent-gold)] ${
+                      showCodeError
+                        ? "border-rose-500/70"
+                        : roomCode[index]
+                          ? "border-[var(--accent-gold)]"
+                          : "border-[var(--border-strong)]"
+                    } ${
+                      index === Math.min(roomCode.length, 5)
+                        ? "group-focus-within:ring-2 group-focus-within:ring-[var(--accent-gold)]"
+                        : ""
+                    }`}
+                  >
+                    {roomCode[index]}
+                  </span>
+                ))}
               </span>
-            )}
-          </label>
-          <label className="block space-y-1 text-sm">
-            <span className="text-xs font-medium text-[var(--text-secondary)]">
-              Display name (optional)
+              {/* The real input sits invisibly over the slots so typing and pasting work normally. */}
+              <input
+                className="absolute inset-0 h-full w-full cursor-text opacity-0"
+                maxLength={6}
+                value={roomCode}
+                onChange={(event) => setRoomCode(event.target.value.toUpperCase())}
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                aria-label="Room code"
+                aria-invalid={roomCodeInvalid}
+              />
             </span>
+          </label>
+          {showCodeError && (
+            <p role="alert" className="text-xs text-rose-300">
+              Use 6 characters: A–Z and 2–9 (no 0, 1, I, or O).
+            </p>
+          )}
+          <label className={LABEL}>
+            <span>Your name (optional)</span>
             <input
-              className={INPUT_CLASS}
+              className={NAME_INPUT}
               maxLength={20}
               value={joinName}
               onChange={(event) => setJoinName(event.target.value)}
-              placeholder="Your name"
+              placeholder="e.g. Brock"
               aria-label="Join-room display name"
             />
           </label>
@@ -115,12 +127,12 @@ export function RoomEntry({ busy, onCreate, onJoin }: RoomEntryProps) {
             variant="secondary"
             loading={busy}
             disabled={!isValidRoomCode(roomCode)}
-            className="w-full"
+            className="min-h-12 w-full !text-base"
           >
             Join room
           </Button>
         </form>
-      </Card>
+      </section>
     </div>
   );
 }

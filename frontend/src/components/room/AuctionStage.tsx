@@ -68,18 +68,18 @@ export function AuctionStage({
         </p>
       )}
       {lot && (
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
+        <div className="panel p-3.5">
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs font-semibold text-[var(--text-secondary)]" aria-live="polite">
               {lot.leader_player_id
                 ? `Highest bid on ${lot.display_name}: ${nameOf(lot.leader_player_id)}`
                 : `Opening price for ${lot.display_name}. No bids yet.`}
             </p>
-            <span className="tabular-nums text-sm font-bold text-[#ffd84d]">
+            <span className="tabular-nums text-sm font-bold text-[var(--accent-gold-hover)]">
               {(lot.current_high_bid ?? lot.opening_bid).toLocaleString()} cr
             </span>
           </div>
-          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {snapshot.participants.map((p) => {
               const leading = p.player_id === lot.leader_player_id;
               const status = leading
@@ -98,20 +98,20 @@ export function AuctionStage({
                   key={p.player_id}
                   className={`rounded-lg border px-2.5 py-2 text-center ${
                     leading
-                      ? "border-[#f5c518] bg-[#241f0c]"
-                      : "border-[var(--border-subtle)] bg-[#0e1324]"
+                      ? "border-[var(--accent-gold)] bg-[#241f0c]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-inset)]"
                   } ${inactive ? "opacity-45" : ""}`}
                 >
                   <p className="flex items-center justify-center gap-1 truncate text-xs font-bold">
                     {leading && (
-                      <Crown className="h-3 w-3 shrink-0 text-[#f5c518]" aria-hidden="true" />
+                      <Crown className="h-3 w-3 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
                     )}
                     <span className="truncate">{nameOf(p.player_id)}</span>
                   </p>
                   <p
                     className={`mt-0.5 text-[11px] font-semibold ${
                       leading
-                        ? "text-[#ffd84d]"
+                        ? "text-[var(--accent-gold-hover)]"
                         : status === "Still in"
                           ? "text-emerald-300"
                           : "text-[var(--text-muted)]"
@@ -132,10 +132,10 @@ export function AuctionStage({
               {lotBids.map((b) => (
                 <li
                   key={`${b.lotId}-${b.amount}-${b.playerId}`}
-                  className="shrink-0 rounded-full border border-[var(--border-subtle)] bg-[#0e1324] px-2.5 py-0.5 text-[var(--text-secondary)]"
+                  className="shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-0.5 text-[var(--text-secondary)]"
                 >
                   <strong className="text-[var(--text-primary)]">{nameOf(b.playerId)}</strong> bid{" "}
-                  <span className="tabular-nums font-semibold text-[#ffd84d]">{b.amount}</span>
+                  <span className="tabular-nums font-semibold text-[var(--accent-gold-hover)]">{b.amount}</span>
                 </li>
               ))}
             </ol>

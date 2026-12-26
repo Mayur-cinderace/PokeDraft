@@ -16,6 +16,10 @@ class Settings(BaseSettings):
         "postgresql+asyncpg://pokedraft:pokedraft@localhost:5432/pokedraft_test"
     )
     cors_origins: list[str] = ["http://localhost:5173"]
+    battle_engine_url: str = "http://127.0.0.1:8100"
+    # How long a disconnected player keeps their seat and team. A separate setting, so an
+    # older .env with the 60-second grace value cannot bring back the short expiry.
+    room_seat_hold_seconds: int = Field(default=2_592_000, ge=1)  # 30 days
     room_reconnect_grace_seconds: int = Field(default=60, ge=1)
     room_ws_ticket_lifetime_seconds: int = Field(default=30, ge=1)
     room_ws_authentication_timeout_seconds: int = Field(default=12, ge=1)

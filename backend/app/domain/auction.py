@@ -529,6 +529,90 @@ def validate_pass(
         raise AuctionDomainError("PLAYER_PASSED", "Player has already passed this lot.")
 
 
+# Share of the pool, strongest first, that counts as a headline or mid-tier lot.
+STAR_TIER_SHARE = 0.15
+STRONG_TIER_SHARE = 0.30
+SPECIES_SPACING = 12
+TYPE_SPACING = 2
+SPACING_LOOKAHEAD = 15
+
+
+@dataclass(frozen=True, slots=True)
+class LotProfile:
+    species_id: str
+    primary_type: str
+    base_stat_total: int = 0
+
+
+def lot_strength(entry: AuctionPoolEntry, profile: LotProfile | None) -> float:
+    """Roughly 0..1. Most forms have no valuation, so base stats fill the gap."""
+    valued = (entry.source_base_bid or 0) / OPENING_BID_CEILING
+    stats = ((profile.base_stat_total if profile else 0) - 300) / 400
+    return max(valued, stats)
+
+
+def arrange_initial_pool(
+    entries: Iterable[AuctionPoolEntry],
+    profiles: Mapping[str, LotProfile],
+    rng: Random | None = None,
+) -> tuple[AuctionPoolEntry, ...]:
+    """Random draft order that still makes for a good auction.
+
+    * Strength tiers (valuation or base stats) are spread evenly, so stars do not bunch up
+      or all disappear while budgets are full.
+    * Forms of one species (Charizard and its Megas) are kept far apart.
+    * The same primary type does not come up in quick succession.
+
+    The last two are preferences: when no candidate nearby satisfies them, the
+    next lot is taken as it is.
+    """
+    rng = rng or SystemRandom()
+    pool = list(shuffle_initial_pool(entries, rng))
+    if not pool:
+        return ()
+
+    # The shuffle above already randomised ties; the sort is stable.
+    ranked = sorted(pool, key=lambda e: -lot_strength(e, profiles.get(e.pokemon_id)))
+    stars = max(1, round(len(ranked) * STAR_TIER_SHARE))
+    strong = round(len(ranked) * STRONG_TIER_SHARE)
+    tiers = (ranked[:stars], ranked[stars : stars + strong], ranked[stars + strong :])
+
+    positioned: list[tuple[float, AuctionPoolEntry]] = []
+    for tier in tiers:
+        members = list(tier)
+        rng.shuffle(members)
+        offset = rng.random()
+        positioned.extend(
+            ((index + offset) / len(members), entry) for index, entry in enumerate(members)
+        )
+    queue = [entry for _, entry in sorted(positioned, key=lambda item: item[0])]
+
+    ordered: list[AuctionPoolEntry] = []
+    recent: list[LotProfile] = []
+    while queue:
+        choice = 0
+        best = 3
+        for index, candidate in enumerate(queue[:SPACING_LOOKAHEAD]):
+            profile = profiles.get(candidate.pokemon_id)
+            if profile is None:
+                penalty = 0
+            elif any(p.species_id == profile.species_id for p in recent[-SPECIES_SPACING:]):
+                penalty = 2
+            elif any(p.primary_type == profile.primary_type for p in recent[-TYPE_SPACING:]):
+                penalty = 1
+            else:
+                penalty = 0
+            if penalty < best:
+                choice, best = index, penalty
+            if best == 0:
+                break
+        entry = queue.pop(choice)
+        ordered.append(entry)
+        if entry.pokemon_id in profiles:
+            recent.append(profiles[entry.pokemon_id])
+    return tuple(ordered)
+
+
 def shuffle_initial_pool(
     entries: Iterable[AuctionPoolEntry],
     rng: Random | None = None,

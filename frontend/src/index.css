@@ -13,11 +13,8 @@
 
   body {
     min-height: 100vh;
-    background-image: radial-gradient(
-      circle at 50% 0%,
-      rgba(56, 189, 248, 0.06) 0%,
-      transparent 48%
-    );
+    background-image: radial-gradient(ellipse 80% 45% at 50% -5%, #3d2f86 0%, transparent 70%);
+    background-attachment: fixed;
   }
 
   h1,
@@ -25,6 +22,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
+    letter-spacing: -0.015em;
   }
 
   .tabular-nums {
@@ -53,8 +51,8 @@
 
 /* Preserve Pikachu gold mapping for sky-* accent utilities */
 @theme {
-  --color-sky-300: #ffd84d;
-  --color-sky-400: #f5c518;
+  --color-sky-300: #ffda70;
+  --color-sky-400: #ffcb3d;
   --color-sky-500: #eab308;
 }
 
@@ -78,6 +76,50 @@
   }
   .card-interactive:hover {
     transform: translateY(-2px);
-    background-color: #161c33;
+    background-color: var(--bg-elevated);
   }
+}
+
+@layer components {
+  .panel {
+    border-radius: 1.25rem;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+  }
+  .field {
+    min-height: 2.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-inset);
+    padding: 0.4rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+  }
+  .stage {
+    --type: var(--accent-gold);
+    background:
+      radial-gradient(ellipse 65% 75% at 50% 0%, color-mix(in srgb, var(--type) 55%, transparent), transparent 75%),
+      var(--bg-inset);
+  }
+  .stage-floor {
+    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--type) 60%, transparent), transparent 68%);
+  }
+}
+
+@keyframes lotIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pricePop {
+  from { transform: scale(1.18); }
+  to { transform: none; }
+}
+@layer utilities {
+  .animate-lot-in { animation: lotIn 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+  .animate-price { animation: pricePop 0.25s ease-out; transform-origin: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-lot-in,
+  .animate-price,
+  .animate-modal-enter { animation: none; }
 }

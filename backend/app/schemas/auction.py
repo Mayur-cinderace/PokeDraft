@@ -137,6 +137,16 @@ class AuctionErrorOut(BaseModel):
     minimum_next_bid: int | None = None
     snapshot: AuctionSnapshotOut | None = None
 
+    def to_body(self) -> dict:
+        """Omit unset error fields, but never strip nulls inside the snapshot.
+
+        Clients rely on keys such as ``current_high_bid`` being present and null.
+        """
+        body = self.model_dump(mode="json", exclude_none=True, exclude={"snapshot"})
+        if self.snapshot is not None:
+            body["snapshot"] = self.snapshot.model_dump(mode="json")
+        return body
+
 
 class AuctionHistoryItemOut(BaseModel):
     event_id: UUID

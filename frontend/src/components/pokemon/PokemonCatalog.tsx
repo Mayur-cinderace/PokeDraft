@@ -27,7 +27,7 @@ function PokemonCardItem({
     <button
       type="button"
       onClick={() => onSelect(pokemon.id)}
-      className="card-interactive group flex cursor-pointer flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-left hover:border-[#f5c518]/60"
+      className="card-interactive group flex cursor-pointer flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-left hover:border-[var(--accent-gold)]/60"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="tabular-nums text-[11px] font-semibold text-[var(--text-muted)]">
@@ -41,7 +41,7 @@ function PokemonCardItem({
       </div>
 
       <div
-        className="my-2.5 flex h-28 items-center justify-center rounded-lg border border-white/5 bg-[#0e1324] p-2"
+        className="my-2.5 flex h-28 items-center justify-center rounded-lg border border-white/5 bg-[var(--bg-inset)] p-2"
         style={{ borderBottomColor: accentBorder, borderBottomWidth: "2px" }}
       >
         {pokemon.official_artwork_url && !imgError ? (
@@ -58,7 +58,7 @@ function PokemonCardItem({
         )}
       </div>
 
-      <h3 className="truncate text-sm font-bold text-[var(--text-primary)] group-hover:text-[#ffd84d]">
+      <h3 className="truncate text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-gold-hover)]">
         {pokemon.display_name}
       </h3>
 
@@ -69,20 +69,7 @@ function PokemonCardItem({
       </div>
 
       <div className="mt-auto pt-2.5">
-        {pokemon.eligibility ? (
-          <StatusPill
-            kind={
-              pokemon.eligibility.confidence === "confirmed"
-                ? "connected"
-                : pokemon.eligibility.confidence === "inferred"
-                  ? "reconnecting"
-                  : "unavailable"
-            }
-            label={pokemon.eligibility.confidence}
-          />
-        ) : (
-          <StatusPill kind="unavailable" label="not eligible" />
-        )}
+        {!pokemon.eligibility && <StatusPill kind="unavailable" label="not eligible" />}
       </div>
     </button>
   );
@@ -97,7 +84,6 @@ export function PokemonCatalog() {
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("");
   const [eligibleOnly, setEligibleOnly] = useState(true);
-  const [confidence, setConfidence] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -129,7 +115,6 @@ export function PokemonCatalog() {
         search: debouncedSearch,
         type: typeFilter || undefined,
         eligibleOnly,
-        confidence: confidence || undefined,
         page,
         pageSize: PAGE_SIZE,
       },
@@ -148,16 +133,15 @@ export function PokemonCatalog() {
       });
 
     return () => controller.abort();
-  }, [debouncedSearch, typeFilter, eligibleOnly, confidence, page]);
+  }, [debouncedSearch, typeFilter, eligibleOnly, page]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const hasFilters = Boolean(search.trim() || typeFilter || confidence || !eligibleOnly);
+  const hasFilters = Boolean(search.trim() || typeFilter || !eligibleOnly);
 
   const resetFilters = () => {
     setSearch("");
     setDebouncedSearch("");
     setTypeFilter("");
-    setConfidence("");
     setEligibleOnly(true);
     setPage(1);
   };
@@ -227,21 +211,6 @@ export function PokemonCatalog() {
             ))}
           </select>
 
-          <select
-            value={confidence}
-            onChange={(e) => {
-              setPage(1);
-              setConfidence(e.target.value);
-            }}
-            aria-label="Filter by eligibility confidence"
-            className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-sm text-[var(--text-primary)]"
-          >
-            <option value="">All Confidences</option>
-            <option value="confirmed">Confirmed</option>
-            <option value="inferred">Inferred</option>
-            <option value="unverified">Unverified</option>
-          </select>
-
           <label className="flex min-h-[2.5rem] cursor-pointer items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm">
             <input
               type="checkbox"
@@ -250,7 +219,7 @@ export function PokemonCatalog() {
                 setPage(1);
                 setEligibleOnly(e.target.checked);
               }}
-              className="h-4 w-4 accent-[#f5c518]"
+              className="h-4 w-4 accent-[var(--accent-gold)]"
             />
             <span className="font-medium">M-D Eligible Only</span>
           </label>

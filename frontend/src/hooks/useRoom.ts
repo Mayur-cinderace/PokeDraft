@@ -1,6 +1,6 @@
 import type { AiStrategyId } from "../types/room";
 import { useCallback, useEffect, useState } from "react";
-import { forgetRoom, rememberRoom } from "./savedRooms";
+import { activeRoom, forgetRoom, rememberRoom, setActiveRoom } from "./savedRooms";
 import {
   addAiPlayerRequest,
   createRoomRequest,
@@ -97,7 +97,9 @@ export function useRoom() {
   );
 
   useEffect(() => {
-    if (session) rememberRoom(session);
+    if (!session) return;
+    rememberRoom(session);
+    setActiveRoom(session.reconnectCredential);
   }, [session]);
 
   const rejoinRoom = useCallback(
@@ -113,6 +115,12 @@ export function useRoom() {
       }),
     [runAction],
   );
+
+  // After a refresh, return to the room this tab was in.
+  useEffect(() => {
+    const saved = activeRoom();
+    if (saved) void rejoinRoom(saved);
+  }, [rejoinRoom]);
 
   const updateDisplayName = useCallback(
     (displayName: string) => {
@@ -147,6 +155,43 @@ export function useRoom() {
       });
     },
     [applySnapshot, runAction, session],
+  );
+
+  /** Add or remove AI seats until the table has `size` players. Humans are never removed. */
+  const resizeTable = useCallback(
+    (size: number) => {
+      if (!session || !snapshot) {
+        return;
+      }
+      const styles: AiStrategyId[] = ["balanced", "aggressive", "conservative", "adaptive"];
+      const extra = snapshot.players.length - size;
+      const removable = snapshot.players
+        .filter((player) => player.kind === "ai")
+        .sort((a, b) => b.slot - a.slot)
+        .slice(0, Math.max(0, extra));
+      return runAction(async () => {
+        for (const player of removable) {
+          applySnapshot(
+            await removeAiPlayerRequest(
+              session.roomCode,
+              session.reconnectCredential,
+              player.player_id,
+            ),
+          );
+        }
+        for (let index = 0; index < -extra; index += 1) {
+          applySnapshot(
+            await addAiPlayerRequest(
+              session.roomCode,
+              session.reconnectCredential,
+              "",
+              styles[index % styles.length],
+            ),
+          );
+        }
+      });
+    },
+    [applySnapshot, runAction, session, snapshot],
   );
 
   const removeAiPlayer = useCallback(
@@ -186,6 +231,7 @@ export function useRoom() {
     return runAction(async () => {
       await leaveRoomRequest(session.roomCode, session.reconnectCredential);
       forgetRoom(session.reconnectCredential);
+      setActiveRoom(null);
       setSession(null);
       setSnapshot(null);
       setActionError(null);
@@ -207,6 +253,7 @@ export function useRoom() {
     rejoinRoom,
     updateDisplayName,
     addAiPlayer,
+    resizeTable,
     removeAiPlayer,
     initializeRoom,
     leaveRoom,
